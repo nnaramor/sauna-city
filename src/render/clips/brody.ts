@@ -69,35 +69,38 @@ export const BRODY_CLIPS: Record<string, Clip> = {
     frames: { mouth: [[0, 'o']], brows: [[0, 'worried']], eyes: [[0, 'closed']] },
   },
 
-  // ------------------------------------------------ shaker (dodge attack) – not mirrored
-  windup_shaker: {
-    dur: 1350,
+  // ------------------------------------------------ towel snap (dodge attack) – not mirrored
+  windup_snap: {
+    // Fist pulled across his chest, wrist rolling: twisting the towel tight.
+    dur: 1500,
     tracks: {
-      upperArmR: [{ t: 0 }, { t: 250, rot: -1.1, e: 'back' }],
-      forearmR: [{ t: 0 }, { t: 250, rot: -1.5, e: 'back' }, ...wiggle(330, 1350, 70, 0.28, -1.5)],
-      head: [{ t: 0 }, { t: 250, rot: -0.08, e: 'out' }],
+      upperArmR: [{ t: 0 }, { t: 250, rot: -0.25, e: 'out' }],
+      forearmR: [{ t: 0 }, { t: 250, rot: 1.6, e: 'back' }, ...wiggle(330, 1500, 120, 0.2, 1.6)],
+      upperArmL: [{ t: 0 }, { t: 250, rot: -0.3, e: 'out' }, ...wiggle(330, 1500, 120, 0.1, -0.3)],
+      torso: [{ t: 0 }, { t: 400, rot: 0.03, e: 'inOut' }],
+      head: [{ t: 0 }, { t: 250, rot: 0.06, y: 6, e: 'out' }],
     },
-    show: { shaker: [[0, true]] },
-    frames: { mouth: [[0, 'grin']], eyes: [[0, 'open']], brows: [[0, 'neutral']] },
+    show: { ratTail: [[0, true]] },
+    frames: { mouth: [[0, 'grin']], eyes: [[0, 'squint']], brows: [[0, 'angry']] },
   },
-  strike_shaker: {
+  strike_snap: {
+    // Arm flings out to the side: the towel cracks.
     dur: 750,
     tracks: {
-      upperArmR: [{ t: 0, rot: -1.1 }, { t: 120, rot: -0.55, sx: 1.08, e: 'out' }],
-      forearmR: [{ t: 0, rot: -1.5 }, { t: 120, rot: -0.35, sx: 1.25, sy: 1.25, e: 'out' }],
-      torso: [{ t: 0 }, { t: 120, sy: 1.03, e: 'out' }],
+      upperArmR: [{ t: 0, rot: -0.25 }, { t: 140, rot: -1.0, e: 'out' }],
+      forearmR: [{ t: 0, rot: 1.6 }, { t: 140, rot: -0.5, e: 'out' }],
+      torso: [{ t: 0, rot: 0.03 }, { t: 140, rot: -0.04, sy: 1.03, e: 'out' }],
     },
-    show: { shaker: [[0, true]] },
-    frames: { mouth: [[0, 'talk']], eyes: [[0, 'wide']] },
+    frames: { mouth: [[0, 'talk']], eyes: [[0, 'wide']], brows: [[0, 'angry']] },
   },
-  recover_shaker: {
+  recover_snap: {
     dur: 1400,
     tracks: {
-      upperArmR: [{ t: 0, rot: -0.55 }, { t: 300, rot: -0.9, e: 'inOut' }, { t: 1150, rot: -0.9 }, { t: 1400, e: 'inOut' }],
-      forearmR: [{ t: 0, rot: -0.35 }, { t: 300, rot: -1.4, e: 'inOut' }, { t: 1150, rot: -1.4 }, { t: 1400, e: 'inOut' }],
+      upperArmR: [{ t: 0, rot: -1.0 }, { t: 350, rot: -0.2, e: 'inOut' }, { t: 1400, e: 'inOut' }],
+      forearmR: [{ t: 0, rot: -0.5 }, { t: 350, rot: 0.3, e: 'inOut' }, { t: 600, rot: 0.1 }, { t: 850, rot: 0.3 }, { t: 1100, rot: 0.1 }, { t: 1400, e: 'inOut' }],
       head: [{ t: 0 }, { t: 300, rot: -0.12, y: 6, e: 'out' }, { t: 1150, rot: -0.12, y: 6 }, { t: 1400, e: 'inOut' }],
     },
-    show: { shaker: [[0, true], [1250, false]] },
+    show: { ratTail: [[0, true]] },
     frames: { mouth: [[0, 'o']], eyes: [[0, 'side']], brows: [[0, 'worried']] },
   },
 

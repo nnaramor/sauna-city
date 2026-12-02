@@ -131,17 +131,15 @@ const foreL = `
 `;
 
 // ---------------------------------------------------------------- props held in hands
-// Shaker bottle in his right hand (screen right) – rides on forearmR, same pivot as the forearm.
+// Gym towel twisted into a rat-tail, gripped in his right fist (screen right).
+// Rides on forearmR, same pivot as the forearm.
 const ELBOW_R = mirrorPt(CX, ELBOW_L);
-const SHAKER_BOX = [392, 430, 96, 166];
-const shaker = `
-<path d="M410 476 L 470 476 L 462 584 C 460 592, 420 592, 418 584 Z" fill="#9ad4ff" fill-opacity="0.75" ${STROKE}/>
-<path d="M414 520 L 466 520 L 462 584 C 460 592, 420 592, 418 584 Z" fill="#e9d5b0"/>
-<path d="M410 476 L 470 476 L 462 584 C 460 592, 420 592, 418 584 Z" fill="none" ${STROKE}/>
-<rect x="404" y="450" width="72" height="30" rx="6" fill="#222" ${STROKE}/>
-<rect x="430" y="436" width="22" height="18" rx="4" fill="#222" ${STROKE}/>
-<path d="M420 494 L 428 572" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
-<text x="440" y="556" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="16" text-anchor="middle" fill="${INK}">WHEY</text>
+const RAT_BOX = [404, 520, 120, 240];
+const ratTail = `
+<path d="M424 560 C 440 610, 470 650, 486 700 C 492 720, 500 738, 506 748 L 494 752 C 484 738, 474 722, 466 704 C 448 660, 420 620, 410 574 Z" fill="#e9f3f4" ${STROKE}/>
+<path d="M418 586 L 440 576 M426 612 L 450 600 M440 636 L 462 626 M452 660 L 474 650 M464 684 L 484 676 M474 708 L 492 702" stroke="#2bb3a3" stroke-width="7" stroke-linecap="round"/>
+<path d="M410 560 C 400 548, 408 532, 424 534 C 440 536, 450 548, 444 562 Z" fill="#e9f3f4" ${STROKE}/>
+<path d="M500 748 L 512 770 M498 752 L 494 774" ${THIN}/>
 `;
 // Phone in his left hand (screen left).
 const PHONE_BOX = [120, 474, 92, 110];
@@ -166,7 +164,7 @@ export function brody(book) {
       { id: 'phone', parent: 'forearmL', pivot: ELBOW_L, z: 6, hidden: true, frames: { default: { box: PHONE_BOX, body: phone } } },
       { id: 'upperArmR', parent: 'torso', pivot: mirrorPt(CX, SHOULDER_L), z: 4, frames: { default: { box: mirrorBox(CX, UPPER_L_BOX), body: upperR } } },
       { id: 'forearmR', parent: 'upperArmR', pivot: ELBOW_R, z: 5, frames: { default: { box: mirrorBox(CX, FORE_L_BOX), body: foreR } } },
-      { id: 'shaker', parent: 'forearmR', pivot: ELBOW_R, z: 6, hidden: true, frames: { default: { box: SHAKER_BOX, body: shaker } } },
+      { id: 'ratTail', parent: 'forearmR', pivot: ELBOW_R, z: 3, hidden: true, frames: { default: { box: RAT_BOX, body: ratTail } } },
       { id: 'head', parent: 'torso', pivot: [300, 270], z: 7, frames: { default: { box: HEAD_BOX, body: head } } },
       { id: 'flush', parent: 'head', pivot: [300, 270], z: 8, alpha: 0, frames: { default: { box: HEAD_BOX, body: flush } } },
       { id: 'eyes', parent: 'head', pivot: [300, 176], z: 9, frames: Object.fromEntries(Object.entries(eyes).map(([k, b]) => [k, { box: EYE_BOX, body: b }])) },

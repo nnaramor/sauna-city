@@ -9,7 +9,7 @@ export const BRODY: OpponentDef = {
   venue: 'gym',
   exitRangeGameMin: [10, 13],
   concealment: 0,
-  gapS: [3.2, 5.5],
+  gapS: [3.6, 6],
   gapMul: { cool: 1, warming: 0.92, cooking: 0.82, breaking: 0.75 },
   tauntEveryS: [6, 10],
   moves: [
@@ -33,18 +33,18 @@ export const BRODY: OpponentDef = {
       cue: 'grunt',
     },
     {
-      id: 'shaker',
+      id: 'snap',
       kind: 'dodge',
-      windupMs: 1350, // shakes the bottle, rattle rattle
+      windupMs: 1500, // twists a gym towel into a rat-tail, squeak squeak
       strikeMs: 750,
       recoverMs: 1400,
       perfectFrac: 0.45,
       dodgeRule: 'either',
-      onHit: { heat: 5, blurS: 1.4 },
+      onHit: { heat: 5, balanceKick: 0.35 },
       weights: { cool: 2, warming: 3, cooking: 3, breaking: 2 },
-      harder: [{}, { windupMs: 1050, dodgeRule: 'away' }],
-      callout: ['Shake it UP!', 'Vanilla or chocolate? Yes.', 'Lid’s loose. Heads up.'],
-      cue: 'rattle',
+      harder: [{}, { windupMs: 1100, dodgeRule: 'away' }],
+      callout: ['Locker room classic.', 'Hold still, bro.', 'Rat-tail incoming!'],
+      cue: 'twist',
     },
     {
       id: 'aux',
@@ -91,6 +91,14 @@ export const BRODY: OpponentDef = {
     win: ['Gotta go refuel. This isn’t over.', 'Respect. Don’t tell anyone at the gym.'],
     passout: ['Sleep is gains, bro.', 'Rest day. I get it.'],
     walkout: ['See you next set.', 'Door’s that way. Oh, you found it.'],
+  },
+  tutorial: {
+    firstMoveS: 16,
+    moveUnlockS: { curls: 0, snap: 34, aux: 52 },
+    sweatFromS: 5,
+    fungusFromS: 24,
+    gapMul: 1.5,
+    untilS: 60,
   },
   intro: {
     home: 'Iron Temple Fitness, strip-mall location',

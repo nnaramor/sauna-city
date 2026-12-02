@@ -171,22 +171,22 @@
             }
           }
         },
-        "shaker": {
+        "ratTail": {
           "parent": "forearmR",
           "pivot": [
             472,
             446
           ],
-          "z": 6,
+          "z": 3,
           "hidden": true,
           "frames": {
             "default": {
-              "src": "characters/brody/shaker.svg",
-              "w": 96,
-              "h": 166,
+              "src": "characters/brody/ratTail.svg",
+              "w": 120,
+              "h": 240,
               "anchor": [
-                0.833,
-                0.096
+                0.567,
+                -0.308
               ]
             }
           }
@@ -761,9 +761,18 @@
         0.5
       ]
     },
-    "splash": {
-      "src": "fx/splash.svg",
-      "w": 220,
+    "whip": {
+      "src": "fx/whip.svg",
+      "w": 420,
+      "h": 60,
+      "anchor": [
+        0,
+        0.5
+      ]
+    },
+    "crack": {
+      "src": "fx/crack.svg",
+      "w": 180,
       "h": 180,
       "anchor": [
         0.5,

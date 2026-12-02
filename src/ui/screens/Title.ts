@@ -81,7 +81,7 @@ function showHowTo() {
         <li><b>Stay centered.</b> Tilt the phone (or drag the pad) to keep your head level. Off-center heats you faster.</li>
         <li><b>Sweat drip:</b> swipe <b>UP</b> to wipe before it hits your eye.</li>
         <li><b>Foot fungus:</b> tap <b>FEET</b> when it reaches you.</li>
-        <li><b>Thrown stuff:</b> swipe <b>← or →</b> to dodge.</li>
+        <li><b>Attacks aimed at you</b> (like a towel snap): swipe <b>← or →</b> to dodge.</li>
         <li><b>LADLE</b> throws water on the stones. Hotter for both of you, so use it when he’s open (the button glows gold).</li>
         <li>Perfect counters charge <b>LÖYLY</b>, a steam blast that only hits him.</li>
         <li>Read his tells: sweat, red face, heavy breathing, glancing at the door, and what he talks about.</li>

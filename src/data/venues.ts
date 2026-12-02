@@ -9,7 +9,7 @@ export const VENUES: Record<VenueId, VenueDef> = {
     seMul: 1.0,
     roomTemp: 0.3,
     steamDensity: 0.7,
-    hazards: { sweatEveryS: [7, 12], fungusEveryS: [13, 20] },
+    hazards: { sweatEveryS: [8, 13], fungusEveryS: [15, 22] },
     allowOverlap: false,
   },
   biohack: {

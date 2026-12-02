@@ -62,8 +62,7 @@ export class BoutScene {
   private hud: Hud;
   private beads = new Map<number, Sprite>();
   private fungi = new Map<number, Sprite>();
-  private splash: Sprite | null = null;
-  private lensSplat: Sprite | null = null;
+  private snap: { s: Sprite; done: boolean; result: 'hit' | 'dodged' | null; to: { x: number; y: number }; aim: 'L' | 'R' } | null = null;
   private waves: Array<{ s: Sprite; t: number; dur: number; y0: number; y1: number; up: boolean }> = [];
   private drops: Array<{ s: Sprite; vy: number; vx: number; life: number }> = [];
   private notes: Array<{ s: Sprite; life: number; vx: number }> = [];
@@ -282,9 +281,9 @@ export class BoutScene {
         if (id === 'curls') {
           audio.grunt();
           this.once('curls', 'Bench shake coming — <b>hold your balance</b>!');
-        } else if (id === 'shaker') {
-          audio.rattle(e.move.windupMs);
-          this.once('dodge', 'Bottle’s loose! <b>Swipe ← or →</b> to dodge', 3);
+        } else if (id === 'snap') {
+          audio.twist(e.move.windupMs);
+          this.once('dodge', 'He’s twisting his towel! <b>Swipe ← or →</b> to dodge the snap', 3.2);
         } else if (id === 'aux') audio.auxTap();
         if (e.callout) this.say(e.callout, 'shout');
         break;
@@ -292,7 +291,7 @@ export class BoutScene {
       case 'moveStrike': {
         const id = e.move.def.id;
         this.playBrodyAction('strike_' + id, e.move.aim, true);
-        if (id === 'shaker') this.launchSplash(e.move.aim, e.move.strikeMs);
+        if (id === 'snap') this.launchSnap(e.move.aim, e.move.strikeMs);
         if (id === 'aux') {
           this.once('aux', 'Music speeds up hazards. He’s vibing — <b>LADLE</b> him!', 3.5);
         }
@@ -311,7 +310,7 @@ export class BoutScene {
         } else if (e.result === 'beaten') {
           this.hud.callout(e.move.def.kind === 'dodge' ? 'DODGED' : 'STEADY', 'info', scr.x, scr.y + 120);
         }
-        if (e.move.def.id === 'shaker') this.resolveSplash(e.result !== 'hit', e.move.aim);
+        if (e.move.def.id === 'snap') this.resolveSnap(e.result !== 'hit');
         break;
       }
       case 'moveRecover': {
@@ -466,7 +465,7 @@ export class BoutScene {
     this.brody.setFrame('eyes', A.get('eyes') ?? (r < 0.6 ? 'open' : 'squint'));
     this.brody.setFrame('brows', A.get('brows') ?? (r < 0.85 ? 'neutral' : 'worried'));
     for (const [id, v] of this.brodyAnim.show) this.brody.setVisible(id, v);
-    if (!this.brodyAnim.show.has('shaker')) this.brody.setVisible('shaker', false);
+    if (!this.brodyAnim.show.has('ratTail')) this.brody.setVisible('ratTail', false);
     if (!this.brodyAnim.show.has('phone')) this.brody.setVisible('phone', false);
 
     this.brody.setAlpha('sweatHead', smooth(0.12, 0.6, r));
@@ -553,15 +552,21 @@ export class BoutScene {
       if (h.kind === 'sweat') {
         const s = this.beads.get(h.id);
         if (!s) continue;
+        const y0 = top + 120;
+        const y1 = top + this.viewH * 0.66; // reaching here = in your eye
         if (h.phase === 'tele') {
+          // swells slowly at your hairline, wobbling
           const u = h.t / h.teleMs;
-          s.scale.set(0.9 * smooth(0, 1, u));
-          s.y = top + 110;
-          s.rotation = Math.sin(this.time * 6) * 0.05;
+          const g = Math.pow(u, 0.7);
+          s.scale.set(0.35 + 0.55 * g, (0.35 + 0.55 * g) * (1 + 0.06 * Math.sin(this.time * 9)));
+          s.y = y0 + 6 * g;
+          s.rotation = Math.sin(this.time * 4) * 0.04;
         } else {
+          // trickle first, then it lets go
           const u = h.t / h.windowMs;
-          s.y = top + 110 + u * this.viewH * 0.34;
-          s.scale.set(0.9 + u * 0.35);
+          const e = Math.pow(u, 2.4);
+          s.y = y0 + 6 + e * (y1 - y0 - 6);
+          s.scale.set(0.9 + e * 0.3, 0.9 + e * 0.45);
           s.rotation = 0;
         }
       } else {
@@ -614,62 +619,70 @@ export class BoutScene {
   }
 
   // ------------------------------------------------------------------ projectiles
-  private launchSplash(aim: 'L' | 'R', ms: number) {
+  /** The towel whips out from his fist toward one side of you. */
+  private launchSnap(aim: 'L' | 'R', ms: number) {
     const m = getManifest();
-    const shaker = this.brody.node('shaker')!;
-    const from = this.world.toLocal(shaker.toGlobal({ x: 0, y: -60 }));
-    const s = new Sprite(tex(m.fx.splash));
-    s.anchor.set(0.5);
+    const fist = this.brody.node('forearmR')!;
+    const from = this.world.toLocal(fist.toGlobal({ x: -38, y: 122 })); // fist, in forearm space
+    const to = { x: aim === 'L' ? 150 : 570, y: 1080 };
+    const s = new Sprite(tex(m.fx.whip));
+    s.anchor.set(0, 0.5);
     s.position.copyFrom(from);
-    s.scale.set(0.25);
+    s.rotation = Math.atan2(to.y - from.y, to.x - from.x);
+    s.scale.set(0.05, 1);
     this.projFx.addChild(s);
-    this.splash = s;
-    audio.splat();
-    const to = { x: aim === 'L' ? 150 : 570, y: 1180 };
-    const dur = ms / 1000;
-    this.tween(dur, (u) => {
-      if (this.splash !== s) return;
-      const e = u * u;
-      s.x = lerp(from.x, to.x, e);
-      s.y = lerp(from.y, to.y, e) - Math.sin(u * Math.PI) * 60;
-      s.scale.set(lerp(0.25, 2.2, e));
-      s.rotation = u * 2;
+    const snap = { s, done: false, result: null as 'hit' | 'dodged' | null, to, aim };
+    this.snap = snap;
+    audio.whoosh();
+    this.tween(ms / 1000, (u) => {
+      if (snap.result === null || !snap.done) {
+        // stay attached to his fist as the arm flings out
+        const f = this.world.toLocal(fist.toGlobal({ x: -38, y: 122 }));
+        s.position.copyFrom(f);
+        s.rotation = Math.atan2(to.y - f.y, to.x - f.x) + Math.sin(u * 20) * 0.03 * (1 - u);
+        const len = Math.hypot(to.x - f.x, to.y - f.y) / 412;
+        const e = u * u * u; // slow uncoil, fast crack
+        s.scale.set(0.05 + (len - 0.05) * e, 1 + 0.6 * e);
+      }
+    }, () => {
+      snap.done = true;
+      if (snap.result) this.crackSnap(snap);
     });
   }
 
-  private resolveSplash(dodged: boolean, aim: 'L' | 'R') {
-    const s = this.splash;
-    this.splash = null;
-    if (!s) return;
-    if (dodged) {
-      const x0 = s.x,
-        y0 = s.y,
-        sc = s.scale.x;
-      this.tween(0.35, (u) => {
-        s.x = x0 + (aim === 'L' ? -1 : 1) * u * 400;
-        s.y = y0 + u * 300;
-        s.scale.set(sc + u * 1.5);
-        s.alpha = 1 - u;
-      }, () => s.destroy());
+  private resolveSnap(dodged: boolean) {
+    const snap = this.snap;
+    if (!snap) return;
+    snap.result = dodged ? 'dodged' : 'hit';
+    if (snap.done) this.crackSnap(snap);
+  }
+
+  private crackSnap(snap: NonNullable<BoutScene['snap']>) {
+    if (this.snap === snap) this.snap = null;
+    audio.crack();
+    const m = getManifest();
+    const c = new Sprite(tex(m.fx.crack));
+    c.anchor.set(0.5);
+    if (snap.result === 'hit') {
+      c.position.set(snap.aim === 'L' ? 220 : 500, this.viewTop() + this.viewH * 0.55);
+      this.lens.addChild(c);
+      this.shake = Math.max(this.shake, 16);
     } else {
-      s.destroy();
-      audio.splat();
-      const m = getManifest();
-      const splat = new Sprite(tex(m.fx.splash));
-      splat.anchor.set(0.5);
-      splat.position.set(aim === 'L' ? 230 : 490, this.viewTop() + this.viewH * 0.42);
-      splat.scale.set(3.4);
-      this.lens.addChild(splat);
-      this.lensSplat?.destroy();
-      this.lensSplat = splat;
-      this.tween(1.4, (u) => {
-        splat.alpha = 1 - u * u;
-        splat.y += 0.6;
-      }, () => {
-        splat.destroy();
-        if (this.lensSplat === splat) this.lensSplat = null;
-      });
+      c.position.set(snap.to.x, snap.to.y);
+      this.projFx.addChild(c);
     }
+    const big = snap.result === 'hit' ? 1.6 : 0.9;
+    this.tween(0.35, (u) => {
+      c.scale.set(big * (0.4 + u * 0.8));
+      c.alpha = 1 - u * u;
+      c.rotation = u * 0.6;
+    }, () => c.destroy());
+    const s = snap.s;
+    const sx = s.scale.x;
+    this.tween(0.25, (u) => {
+      s.scale.x = sx * (1 - u);
+      s.alpha = 1 - u * 0.5;
+    }, () => s.destroy());
   }
 
   private ladleFx(loyly: boolean, punish: boolean) {
@@ -801,8 +814,8 @@ export class BoutScene {
     for (const s of this.fungi.values()) s.destroy();
     this.beads.clear();
     this.fungi.clear();
-    this.splash?.destroy();
-    this.splash = null;
+    this.snap?.s.destroy();
+    this.snap = null;
 
     if (outcome === 'win') {
       this.brodyAnim.stop('action');

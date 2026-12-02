@@ -25,11 +25,21 @@ export function fx(book) {
      <circle cx="60" cy="70" r="9" fill="#c8ff8a"/><circle cx="120" cy="56" r="7" fill="#c8ff8a"/><circle cx="180" cy="72" r="10" fill="#c8ff8a"/><circle cx="214" cy="56" r="6" fill="#c8ff8a"/>
      <path d="M90 40 L 96 22 L 102 40 M160 30 L 166 12 L 172 30" stroke="#2f7a1e" stroke-width="4" fill="none" stroke-linecap="round"/>`,
   );
+  // Towel whip: drawn pointing right from its base (anchor at left middle); the scene stretches it.
   book.fx(
-    'splash',
-    [0, 0, 220, 180],
-    `<path d="M110 10 C 140 40, 200 30, 190 80 C 214 110, 180 160, 140 150 C 120 176, 70 172, 60 146 C 20 150, 4 110, 30 86 C 10 50, 60 20, 80 40 C 86 20, 100 10, 110 10 Z" fill="#efdcb4" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
-     <circle cx="80" cy="80" r="14" fill="#fff6e4"/><circle cx="140" cy="100" r="10" fill="#fff6e4"/>`,
+    'whip',
+    [0, -30, 420, 60],
+    `<path d="M0 -24 C 120 -20, 260 -12, 400 -3 L 412 0 L 400 3 C 260 12, 120 20, 0 24 Z" fill="#e9f3f4" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+     ${Array.from({ length: 9 }, (_, i) => { const x = 30 + i * 42; const h = 20 - i * 2; return `<path d="M${x} ${-h} L ${x + 18} ${h}" stroke="#2bb3a3" stroke-width="6" stroke-linecap="round"/>`; }).join('')}`,
+    '',
+    [0, 0.5],
+  );
+  // Crack burst where the tip snaps.
+  book.fx(
+    'crack',
+    [-90, -90, 180, 180],
+    `<path d="${Array.from({ length: 16 }, (_, i) => { const r = i % 2 ? 34 : 84; const a = (i / 16) * Math.PI * 2; return (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1); }).join(' ')} Z" fill="#fff1a8" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+     <circle r="22" fill="#fff"/>`,
   );
   book.fx(
     'wave',

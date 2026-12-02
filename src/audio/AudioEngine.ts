@@ -165,6 +165,23 @@ class AudioEngine {
     const n = Math.floor(ms / 75);
     for (let i = 0; i < n; i++) this.noiseHit({ at: this.t + i * 0.075, type: 'bandpass', f: 2800 + (i % 2) * 900, dur: 0.05, gain: 0.32, q: 3 });
   }
+  /** Towel being twisted into a rat-tail: rubbery squeaks. */
+  twist(ms: number) {
+    if (!this.ok()) return;
+    const n = Math.floor(ms / 160);
+    for (let i = 0; i < n; i++) {
+      const at = this.t + i * 0.16;
+      this.tone({ at, type: 'sawtooth', f: 320 + (i % 2) * 80, f2: 520 + (i % 2) * 90, dur: 0.09, gain: 0.16, filter: 1400, q: 6 });
+      this.noiseHit({ at, type: 'bandpass', f: 1800, dur: 0.08, gain: 0.06, q: 2 });
+    }
+  }
+  /** Towel snap: whoosh then a sharp crack. */
+  crack(delayS = 0) {
+    if (!this.ok()) return;
+    const at = this.t + delayS;
+    this.noiseHit({ at, type: 'highpass', f: 1500, dur: 0.035, gain: 0.9, a: 0.001 });
+    this.tone({ at, type: 'square', f: 2400, f2: 900, dur: 0.03, gain: 0.25 });
+  }
   /** Phone taps then a speaker click. */
   auxTap() {
     if (!this.ok()) return;

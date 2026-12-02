@@ -45,8 +45,8 @@ export const TUNING = {
 
   hazards: {
     sweat: {
-      formMs: 800, // bead forms at the top of your view (telegraph)
-      windowMs: 1500, // bead slides toward your eye: swipe up now
+      formMs: 1500, // bead slowly forms at the top of your view (telegraph)
+      windowMs: 2000, // bead trickles, then speeds up toward your eye: swipe up
       perfectFrac: 0.4,
       missBlurS: 3.2,
       missHeat: 2,

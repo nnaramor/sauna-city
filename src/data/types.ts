@@ -67,6 +67,20 @@ export interface OpponentDef {
   taunts: Record<HeatState, string[]>;
   tauntEveryS: [number, number];
   lines: { win: string[]; passout: string[]; walkout: string[] };
+  /**
+   * First-meeting staging (difficulty 0 only): introduce one thing at a time.
+   * Times are real seconds into the bout.
+   */
+  tutorial?: {
+    firstMoveS: number;
+    moveUnlockS: Record<string, number>;
+    sweatFromS: number;
+    fungusFromS: number;
+    /** Extra multiplier on gaps between moves while staging. */
+    gapMul: number;
+    /** Staging ends (normal pacing) after this many seconds. */
+    untilS: number;
+  };
   intro: { home: string; taunt: string };
 }
 

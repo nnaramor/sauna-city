@@ -133,6 +133,7 @@ export class BoutSim {
   private lastTaunt = '';
   private rushRate = 1;
   private rushWindow = 1;
+  private used = new Set<string>();
 
   constructor(cfg: BoutConfig) {
     this.cfg = cfg;
@@ -147,6 +148,17 @@ export class BoutSim {
       sweat: this.rng.range(hz.sweatEveryS[0], hz.sweatEveryS[1]) * 0.6,
       fungus: this.rng.range(hz.fungusEveryS[0], hz.fungusEveryS[1]) * 0.8,
     };
+    const tut = this.tutorial;
+    if (tut) {
+      this.gapT = tut.firstMoveS;
+      this.nextSpawn = { sweat: tut.sweatFromS, fungus: tut.fungusFromS };
+    }
+  }
+
+  /** Staging data while it applies (first meeting, early in the bout). */
+  get tutorial() {
+    const t = this.cfg.opponent.tutorial;
+    return t && this.cfg.difficulty === 0 && this.t < t.untilS ? t : undefined;
   }
 
   has(item: ItemId) {
@@ -359,7 +371,7 @@ export class BoutSim {
     } else if (m.phase === 'recover' && m.t >= m.recoverMs) {
       this.emit({ type: 'moveEnd', move: m });
       this.move = null;
-      this.gapT = this.rng.range(opp.gapS[0], opp.gapS[1]) * opp.gapMul[this.oppState];
+      this.gapT = this.rng.range(opp.gapS[0], opp.gapS[1]) * opp.gapMul[this.oppState] * (this.tutorial?.gapMul ?? 1);
       this.tauntT = Math.max(this.tauntT, 1.5);
     }
   }
@@ -367,11 +379,13 @@ export class BoutSim {
   private startMove() {
     const opp = this.cfg.opponent;
     const d = this.cfg.difficulty;
-    const def = this.rng.weighted(
-      opp.moves.filter((mv) => (mv.minDifficulty ?? 0) <= d),
+    const fresh = opp.moves.find((mv) => this.tutorial && !this.used.has(mv.id) && this.t >= (this.tutorial.moveUnlockS[mv.id] ?? 0));
+    const def = fresh ?? this.rng.weighted(
+      opp.moves.filter((mv) => (mv.minDifficulty ?? 0) <= d && this.t >= (this.tutorial?.moveUnlockS[mv.id] ?? 0)),
       (mv) => mv.weights[this.oppState],
     );
     if (!def) return;
+    this.used.add(def.id);
     const over = def.harder?.[Math.min(d, def.harder.length - 1)] ?? {};
     const m: MoveInst = {
       def,
