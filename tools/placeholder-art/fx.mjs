@@ -1,0 +1,45 @@
+import { INK, drop } from './lib.mjs';
+
+export function fx(book) {
+  book.fx(
+    'puff',
+    [0, 0, 128, 128],
+    `<circle cx="64" cy="64" r="62" fill="url(#g)"/>`,
+    `<radialGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`,
+  );
+  book.fx('drop', [-14, -20, 28, 40], drop(0, 2, 1.2));
+  // Big bead that rolls down your view (the sweat-drip hazard).
+  book.fx(
+    'bead',
+    [-60, -90, 120, 170],
+    `<path d="M0 -84 C 22 -40, 54 -6, 54 28 A 54 54 0 0 1 -54 28 C -54 -6, -22 -40, 0 -84 Z" fill="#cfeeff" fill-opacity="0.72" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+     <path d="M-30 10 C -34 30, -24 52, -6 60" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.9"/>
+     <ellipse cx="22" cy="40" rx="10" ry="6" fill="#fff" opacity="0.7"/>`,
+    '',
+    [0.5, 0.53],
+  );
+  book.fx(
+    'fungus',
+    [0, 0, 260, 110],
+    `<path d="M10 80 C 20 40, 60 50, 70 30 C 90 0, 120 40, 140 24 C 170 4, 190 44, 220 34 C 250 30, 256 70, 240 86 C 200 106, 60 106, 10 80 Z" fill="#7be05a" fill-opacity="0.6" stroke="#2f7a1e" stroke-width="5"/>
+     <circle cx="60" cy="70" r="9" fill="#c8ff8a"/><circle cx="120" cy="56" r="7" fill="#c8ff8a"/><circle cx="180" cy="72" r="10" fill="#c8ff8a"/><circle cx="214" cy="56" r="6" fill="#c8ff8a"/>
+     <path d="M90 40 L 96 22 L 102 40 M160 30 L 166 12 L 172 30" stroke="#2f7a1e" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  );
+  book.fx(
+    'splash',
+    [0, 0, 220, 180],
+    `<path d="M110 10 C 140 40, 200 30, 190 80 C 214 110, 180 160, 140 150 C 120 176, 70 172, 60 146 C 20 150, 4 110, 30 86 C 10 50, 60 20, 80 40 C 86 20, 100 10, 110 10 Z" fill="#efdcb4" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+     <circle cx="80" cy="80" r="14" fill="#fff6e4"/><circle cx="140" cy="100" r="10" fill="#fff6e4"/>`,
+  );
+  book.fx(
+    'wave',
+    [0, 0, 900, 360],
+    `<rect width="900" height="360" fill="url(#w)"/>`,
+    `<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b" stop-opacity="0"/><stop offset="0.5" stop-color="#ffd1a0" stop-opacity="0.75"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></linearGradient>`,
+  );
+  book.fx(
+    'note',
+    [0, 0, 60, 70],
+    `<path d="M20 54 L 20 10 L 52 4 L 52 46" stroke="${INK}" stroke-width="6" fill="none" stroke-linejoin="round"/><ellipse cx="14" cy="56" rx="12" ry="9" fill="#5fb0ff" stroke="${INK}" stroke-width="4"/><ellipse cx="46" cy="48" rx="12" ry="9" fill="#5fb0ff" stroke="${INK}" stroke-width="4"/>`,
+  );
+}

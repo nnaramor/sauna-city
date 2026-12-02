@@ -1,0 +1,123 @@
+/**
+ * ALL balance numbers live here. Change values, reload, play.
+ *
+ * Units:
+ *   heat          0..100 (player passes out at 100)
+ *   rates         heat % per REAL second
+ *   ms / s        real time unless the name says "game"
+ *   game seconds  the clock on screen (real seconds × venue timeScale)
+ */
+
+export const TUNING = {
+  sim: {
+    hz: 60,
+  },
+
+  player: {
+    /** Heat added on top of the base rate per unit of room boost (ladle steam lingering). */
+    roomBoostHeatMul: 1.0,
+    /** Base-rate multiplier at full off-center (|head| = 1). Linear from offCenterFree. */
+    offCenterMaxMul: 2.6,
+    /** Head offset below this costs nothing. */
+    offCenterFree: 0.3,
+  },
+
+  balance: {
+    /** Random wander force at 0 Heat and at 100 Heat (head units / s). */
+    wanderAtCool: 0.10,
+    wanderAtHot: 0.95,
+    /** How quickly the wander direction changes (higher = twitchier). */
+    wanderChangeRate: 0.9,
+    /** Self-centering spring at 0 Heat and at 100 Heat (fades as you cook). */
+    springAtCool: 1.2,
+    springAtHot: 0.15,
+    /** How hard full tilt (or full drag) pushes the head (head units / s). */
+    controlGain: 2.2,
+    /** Seconds pinned at the edge before a stagger. */
+    staggerAfterS: 0.55,
+    staggerHeat: 7,
+    staggerStunS: 1.1,
+    /** Tilt angle (degrees) that counts as full input at sensitivity 1. */
+    tiltFullDeg: 22,
+    /** Front/back tilt counts less than left/right. */
+    tiltYWeight: 0.6,
+  },
+
+  hazards: {
+    sweat: {
+      formMs: 800, // bead forms at the top of your view (telegraph)
+      windowMs: 1500, // bead slides toward your eye: swipe up now
+      perfectFrac: 0.4,
+      missBlurS: 3.2,
+      missHeat: 2,
+    },
+    fungus: {
+      creepMs: 1700, // green shimmer creeps across the floor
+      windowMs: 1100, // it's at your feet: tap Feet / Flip Flops
+      perfectFrac: 0.4,
+      missItchS: 4.0,
+      missHeat: 3,
+      /** Bare feet (no flip flops): window multiplier and balance kick on use. */
+      bareWindowMul: 0.75,
+      bareBalanceKick: 0.35,
+    },
+  },
+
+  moves: {
+    ladle: {
+      cooldownS: 3.5,
+      selfHeat: 3,
+      /** Room boost added (decays). Raises everyone's heat. */
+      roomBoost: 0.45,
+      roomBoostDecayS: 7,
+      /** Game seconds removed from his exit time. */
+      pressure: 3,
+      /** Multiplier when thrown during his recovery (after he whiffed). */
+      punishMul: 2.5,
+      /** Multiplier when thrown within this window after your perfect counter. */
+      afterPerfectWindowS: 1.0,
+      afterPerfectMul: 1.4,
+    },
+    towel: {
+      cooldownS: 0.3,
+      /** Bare hand window multiplier (no towel owned). */
+      bareWindowMul: 0.8,
+    },
+    dodge: {
+      durationS: 0.42,
+      cooldownS: 0.35,
+    },
+    loyly: {
+      /** Meter gained per perfect counter (0..1). */
+      perPerfect: 0.15,
+      /** Extra for a dodge followed by a ladle within afterPerfectWindowS. */
+      perDodgeLadle: 0.1,
+      pressure: 35,
+      /** Pressure trickle while his room is scorched (game s per real s). */
+      roomBoost: 0.0,
+    },
+  },
+
+  opponent: {
+    /** Pressure added per real second per unit of room boost (lingering ladle steam). */
+    roomBoostPressurePerS: 0.6,
+    /** Driving him out this fraction before his drawn exit earns the early bonus. */
+    earlyExitFrac: 0.15,
+    /** Revealed-heat thresholds for taunt / behaviour states. */
+    states: { warming: 0.35, cooking: 0.6, breaking: 0.85 },
+  },
+
+  se: {
+    /** SE per game minute survived = perGameMinute × venue multiplier. */
+    perGameMinute: 3,
+    earlyExitBonus: 40,
+    perPerfect: 3,
+    /** Bonus per this many real seconds without taking a hit. */
+    noHitStretchS: 30,
+    noHitStretchBonus: 6,
+    walkOutFrac: 0.5,
+    passOutFrac: 0.35,
+  },
+} as const;
+
+export type Tuning = typeof TUNING;

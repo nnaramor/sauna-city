@@ -1,0 +1,25 @@
+{
+  "name": "sauna-survivor",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "art": "node tools/placeholder-art/build.mjs",
+    "bot": "vitest run tests/balance.test.ts"
+  },
+  "dependencies": {
+    "idb": "^8.0.4",
+    "pixi.js": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

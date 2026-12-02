@@ -1,0 +1,69 @@
+/**
+ * Headless balance bot. Plays bouts against BoutSim with a modelled human:
+ * reaction-time distribution, miss rate, laggy tilt correction, a ladle policy.
+ * Used by tests/balance.test.ts to check the "good player wins in 2–4 tries" curve.
+ */
+import { BoutSim, type BoutConfig, type Command } from '../src/sim/BoutSim';
+import { scoreBout, type BoutResult } from '../src/sim/score';
+import { Rng, clamp } from '../src/sim/rng';
+
+export interface Skill {
+  name: string;
+  reactMs: number;
+  reactSd: number;
+  miss: number;
+  wrongSide: number;
+  tiltGain: number;
+  tiltLagMs: number;
+  /** Will ladle in punish windows while own heat is below this. */
+  ladleHeatCap: number;
+  /** Chance per second to throw a non-punish ladle while cool. */
+  ladleRandom: number;
+}
+
+export const SKILLS: Record<string, Skill> = {
+  good: { name: 'good', reactMs: 330, reactSd: 110, miss: 0.06, wrongSide: 0.05, tiltGain: 2.4, tiltLagMs: 140, ladleHeatCap: 82, ladleRandom: 0.08 },
+  average: { name: 'average', reactMs: 470, reactSd: 170, miss: 0.13, wrongSide: 0.12, tiltGain: 1.8, tiltLagMs: 220, ladleHeatCap: 75, ladleRandom: 0.12 },
+  weak: { name: 'weak', reactMs: 640, reactSd: 240, miss: 0.25, wrongSide: 0.25, tiltGain: 1.2, tiltLagMs: 320, ladleHeatCap: 70, ladleRandom: 0.2 },
+};
+
+export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResult & { sim: BoutSim } {
+  const sim = new BoutSim(cfg);
+  const rng = new Rng(seed * 7919 + 13);
+  const pending: Array<{ at: number; cmd: Command }> = [];
+  const headHist: Array<{ x: number; y: number }> = [];
+  const lagSteps = Math.round(skill.tiltLagMs / (1000 / 60));
+  const react = () => Math.max(120, skill.reactMs + (rng.next() + rng.next() + rng.next() - 1.5) * 2 * skill.reactSd) / 1000;
+  const schedule = (cmd: Command, delayS: number) => pending.push({ at: sim.t + delayS, cmd });
+
+  while (!sim.ended && sim.t < 600) {
+    headHist.push({ ...sim.head });
+    const lagged = headHist[Math.max(0, headHist.length - 1 - lagSteps)];
+    if (headHist.length > 200) headHist.shift();
+    sim.setControl(clamp(-lagged.x * skill.tiltGain, -1, 1), clamp(-lagged.y * skill.tiltGain, -1, 1));
+
+    for (let i = pending.length - 1; i >= 0; i--) {
+      if (pending[i].at <= sim.t) {
+        sim.send(pending[i].cmd);
+        pending.splice(i, 1);
+      }
+    }
+
+    const events = sim.update(1 / 60);
+    for (const e of events) {
+      if (e.type === 'hazardWindow' && !rng.chance(skill.miss)) {
+        schedule({ type: e.hazard.kind === 'sweat' ? 'towel' : 'feet' }, react());
+      } else if (e.type === 'moveStrike' && e.move.def.kind === 'dodge' && !rng.chance(skill.miss)) {
+        const correct: 'L' | 'R' = e.move.aim === 'L' ? 'R' : 'L';
+        const side = rng.chance(skill.wrongSide) ? e.move.aim : correct;
+        schedule({ type: 'dodge', side }, react() * 0.8);
+      } else if (e.type === 'moveRecover' && (e.move.whiffed || e.move.def.alwaysPunishable)) {
+        if (sim.heat < skill.ladleHeatCap) schedule({ type: 'ladle' }, react());
+      } else if (e.type === 'loylyReady') {
+        schedule({ type: 'loyly' }, 1.5);
+      }
+    }
+    if (!sim.move && sim.heat < 45 && rng.chance(skill.ladleRandom / 60)) schedule({ type: 'ladle' }, 0);
+  }
+  return { ...scoreBout(sim), sim };
+}

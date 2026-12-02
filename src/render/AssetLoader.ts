@@ -1,0 +1,99 @@
+import { Assets, Texture } from 'pixi.js';
+
+/**
+ * Everything visual is loaded through public/assets/manifest.json.
+ * Swap any `src` for a PNG (same framing) and nothing else needs to change. See ASSETS.md.
+ */
+
+export interface FrameEntry {
+  src: string;
+  w: number;
+  h: number;
+  /** Pivot inside the image, 0..1. */
+  anchor: [number, number];
+}
+export interface PartEntry {
+  parent: string | null;
+  /** Joint position in the character's own coordinate space. */
+  pivot: [number, number];
+  z: number;
+  hidden?: boolean;
+  alpha?: number;
+  frames: Record<string, FrameEntry>;
+}
+export interface CharacterEntry {
+  origin: [number, number];
+  scale: number;
+  parts: Record<string, PartEntry>;
+}
+export interface PropEntry extends FrameEntry {
+  pos: [number, number];
+  layer: 'back' | 'mid' | 'front';
+  z: number;
+}
+export interface AssetManifest {
+  version: number;
+  characters: Record<string, CharacterEntry>;
+  venues: Record<string, { props: Record<string, PropEntry> }>;
+  fx: Record<string, FrameEntry>;
+}
+
+const BASE = import.meta.env.BASE_URL + 'assets/';
+let manifest: AssetManifest | null = null;
+const textures = new Map<string, Texture>();
+
+/** Rasterization scale for SVG placeholders (PNGs load at native size). */
+const SVG_RES = Math.min(2, Math.max(1.25, (globalThis.devicePixelRatio || 1) * 0.6));
+
+export async function loadManifest(): Promise<AssetManifest> {
+  if (manifest) return manifest;
+  const res = await fetch(BASE + 'manifest.json');
+  manifest = (await res.json()) as AssetManifest;
+  return manifest;
+}
+
+async function loadFrame(f: FrameEntry) {
+  if (textures.has(f.src)) return;
+  const url = BASE + f.src;
+  const isSvg = f.src.toLowerCase().endsWith('.svg');
+  const tex = (await Assets.load({ src: url, data: isSvg ? { resolution: SVG_RES } : undefined })) as Texture;
+  textures.set(f.src, tex);
+}
+
+/** Load the textures for the given characters, venue and all fx. */
+export async function loadBundle(opts: { characters: string[]; venue: string }, onProgress?: (p: number) => void) {
+  const m = await loadManifest();
+  const frames: FrameEntry[] = [];
+  for (const id of opts.characters) {
+    const c = m.characters[id];
+    if (!c) throw new Error(`manifest: no character "${id}"`);
+    for (const p of Object.values(c.parts)) frames.push(...Object.values(p.frames));
+  }
+  const v = m.venues[opts.venue];
+  if (!v) throw new Error(`manifest: no venue "${opts.venue}"`);
+  frames.push(...Object.values(v.props));
+  frames.push(...Object.values(m.fx));
+  let done = 0;
+  await Promise.all(
+    frames.map(async (f) => {
+      await loadFrame(f);
+      onProgress?.(++done / frames.length);
+    }),
+  );
+  return m;
+}
+
+/**
+ * Texture for a frame, sized to the manifest's w×h in design units. A PNG replacement
+ * drawn at 2× (or any scale) still lands at the right size.
+ */
+export function tex(f: FrameEntry): Texture {
+  const t = textures.get(f.src);
+  if (!t) throw new Error(`texture not loaded: ${f.src}`);
+  return t;
+}
+
+export function getManifest(): AssetManifest {
+  if (!manifest) throw new Error('manifest not loaded');
+  return manifest;
+}

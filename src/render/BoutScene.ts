@@ -1,0 +1,860 @@
+import { Application, BlurFilter, Container, DisplacementFilter, Sprite } from 'pixi.js';
+import { BoutSim, type BoutConfig, type HazardInst, type SimEvent } from '../sim/BoutSim';
+import { scoreBout, type BoutResult } from '../sim/score';
+import { getManifest, tex } from './AssetLoader';
+import { Rig } from './rig/Rig';
+import { Animator, mirrorClip } from './rig/Animator';
+import { BRODY_CLIPS } from './clips/brody';
+import { PLAYER_CLIPS } from './clips/player';
+import { Steam, makeNoiseTexture } from './fx/Steam';
+import { Hud } from '../ui/hud/Hud';
+import { audio } from '../audio/AudioEngine';
+import { haptic } from '../platform/haptics';
+import { tilt } from '../input/Tilt';
+import { attachGestures } from '../input/Gestures';
+import { settings, memGet, memSet } from '../ui/settings';
+import { NAMES } from '../config/names';
+
+const W = 720;
+const H = 1560;
+const SAFE_H = 1280;
+const SEAT = { x: 360, y: 752 };
+const PLAYER_Y = 1020;
+/** Room + opponent sit a bit lower so the HUD strip never covers his face. */
+const WORLD_DY = 100;
+const STOVE = { x: 640, y: 990 };
+
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+interface Tween {
+  t: number;
+  dur: number;
+  fn: (u: number) => void;
+  done?: () => void;
+}
+
+export class BoutScene {
+  readonly sim: BoutSim;
+  private app: Application;
+  private onEnd: (r: BoutResult, sim: BoutSim) => void;
+
+  private camera = new Container();
+  private world = new Container();
+  private lens = new Container();
+  private back = new Container();
+  private mid = new Container();
+  private front = new Container();
+  private floorFx = new Container();
+  private projFx = new Container();
+  private props = new Map<string, Sprite>();
+  private brody: Rig;
+  private brodyAnim = new Animator();
+  private player: Rig;
+  private playerAnim = new Animator();
+  private steam: Steam;
+  private shimmerSprite: Sprite;
+  private shimmer: DisplacementFilter;
+  private blur = new BlurFilter({ strength: 0, quality: 2 });
+  private hud: Hud;
+  private beads = new Map<number, Sprite>();
+  private fungi = new Map<number, Sprite>();
+  private splash: Sprite | null = null;
+  private lensSplat: Sprite | null = null;
+  private waves: Array<{ s: Sprite; t: number; dur: number; y0: number; y1: number; up: boolean }> = [];
+  private drops: Array<{ s: Sprite; vy: number; vx: number; life: number }> = [];
+  private notes: Array<{ s: Sprite; life: number; vx: number }> = [];
+  private tweens: Tween[] = [];
+
+  private scale = 1;
+  private viewH = H;
+  private shake = 0;
+  private benchJolt = 0;
+  private dodgeX = 0;
+  private sweatBoost = 0;
+  private flushBoost = 0;
+  private glanceT = 8;
+  private fidgetT = 9;
+  private dripT = 4;
+  private talkT = 0;
+  private talkOpen = false;
+  private introT = 2.2;
+  private ended = false;
+  private endT = 0;
+  private time = 0;
+  private keys = new Set<string>();
+  private hintShown = new Set<string>();
+  private destroyed = false;
+  private tick = () => this.update(this.app.ticker.deltaMS / 1000);
+  private onResize = () => this.resize();
+  private onKeyDown = (e: KeyboardEvent) => this.key(e, true);
+  private onKeyUp = (e: KeyboardEvent) => this.key(e, false);
+
+  constructor(app: Application, overlay: HTMLElement, cfg: BoutConfig, onEnd: (r: BoutResult, sim: BoutSim) => void) {
+    this.app = app;
+    this.onEnd = onEnd;
+    this.sim = new BoutSim(cfg);
+    const m = getManifest();
+
+    // ---- venue
+    const venue = m.venues[cfg.venue.id];
+    for (const [id, p] of Object.entries(venue.props).sort((a, b) => a[1].z - b[1].z)) {
+      const s = new Sprite(tex(p));
+      s.anchor.set(p.anchor[0], p.anchor[1]);
+      s.width = p.w;
+      s.height = p.h;
+      s.position.set(p.pos[0], p.pos[1]);
+      ({ back: this.back, mid: this.mid, front: this.front })[p.layer].addChild(s);
+      this.props.set(id, s);
+    }
+    const sl = this.props.get('speakerLight');
+    if (sl) sl.alpha = 0;
+
+    // ---- characters
+    this.brody = new Rig(m.characters[cfg.opponent.id]);
+    this.brody.root.position.set(SEAT.x, SEAT.y);
+    this.brodyAnim.play('base', BRODY_CLIPS.idle);
+    this.player = new Rig(m.characters.player);
+    this.player.root.position.set(0, PLAYER_Y);
+    this.playerAnim.play('base', PLAYER_CLIPS.idle);
+
+    // ---- steam + shimmer
+    this.steam = new Steam(tex(m.fx.puff), settings.reducedMotion ? 160 : 300);
+    this.steam.density = cfg.venue.steamDensity;
+    this.shimmerSprite = new Sprite(makeNoiseTexture());
+    this.shimmerSprite.scale.set(4);
+    this.shimmer = new DisplacementFilter({ sprite: this.shimmerSprite, scale: 0 });
+    this.shimmer.resolution = 1;
+    this.blur.resolution = 0.5;
+
+    this.world.addChild(this.back, this.brody.root, this.mid, this.floorFx, this.front, this.steam.view, this.projFx, this.shimmerSprite);
+    this.world.y = WORLD_DY;
+    this.camera.addChild(this.world, this.player.root);
+    app.stage.addChild(this.camera, this.lens);
+    this.applyFilters();
+
+    // ---- HUD + input
+    this.hud = new Hud(overlay, this.sim, {
+      feet: () => this.sim.send({ type: 'feet' }),
+      ladle: () => this.sim.send({ type: 'ladle' }),
+      loyly: () => this.sim.send({ type: 'loyly' }),
+      walkout: () => this.sim.send({ type: 'walkout' }),
+    });
+    attachGestures(this.hud.gestureLayer, {
+      swipeUp: () => {
+        haptic('tap');
+        this.sim.send({ type: 'towel' });
+      },
+      swipe: (side) => {
+        haptic('tap');
+        this.sim.send({ type: 'dodge', side });
+      },
+    });
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('keydown', this.onKeyDown);
+    window.addEventListener('keyup', this.onKeyUp);
+    this.resize();
+
+    // ---- intro: steam rolls out, he looks up
+    this.brodyAnim.play('overlay', { dur: 2000, tracks: { head: [{ t: 0, rot: 0.05, y: 14 }, { t: 1300, rot: 0.05, y: 14 }, { t: 1700, e: 'out' }] }, frames: { eyes: [[0, 'closed'], [1450, 'open']], mouth: [[0, 'flat'], [1600, 'smirk']] } });
+    this.steam.wave(1600, 300, 40, 1.6);
+    audio.startAmbient();
+    tilt.calibrate();
+    this.hud.hint(`${NAMES.opponents[cfg.opponent.id]} looks up…`, 1.8);
+    app.ticker.add(this.tick);
+  }
+
+  // ------------------------------------------------------------------ layout
+  private resize() {
+    const w = this.app.screen.width;
+    const h = this.app.screen.height;
+    let s = w / W;
+    if (h / s < SAFE_H) s = h / SAFE_H;
+    this.scale = s;
+    this.viewH = h / s;
+    for (const c of [this.camera, this.lens]) {
+      c.scale.set(s);
+      c.position.set(w / 2, h / 2);
+      const top = Math.min(60, Math.max(0, H - this.viewH) / 2);
+      c.pivot.set(W / 2, top + this.viewH / 2);
+    }
+  }
+
+  private viewTop() {
+    return this.lens.pivot.y - this.viewH / 2;
+  }
+
+  private applyFilters() {
+    const wantShimmer = !settings.reducedMotion;
+    this.world.filters = wantShimmer ? [this.shimmer] : [];
+  }
+
+  private toScreen(c: Container, dx = 0, dy = 0) {
+    const p = c.toGlobal({ x: dx, y: dy });
+    return { x: p.x, y: p.y };
+  }
+
+  private key(e: KeyboardEvent, down: boolean) {
+    if (down) this.keys.add(e.key);
+    else this.keys.delete(e.key);
+    if (!down || e.repeat) return;
+    const k = e.key.toLowerCase();
+    if (k === 'arrowup' || k === 'w') this.sim.send({ type: 'towel' });
+    else if (k === 'arrowleft' || k === 'q') this.sim.send({ type: 'dodge', side: 'L' });
+    else if (k === 'arrowright' || k === 'e') this.sim.send({ type: 'dodge', side: 'R' });
+    else if (k === 'f') this.sim.send({ type: 'feet' });
+    else if (k === 'l') this.sim.send({ type: 'ladle' });
+    else if (k === ' ') this.sim.send({ type: 'loyly' });
+  }
+
+  private readControl(dt: number) {
+    if (settings.control === 'tilt' && tilt.hasData) return tilt.read(dt);
+    const d = this.hud.readDrag?.();
+    if (d && (d.x || d.y)) return d;
+    let x = 0,
+      y = 0;
+    if (this.keys.has('a') || this.keys.has('A')) x -= 1;
+    if (this.keys.has('d') || this.keys.has('D')) x += 1;
+    if (this.keys.has('s') || this.keys.has('S')) y += 1;
+    if (this.keys.has('x') || this.keys.has('X')) y -= 1;
+    return { x, y };
+  }
+
+  private once(id: string, text: string, s = 3.4) {
+    if (this.sim.cfg.opponent.id !== 'brody' || this.hintShown.has(id)) return;
+    const n = memGet('hint.' + id);
+    if (n >= 2) return;
+    this.hintShown.add(id);
+    memSet('hint.' + id, n + 1);
+    this.hud.hint(text, s);
+  }
+
+  // ------------------------------------------------------------------ frame
+  private update(dt: number) {
+    if (this.destroyed) return;
+    dt = Math.min(dt, 0.05);
+    this.time += dt;
+    const sim = this.sim;
+
+    if (this.introT > 0) {
+      this.introT -= dt;
+      if (this.introT <= 0) {
+        this.once('balance', settings.control === 'tilt' && tilt.hasData ? 'Tilt your phone to keep your head <b>centered</b>' : 'Drag the pad to keep your head <b>centered</b>', 4);
+      }
+    } else if (!this.ended) {
+      const c = this.readControl(dt);
+      sim.setControl(c.x, c.y);
+      for (const e of sim.update(dt)) this.handle(e);
+      if (Math.hypot(sim.head.x, sim.head.y) > 0.72) this.once('offcenter', 'Off-center = you heat up <b>faster</b>. Straighten up!');
+      if (sim.punishOpen && sim.cd.ladle <= 0 && sim.has('ladle')) this.once('punish', 'He’s open! Tap <b>LADLE</b> now', 2.5);
+    } else {
+      this.endT += dt;
+    }
+
+    this.updateTweens(dt);
+    this.updateBrody(dt);
+    this.updatePlayer(dt);
+    this.updateHazards();
+    this.updateFx(dt);
+    this.updateCamera(dt);
+    this.hud.update(sim, dt);
+    if (!this.ended) audio.update(dt, sim.heat, this.roomHeat());
+    if (this.hud.bubbleVisible) {
+      const p = this.toScreen(this.brody.node('head')!, 0, -205);
+      this.hud.positionBubble(p.x, p.y);
+    }
+  }
+
+  private roomHeat() {
+    return Math.min(1, this.sim.cfg.venue.roomTemp + this.sim.roomBoost * 0.8 + this.sim.heat / 400);
+  }
+
+  // ------------------------------------------------------------------ events
+  private handle(e: SimEvent) {
+    const sim = this.sim;
+    switch (e.type) {
+      case 'moveWindup': {
+        const id = e.move.def.id;
+        this.playBrodyAction('windup_' + id, e.move.aim, true);
+        if (id === 'curls') {
+          audio.grunt();
+          this.once('curls', 'Bench shake coming — <b>hold your balance</b>!');
+        } else if (id === 'shaker') {
+          audio.rattle(e.move.windupMs);
+          this.once('dodge', 'Bottle’s loose! <b>Swipe ← or →</b> to dodge', 3);
+        } else if (id === 'aux') audio.auxTap();
+        if (e.callout) this.say(e.callout, 'shout');
+        break;
+      }
+      case 'moveStrike': {
+        const id = e.move.def.id;
+        this.playBrodyAction('strike_' + id, e.move.aim, true);
+        if (id === 'shaker') this.launchSplash(e.move.aim, e.move.strikeMs);
+        if (id === 'aux') {
+          this.once('aux', 'Music speeds up hazards. He’s vibing — <b>LADLE</b> him!', 3.5);
+        }
+        break;
+      }
+      case 'balanceKick':
+        audio.creak(0.9 + Math.random() * 0.3);
+        this.benchJolt = 1;
+        this.shake = Math.max(this.shake, 6 * e.force);
+        break;
+      case 'moveResolved': {
+        const scr = this.toScreen(this.brody.node('head')!, 0, 80);
+        if (e.result === 'perfect') {
+          audio.perfect();
+          this.hud.callout('PERFECT!', 'good', scr.x, scr.y + 120);
+        } else if (e.result === 'beaten') {
+          this.hud.callout(e.move.def.kind === 'dodge' ? 'DODGED' : 'STEADY', 'info', scr.x, scr.y + 120);
+        }
+        if (e.move.def.id === 'shaker') this.resolveSplash(e.result !== 'hit', e.move.aim);
+        break;
+      }
+      case 'moveRecover': {
+        const id = e.move.def.id;
+        this.playBrodyAction('recover_' + id, e.move.aim, false);
+        break;
+      }
+      case 'moveEnd':
+        this.brodyAnim.stop('action');
+        break;
+      case 'hazardSpawn':
+        if (e.hazard.kind === 'sweat') {
+          audio.drip();
+          this.spawnBead(e.hazard);
+        } else {
+          this.spawnFungus(e.hazard);
+          this.once('fungus', 'Foot fungus creeping in! Tap <b>FEET</b> when it reaches you', 3.5);
+        }
+        break;
+      case 'hazardWindow':
+        if (e.hazard.kind === 'sweat') this.once('sweat', '<b>Swipe UP</b> to wipe the sweat!', 2.5);
+        break;
+      case 'hazardResolved':
+        this.resolveHazardFx(e.hazard, e.result);
+        if (e.result === 'perfect') {
+          audio.perfect();
+          this.hud.callout('PERFECT!', 'good');
+        } else if (e.result === 'miss') {
+          audio.fail();
+          this.hud.callout(e.hazard.kind === 'sweat' ? 'SWEAT IN YOUR EYES' : 'ITCHY!', 'bad');
+        }
+        break;
+      case 'towel':
+        this.playerAnim.play('action', PLAYER_CLIPS.towel);
+        audio.swish();
+        break;
+      case 'feet':
+        this.playerAnim.play('action', PLAYER_CLIPS.feet);
+        audio.thud();
+        break;
+      case 'dodge':
+        audio.whoosh();
+        break;
+      case 'ladle': {
+        this.playerAnim.play('action', PLAYER_CLIPS.ladle);
+        setTimeout(() => this.ladleFx(false, e.punish), 170);
+        if (e.punish) {
+          haptic('success');
+          const scr = this.toScreen(this.brody.node('head')!, 0, 0);
+          this.hud.callout('PUNISH!', 'good', scr.x, scr.y + 60);
+        }
+        break;
+      }
+      case 'loyly':
+        this.ladleFx(true, true);
+        this.hud.callout('LÖYLY!!', 'good');
+        break;
+      case 'loylyReady':
+        audio.ready();
+        this.hud.callout('LÖYLY READY', 'info');
+        this.once('loyly', 'Perfect counters charged your <b>LÖYLY</b>. Unleash it!', 3);
+        break;
+      case 'perfect':
+        break;
+      case 'playerHit':
+        this.playerAnim.play('overlay', PLAYER_CLIPS.hit);
+        this.shake = Math.max(this.shake, 10 + e.heat * 2);
+        audio.oof();
+        haptic('hit');
+        break;
+      case 'stagger':
+        audio.dizzy();
+        this.hud.callout('STAGGERED!', 'bad');
+        break;
+      case 'taunt': {
+        const crack = sim.oppRevealed > 0.85 ? 1 : 0;
+        this.say(e.text, 'talk', crack);
+        break;
+      }
+      case 'hazardRush':
+        audio.startMusic(e.s);
+        break;
+      case 'stateChange':
+        break;
+      case 'end':
+        this.finish(e.outcome);
+        break;
+    }
+  }
+
+  private say(text: string, kind: 'talk' | 'shout', crack = 0) {
+    const p = this.toScreen(this.brody.node('head')!, 0, -205);
+    this.hud.bubble(text, p.x, p.y, kind, crack);
+    this.talkT = 0;
+  }
+
+  private playBrodyAction(name: string, aim: 'L' | 'R', hold: boolean) {
+    const clip = BRODY_CLIPS[name];
+    if (!clip) return;
+    const mirror = aim === 'R' && name.endsWith('curls');
+    this.brodyAnim.play('action', mirror ? mirrorClip(clip) : clip, { hold });
+  }
+
+  // ------------------------------------------------------------------ brody
+  private updateBrody(dt: number) {
+    const sim = this.sim;
+    const r = Math.min(1, sim.oppRevealed + this.sweatBoost * 0.5);
+    this.sweatBoost = Math.max(0, this.sweatBoost - dt * 0.5);
+    this.flushBoost = Math.max(0, this.flushBoost - dt * 0.8);
+    this.brodyAnim.setSpeed('base', 1 + 1.6 * sim.oppRevealed);
+    this.brodyAnim.update(dt * 1000);
+
+    // Tells: glances at the door, fidgets.
+    if (!this.ended && this.introT <= 0) {
+      const busy = this.brodyAnim.isPlaying('action') || this.brodyAnim.isPlaying('overlay');
+      if (sim.oppRevealed > 0.3) {
+        this.glanceT -= dt;
+        if (this.glanceT <= 0 && !busy) {
+          this.brodyAnim.play('overlay', BRODY_CLIPS.glance);
+          this.glanceT = lerp(11, 2.6, (sim.oppRevealed - 0.3) / 0.7) * (0.8 + Math.random() * 0.4);
+        }
+      }
+      if (sim.oppRevealed > 0.5) {
+        this.fidgetT -= dt;
+        if (this.fidgetT <= 0 && !busy) {
+          this.brodyAnim.play('overlay', BRODY_CLIPS.fidget);
+          audio.creak(1.2);
+          this.fidgetT = lerp(9, 3, (sim.oppRevealed - 0.5) / 0.5) * (0.8 + Math.random() * 0.4);
+        }
+      }
+      if (sim.oppRevealed > 0.45) {
+        this.dripT -= dt;
+        if (this.dripT <= 0) {
+          this.spawnDrop();
+          this.dripT = lerp(3, 0.5, (sim.oppRevealed - 0.45) / 0.55);
+        }
+      }
+    }
+
+    // Faces: clip frames win, then talking, then heat-state defaults.
+    const A = this.brodyAnim.frames;
+    let mouth = r < 0.6 ? 'smirk' : r < 0.85 ? 'flat' : 'o';
+    if (this.hud.bubbleVisible) {
+      this.talkT -= dt;
+      if (this.talkT <= 0) {
+        this.talkOpen = !this.talkOpen;
+        this.talkT = 0.09 + Math.random() * 0.08;
+      }
+      mouth = this.talkOpen ? 'talk' : mouth === 'o' ? 'flat' : mouth;
+    }
+    this.brody.setFrame('mouth', A.get('mouth') ?? mouth);
+    this.brody.setFrame('eyes', A.get('eyes') ?? (r < 0.6 ? 'open' : 'squint'));
+    this.brody.setFrame('brows', A.get('brows') ?? (r < 0.85 ? 'neutral' : 'worried'));
+    for (const [id, v] of this.brodyAnim.show) this.brody.setVisible(id, v);
+    if (!this.brodyAnim.show.has('shaker')) this.brody.setVisible('shaker', false);
+    if (!this.brodyAnim.show.has('phone')) this.brody.setVisible('phone', false);
+
+    this.brody.setAlpha('sweatHead', smooth(0.12, 0.6, r));
+    this.brody.setFrame('sweatHead', r > 0.62 ? 'heavy' : 'light');
+    this.brody.setAlpha('sweatBody', smooth(0.3, 0.8, r));
+    this.brody.setFrame('sweatBody', r > 0.7 ? 'heavy' : 'light');
+    this.brody.setAlpha('flush', Math.min(1, smooth(0.28, 0.95, sim.oppRevealed) * 0.95 + this.flushBoost));
+
+    // heavier breathing as he cooks
+    const br = Math.sin(this.time * (2.6 + 5 * sim.oppRevealed)) * 0.012 * sim.oppRevealed;
+    this.brodyAnim.add('torso', { sy: 1 + br });
+    this.brody.applyPose(this.brodyAnim.pose);
+
+    // speaker light blinks during aux windup / music
+    const sl = this.props.get('speakerLight');
+    if (sl) {
+      const m = sim.move;
+      const auxWind = m && m.def.id === 'aux' && m.phase === 'windup';
+      sl.alpha = auxWind ? (Math.sin(this.time * 18) > 0 ? 1 : 0.2) : sim.rushS > 0 ? 0.5 + 0.5 * Math.sin(this.time * 13.4) : 0;
+      if (sim.rushS > 0 && Math.random() < dt * 3) this.spawnNote();
+    }
+  }
+
+  private spawnDrop() {
+    const head = this.brody.node('head')!;
+    const p = this.world.toLocal(head.toGlobal({ x: (Math.random() - 0.5) * 140, y: -40 + Math.random() * 40 }));
+    const s = new Sprite(tex(getManifest().fx.drop));
+    s.anchor.set(0.5);
+    s.position.set(p.x, p.y);
+    s.scale.set(0.9 + Math.random() * 0.4);
+    this.projFx.addChild(s);
+    this.drops.push({ s, vy: 40, vx: (Math.random() - 0.5) * 40, life: 1.2 });
+  }
+
+  private spawnNote() {
+    const sp = this.props.get('speaker');
+    if (!sp) return;
+    const s = new Sprite(tex(getManifest().fx.note));
+    s.anchor.set(0.5);
+    s.position.set(sp.x + 50, sp.y + 20);
+    s.scale.set(0.8);
+    this.projFx.addChild(s);
+    this.notes.push({ s, life: 1.4, vx: (Math.random() - 0.3) * 60 });
+  }
+
+  // ------------------------------------------------------------------ player
+  private updatePlayer(dt: number) {
+    const sim = this.sim;
+    this.playerAnim.update(dt * 1000);
+    // balance: your head drifts with the sim
+    this.playerAnim.add('head', { x: sim.head.x * 70, y: sim.head.y * 40, rot: sim.head.x * 0.22 });
+    this.playerAnim.add('back', { rot: sim.head.x * 0.03 });
+    if (sim.stunS > 0) this.playerAnim.add('head', { rot: Math.sin(this.time * 9) * 0.12 });
+    this.player.applyPose(this.playerAnim.pose);
+    this.player.setAlpha('sweat', smooth(40, 90, sim.heat));
+    // dodge lean
+    const target = sim.dodgeS > 0 ? (sim.dodgeSide === 'L' ? -1 : 1) : 0;
+    this.dodgeX += (target - this.dodgeX) * (1 - Math.exp(-dt * (target ? 22 : 9)));
+    this.player.root.x = this.dodgeX * 150;
+    this.player.root.rotation = this.dodgeX * 0.14;
+  }
+
+  // ------------------------------------------------------------------ hazards
+  private spawnBead(h: HazardInst) {
+    const s = new Sprite(tex(getManifest().fx.bead));
+    s.anchor.set(0.5);
+    s.scale.set(0);
+    s.x = h.side === 'L' ? 220 : 500;
+    this.lens.addChild(s);
+    this.beads.set(h.id, s);
+  }
+
+  private spawnFungus(h: HazardInst) {
+    const s = new Sprite(tex(getManifest().fx.fungus));
+    s.anchor.set(0.5);
+    s.alpha = 0;
+    this.floorFx.addChild(s);
+    this.fungi.set(h.id, s);
+  }
+
+  private updateHazards() {
+    const top = this.viewTop();
+    for (const h of this.sim.hazards) {
+      if (h.kind === 'sweat') {
+        const s = this.beads.get(h.id);
+        if (!s) continue;
+        if (h.phase === 'tele') {
+          const u = h.t / h.teleMs;
+          s.scale.set(0.9 * smooth(0, 1, u));
+          s.y = top + 110;
+          s.rotation = Math.sin(this.time * 6) * 0.05;
+        } else {
+          const u = h.t / h.windowMs;
+          s.y = top + 110 + u * this.viewH * 0.34;
+          s.scale.set(0.9 + u * 0.35);
+          s.rotation = 0;
+        }
+      } else {
+        const s = this.fungi.get(h.id);
+        if (!s) continue;
+        const sx = h.side === 'L' ? -140 : 860;
+        if (h.phase === 'tele') {
+          const u = h.t / h.teleMs;
+          s.x = lerp(sx, h.side === 'L' ? 280 : 440, u);
+          s.y = lerp(1150, 1270, u);
+          s.alpha = Math.min(1, u * 3) * (0.75 + 0.25 * Math.sin(this.time * 20));
+          s.scale.set(lerp(0.8, 1.2, u), lerp(0.8, 1.0, u));
+        } else {
+          const pulse = 1.2 + 0.12 * Math.sin(this.time * 18);
+          s.scale.set(pulse, 1.05);
+          s.alpha = 0.85 + 0.15 * Math.sin(this.time * 30);
+        }
+      }
+    }
+  }
+
+  private resolveHazardFx(h: HazardInst, result: 'perfect' | 'ok' | 'miss') {
+    if (h.kind === 'sweat') {
+      const s = this.beads.get(h.id);
+      this.beads.delete(h.id);
+      if (!s) return;
+      if (result === 'miss') {
+        this.tween(0.6, (u) => {
+          s.scale.set(1.25 + u * 1.8);
+          s.alpha = 1 - u;
+        }, () => s.destroy());
+      } else {
+        const y0 = s.y;
+        this.tween(0.28, (u) => {
+          s.y = y0 - u * 300;
+          s.x += (s.x < 360 ? -1 : 1) * 6;
+          s.alpha = 1 - u;
+        }, () => s.destroy());
+      }
+    } else {
+      const s = this.fungi.get(h.id);
+      this.fungi.delete(h.id);
+      if (!s) return;
+      const sx = s.scale.x;
+      this.tween(result === 'miss' ? 0.9 : 0.35, (u) => {
+        s.scale.x = result === 'miss' ? sx * (1 + u) : sx * (1 - u);
+        s.alpha = 1 - u;
+      }, () => s.destroy());
+    }
+  }
+
+  // ------------------------------------------------------------------ projectiles
+  private launchSplash(aim: 'L' | 'R', ms: number) {
+    const m = getManifest();
+    const shaker = this.brody.node('shaker')!;
+    const from = this.world.toLocal(shaker.toGlobal({ x: 0, y: -60 }));
+    const s = new Sprite(tex(m.fx.splash));
+    s.anchor.set(0.5);
+    s.position.copyFrom(from);
+    s.scale.set(0.25);
+    this.projFx.addChild(s);
+    this.splash = s;
+    audio.splat();
+    const to = { x: aim === 'L' ? 150 : 570, y: 1180 };
+    const dur = ms / 1000;
+    this.tween(dur, (u) => {
+      if (this.splash !== s) return;
+      const e = u * u;
+      s.x = lerp(from.x, to.x, e);
+      s.y = lerp(from.y, to.y, e) - Math.sin(u * Math.PI) * 60;
+      s.scale.set(lerp(0.25, 2.2, e));
+      s.rotation = u * 2;
+    });
+  }
+
+  private resolveSplash(dodged: boolean, aim: 'L' | 'R') {
+    const s = this.splash;
+    this.splash = null;
+    if (!s) return;
+    if (dodged) {
+      const x0 = s.x,
+        y0 = s.y,
+        sc = s.scale.x;
+      this.tween(0.35, (u) => {
+        s.x = x0 + (aim === 'L' ? -1 : 1) * u * 400;
+        s.y = y0 + u * 300;
+        s.scale.set(sc + u * 1.5);
+        s.alpha = 1 - u;
+      }, () => s.destroy());
+    } else {
+      s.destroy();
+      audio.splat();
+      const m = getManifest();
+      const splat = new Sprite(tex(m.fx.splash));
+      splat.anchor.set(0.5);
+      splat.position.set(aim === 'L' ? 230 : 490, this.viewTop() + this.viewH * 0.42);
+      splat.scale.set(3.4);
+      this.lens.addChild(splat);
+      this.lensSplat?.destroy();
+      this.lensSplat = splat;
+      this.tween(1.4, (u) => {
+        splat.alpha = 1 - u * u;
+        splat.y += 0.6;
+      }, () => {
+        splat.destroy();
+        if (this.lensSplat === splat) this.lensSplat = null;
+      });
+    }
+  }
+
+  private ladleFx(loyly: boolean, punish: boolean) {
+    const m = getManifest();
+    audio.hiss(loyly);
+    this.steam.burst(STOVE.x, STOVE.y, loyly ? 50 : 26, loyly ? 1.6 : 1);
+    const s = new Sprite(tex(m.fx.wave));
+    s.anchor.set(0.5);
+    s.x = 360;
+    if (loyly) s.tint = 0xff5a3a;
+    this.projFx.addChild(s);
+    if (loyly) {
+      this.waves.push({ s, t: 0, dur: 0.9, y0: 1250, y1: 450, up: true });
+      this.steam.wave(1250, 400, 30, 0.9);
+    } else {
+      this.waves.push({ s, t: 0, dur: 1.3, y0: 520, y1: 1700, up: false });
+      this.steam.wave(520, 1600, 16, 1.4);
+    }
+    // his reaction
+    setTimeout(() => {
+      if (this.ended || this.destroyed) return;
+      this.brodyAnim.play('overlay', BRODY_CLIPS.hit);
+      this.sweatBoost = Math.min(1, this.sweatBoost + (loyly ? 1 : punish ? 0.7 : 0.4));
+      this.flushBoost = Math.min(0.8, this.flushBoost + (loyly ? 0.8 : punish ? 0.5 : 0.25));
+      for (let i = 0; i < (loyly ? 8 : punish ? 5 : 2); i++) this.spawnDrop();
+    }, loyly ? 500 : 250);
+  }
+
+  // ------------------------------------------------------------------ fx + camera
+  private updateFx(dt: number) {
+    const sim = this.sim;
+    const rh = this.roomHeat();
+    this.steam.heat = rh;
+    this.steam.update(dt);
+    this.shimmerSprite.y -= dt * (30 + 90 * rh);
+    this.shimmerSprite.x += dt * 8;
+    this.shimmer.scale.x = 2 + 9 * rh;
+    this.shimmer.scale.y = 3 + 14 * rh;
+
+    const blurAmt = sim.blurS > 0 ? Math.min(1, sim.blurS / 1.2) * 4 : 0;
+    const tunnelBlur = Math.max(0, (sim.heat - 88) / 12) * 2;
+    const b = blurAmt + tunnelBlur;
+    this.blur.strength = b;
+    const wantBlur = b > 0.2;
+    if (wantBlur !== !!this.camera.filters?.length) this.camera.filters = wantBlur ? [this.blur] : [];
+
+    for (let i = this.waves.length - 1; i >= 0; i--) {
+      const w = this.waves[i];
+      w.t += dt;
+      const u = w.t / w.dur;
+      if (u >= 1) {
+        w.s.destroy();
+        this.waves.splice(i, 1);
+        continue;
+      }
+      w.s.y = lerp(w.y0, w.y1, u);
+      w.s.scale.set(w.up ? lerp(1.4, 0.8, u) : lerp(0.9, 2.0, u));
+      w.s.alpha = Math.sin(u * Math.PI) * 0.9;
+    }
+    for (let i = this.drops.length - 1; i >= 0; i--) {
+      const d = this.drops[i];
+      d.life -= dt;
+      d.vy += 900 * dt;
+      d.s.y += d.vy * dt;
+      d.s.x += d.vx * dt;
+      d.s.alpha = Math.min(1, d.life * 3);
+      if (d.life <= 0) {
+        d.s.destroy();
+        this.drops.splice(i, 1);
+      }
+    }
+    for (let i = this.notes.length - 1; i >= 0; i--) {
+      const n = this.notes[i];
+      n.life -= dt;
+      n.s.y -= 90 * dt;
+      n.s.x += n.vx * dt + Math.sin(this.time * 6 + i) * 0.8;
+      n.s.alpha = Math.min(1, n.life);
+      if (n.life <= 0) {
+        n.s.destroy();
+        this.notes.splice(i, 1);
+      }
+    }
+  }
+
+  private updateCamera(dt: number) {
+    const sim = this.sim;
+    const rm = settings.reducedMotion ? 0.35 : 1;
+    this.shake = Math.max(0, this.shake - dt * 40);
+    this.benchJolt = Math.max(0, this.benchJolt - dt * 5);
+    const sx = (Math.random() - 0.5) * this.shake * rm;
+    const sy = (Math.random() - 0.5) * this.shake * rm;
+    let rot = sim.head.x * 0.06 * rm;
+    if (sim.stunS > 0) rot += Math.sin(this.time * 7) * 0.05 * rm;
+    if (sim.itchS > 0) rot += (Math.random() - 0.5) * 0.01 * rm;
+    if (this.ended && sim.outcome === 'passout') rot += Math.min(0.5, this.endT * 0.25);
+    this.camera.rotation = rot;
+    const s = this.scale;
+    const w = this.app.screen.width;
+    const h = this.app.screen.height;
+    this.camera.position.set(w / 2 + (sx - sim.head.x * 26 - this.dodgeX * 40) * s, h / 2 + (sy + sim.head.y * 18 + Math.sin(this.benchJolt * 12) * this.benchJolt * 8) * s);
+  }
+
+  // ------------------------------------------------------------------ tweens
+  private tween(dur: number, fn: (u: number) => void, done?: () => void) {
+    this.tweens.push({ t: 0, dur, fn, done });
+  }
+  private updateTweens(dt: number) {
+    for (let i = this.tweens.length - 1; i >= 0; i--) {
+      const tw = this.tweens[i];
+      tw.t += dt;
+      const u = Math.min(1, tw.t / tw.dur);
+      tw.fn(u);
+      if (u >= 1) {
+        this.tweens.splice(i, 1);
+        tw.done?.();
+      }
+    }
+  }
+
+  // ------------------------------------------------------------------ end
+  private finish(outcome: 'win' | 'passout' | 'walkout') {
+    this.ended = true;
+    audio.stopMusic();
+    const result = scoreBout(this.sim);
+    const opp = this.sim.cfg.opponent;
+    const done = (delay: number) => setTimeout(() => !this.destroyed && this.onEnd(result, this.sim), delay);
+    // clear hazards
+    for (const s of this.beads.values()) s.destroy();
+    for (const s of this.fungi.values()) s.destroy();
+    this.beads.clear();
+    this.fungi.clear();
+    this.splash?.destroy();
+    this.splash = null;
+
+    if (outcome === 'win') {
+      this.brodyAnim.stop('action');
+      this.brodyAnim.play('overlay', BRODY_CLIPS.glance);
+      this.say(pick(opp.lines.win), 'talk', 1);
+      const root = this.brody.root;
+      const x0 = root.x,
+        y0 = root.y,
+        sc = root.scale.x;
+      setTimeout(() => audio.door(), 900);
+      this.tween(0.5, (u) => (root.y = y0 - 34 * u), () => {
+        this.tween(1.6, (u) => {
+          root.x = lerp(x0, 690, u);
+          root.y = y0 - 34 - 40 * u + Math.abs(Math.sin(u * 14)) * -10;
+          root.scale.set(sc * (1 - 0.12 * u));
+          root.alpha = u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3;
+        });
+      });
+      setTimeout(() => audio.win(), 1800);
+      audio.stopAmbient();
+      done(2800);
+    } else if (outcome === 'passout') {
+      audio.passOut();
+      this.brodyAnim.stop('action');
+      this.brodyAnim.play('action', BRODY_CLIPS.flex, { hold: true });
+      this.say(pick(opp.lines.passout), 'talk');
+      this.hud.whiteout.classList.add('on');
+      audio.stopAmbient();
+      done(2600);
+    } else {
+      this.hud.whiteout.classList.add('on', 'black');
+      this.say(pick(opp.lines.walkout), 'talk');
+      audio.stopAmbient();
+      done(1300);
+    }
+  }
+
+  destroy() {
+    this.destroyed = true;
+    this.app.ticker.remove(this.tick);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('keydown', this.onKeyDown);
+    window.removeEventListener('keyup', this.onKeyUp);
+    audio.stopMusic();
+    audio.stopAmbient();
+    this.hud.destroy();
+    this.app.stage.removeChild(this.camera, this.lens);
+    this.camera.destroy({ children: true });
+    this.lens.destroy({ children: true });
+  }
+}
+
+function pick<T>(a: readonly T[]): T {
+  return a[Math.floor(Math.random() * a.length)];
+}

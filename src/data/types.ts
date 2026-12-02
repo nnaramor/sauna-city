@@ -1,0 +1,86 @@
+export type Side = 'L' | 'R';
+export type HeatState = 'cool' | 'warming' | 'cooking' | 'breaking';
+export type OpponentId = 'brody' | 'devin' | 'ivan' | 'kumoyama' | 'pekka' | 'rob';
+export type VenueId = 'gym' | 'biohack' | 'banya' | 'sento' | 'smoke' | 'porch';
+export type ItemId = 'towel' | 'flipflops' | 'ladle' | 'frond' | 'yoga' | 'hourglass';
+
+/** Something that happens to the player. */
+export interface Effect {
+  heat?: number;
+  blurS?: number;
+  itchS?: number;
+  /** Signed: negative pushes head left. 'aim' resolved at runtime. */
+  balanceKick?: number;
+  /** Hazards spawn faster and with shorter windows for a while. */
+  hazardRush?: { rateMul: number; windowMul: number; s: number };
+}
+
+export interface BalanceKick {
+  atMs: number;
+  /** 'aim' = toward the move's aim side, 'away' = the opposite. */
+  dir: 'aim' | 'away';
+  force: number;
+}
+
+export interface MoveDef {
+  id: string;
+  /**
+   * dodge:   something flies at you; swipe during the strike window.
+   * balance: the bench shakes; stay centered through the strike (tilt).
+   * buff:    no counter; applies an effect. Recovery is usually punishable.
+   */
+  kind: 'dodge' | 'balance' | 'buff';
+  windupMs: number;
+  strikeMs: number;
+  recoverMs: number;
+  perfectFrac: number;
+  /** dodge: which swipe works. 'either' (tutorial), or 'away' from his aim. */
+  dodgeRule?: 'either' | 'away';
+  /** balance: kicks during strike, and the head offset that counts as a hit. */
+  kicks?: BalanceKick[];
+  balanceHitAt?: number;
+  /** Applied when the move lands (or immediately for buffs). */
+  onHit: Effect;
+  /** Recovery is punishable even if it landed (e.g. Brody vibing to his music). */
+  alwaysPunishable?: boolean;
+  weights: Record<HeatState, number>;
+  /** Only appears at or above this difficulty. */
+  minDifficulty?: number;
+  /** Per-difficulty overrides (index = difficulty). */
+  harder?: Array<Partial<Pick<MoveDef, 'windupMs' | 'strikeMs' | 'recoverMs' | 'dodgeRule'>>>;
+  /** Speech bubble at windup. */
+  callout?: string[];
+  /** Sound cue id played at windup. */
+  cue: string;
+}
+
+export interface OpponentDef {
+  id: OpponentId;
+  venue: VenueId;
+  exitRangeGameMin: [number, number];
+  /** 0..1, how late tells appear. */
+  concealment: number;
+  /** Real seconds between moves, before state scaling. */
+  gapS: [number, number];
+  gapMul: Record<HeatState, number>;
+  moves: MoveDef[];
+  taunts: Record<HeatState, string[]>;
+  tauntEveryS: [number, number];
+  lines: { win: string[]; passout: string[]; walkout: string[] };
+  intro: { home: string; taunt: string };
+}
+
+export interface VenueDef {
+  id: VenueId;
+  /** Player Heat % per real second at rest. */
+  baseHeatRate: number;
+  /** Game seconds per real second. */
+  timeScale: number;
+  seMul: number;
+  /** Visual room temperature 0..1 (steam colour, shimmer). */
+  roomTemp: number;
+  steamDensity: number;
+  hazards: { sweatEveryS: [number, number]; fungusEveryS: [number, number] };
+  /** Tutorial venues never stack a hazard on top of an attack. */
+  allowOverlap: boolean;
+}

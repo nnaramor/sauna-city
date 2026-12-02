@@ -1,0 +1,32 @@
+import { TUNING } from '../config/tuning';
+import type { BoutSim } from './BoutSim';
+
+export interface BoutResult {
+  outcome: 'win' | 'passout' | 'walkout';
+  realS: number;
+  gameS: number;
+  earlyExit: boolean;
+  se: number;
+  breakdown: Array<{ label: string; se: number }>;
+}
+
+export function scoreBout(sim: BoutSim): BoutResult {
+  const S = TUNING.se;
+  const outcome = sim.outcome ?? 'walkout';
+  const gameMin = sim.gameT / 60;
+  const timeSE = gameMin * S.perGameMinute * sim.cfg.venue.seMul;
+  const breakdown: BoutResult['breakdown'] = [];
+  const early = outcome === 'win' && sim.earlyExit;
+  if (outcome === 'win') {
+    breakdown.push({ label: `Time survived (${gameMin.toFixed(1)} min)`, se: timeSE });
+    if (early) breakdown.push({ label: 'Drove him out early', se: S.earlyExitBonus });
+    if (sim.stats.perfects) breakdown.push({ label: `Perfect counters ×${sim.stats.perfects}`, se: sim.stats.perfects * S.perPerfect });
+    if (sim.stats.noHitBonuses)
+      breakdown.push({ label: `No-hit stretches ×${sim.stats.noHitBonuses}`, se: sim.stats.noHitBonuses * S.noHitStretchBonus });
+  } else {
+    const frac = outcome === 'walkout' ? S.walkOutFrac : S.passOutFrac;
+    breakdown.push({ label: `Time survived (${gameMin.toFixed(1)} min) × ${Math.round(frac * 100)}%`, se: timeSE * frac });
+  }
+  const se = Math.round(breakdown.reduce((a, b) => a + b.se, 0));
+  return { outcome, realS: sim.t, gameS: sim.gameT, earlyExit: early, se, breakdown: breakdown.map((b) => ({ ...b, se: Math.round(b.se) })) };
+}
