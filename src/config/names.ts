@@ -10,7 +10,7 @@ export const NAMES = {
     ivan: 'Ivan',
     estelle: 'Estelle',
     kumoyama: 'Kumoyama',
-    pekka: 'Pekka', // final boss: placeholder name, change freely
+    pekka: 'Urho Usva', // final boss: change freely
     rob: 'Rob',
   },
   venues: {

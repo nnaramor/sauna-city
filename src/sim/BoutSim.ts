@@ -116,6 +116,10 @@ export type SimEvent =
   | { type: 'shush'; id: number }
   | { type: 'haze'; s: number }
   | { type: 'hourglass'; s: number }
+  | { type: 'plunge'; round: number; hisS: number }
+  | { type: 'plungeOut'; who: 'you' | 'him'; s: number }
+  | { type: 'shiver'; on: boolean }
+  | { type: 'round'; round: number }
   | { type: 'end'; outcome: Outcome };
 
 export interface BoutStats {
@@ -131,7 +135,19 @@ export interface BoutStats {
 export class BoutSim {
   readonly cfg: BoutConfig;
   readonly rng: Rng;
-  readonly drawnExitGameS: number;
+  drawnExitGameS: number;
+  /** Multi-round bouts: the current round (1-based), how many there are, and where we are in the cycle. */
+  round = 1;
+  readonly rounds: number;
+  phase: 'sauna' | 'plunge' | 'rest' = 'sauna';
+  /** Game seconds into the current round (his exit clock); gameT is total sauna time. */
+  roundGameT = 0;
+  /** The ice hole between rounds. */
+  plunge = { t: 0, youIn: true, youS: 0, hisS: 0, himIn: true, shiverS: 0, restT: 0 };
+  /** Game seconds of SE time lost to shivering, and shivering wobble still to come. */
+  shiverGameS = 0;
+  wobbleS = 0;
+  private nextExitGameS = 0;
 
   // --- public, read by the scene ---
   t = 0;
@@ -220,8 +236,8 @@ export class BoutSim {
       this.gapDiffMul = TUNING.titleDefense.gapMul;
       this.heatDiffMul = TUNING.titleDefense.heatMul;
     }
-    const [lo, hi] = cfg.opponent.exitRangeGameMin;
-    this.drawnExitGameS = this.rng.range(lo, hi) * 60 * this.exitMul;
+    this.rounds = cfg.opponent.rounds?.exitRangeGameMin.length ?? 1;
+    this.drawnExitGameS = this.drawExit(1);
     this.cdMax = {
       ladle: this.mod('ladle')?.cooldownS ?? T.moves.ladle.cooldownS,
       frond: this.mod('frond')?.cooldownS ?? 14,
@@ -248,6 +264,11 @@ export class BoutSim {
       // room hazards wait until the lesson's over
       for (const k of ['fart', 'lights', 'door'] as const) this.nextSpawn[k] += tut.untilS;
     }
+  }
+
+  private drawExit(round: number) {
+    const [lo, hi] = this.cfg.opponent.rounds?.exitRangeGameMin[round - 1] ?? this.cfg.opponent.exitRangeGameMin;
+    return this.rng.range(lo, hi) * 60 * this.exitMul;
   }
 
   /** Staging data while it applies (first meeting, early in the bout). */
@@ -330,7 +351,10 @@ export class BoutSim {
   // ------------------------------------------------------------------ step
   step(dt: number) {
     this.t += dt;
-    this.gameT = this.t * this.cfg.venue.timeScale;
+    if (this.phase !== 'sauna') return this.stepPlunge(dt);
+    this.gameT += dt * this.cfg.venue.timeScale;
+    this.roundGameT += dt * this.cfg.venue.timeScale;
+    this.wobbleS = Math.max(0, this.wobbleS - dt);
 
     for (const c of this.cmds.splice(0)) this.handle(c);
     if (this.delayed.length) {
@@ -420,7 +444,8 @@ export class BoutSim {
     const m = this.move;
     const restless = m && m.phase === 'strike' && m.def.kind === 'still' ? (m.def.stillWander ?? 1) : 1;
     const still = (this.yoga.on ? T.yoga.wanderMul : 1) * (this.lie.on ? T.lie.wanderMul : 1) * restless;
-    const wMag = lerp(B.wanderAtCool, B.wanderAtHot, hf * hf) * itch * still;
+    const shiver = this.wobbleS > 0 ? T.plunge.wobbleMul : 1;
+    const wMag = lerp(B.wanderAtCool, B.wanderAtHot, hf * hf) * itch * still * shiver;
     const wx = Math.cos(this.wanderAng) * wMag;
     const wy = Math.sin(this.wanderAng) * wMag * 0.6;
     const spring = lerp(B.springAtCool, B.springAtHot, hf) * (this.yoga.on ? T.yoga.springMul : 1) * (this.lie.on ? T.lie.springMul : 1);
@@ -496,7 +521,7 @@ export class BoutSim {
 
   private stepOpponent(dt: number) {
     const opp = this.cfg.opponent;
-    this.oppH = this.gameT / this.effectiveExitGameS;
+    this.oppH = this.roundGameT / this.effectiveExitGameS;
     const c = Math.min(0.95, opp.concealment + this.concealAdd);
     this.oppRevealed = this.calmS > 0 || this.lights.on ? 0 : clamp((this.oppH - c) / (1 - c), 0, 1);
     const st = this.heatState(this.oppRevealed);
@@ -504,14 +529,11 @@ export class BoutSim {
       this.oppState = st;
       this.emit({ type: 'stateChange', state: st });
     }
-    if (this.oppH >= 1 && !this.move) {
-      this.end('win');
-      return;
-    }
-    if (this.oppH >= 1 && this.move && this.move.phase !== 'strike') {
-      // he bails mid-move (except while something is already flying at you)
+    if (this.oppH >= 1 && (!this.move || this.move.phase !== 'strike')) {
+      // he bails (mid-move too, except while something is already flying at you)
       this.move = null;
-      this.end('win');
+      if (this.round < this.rounds) this.startPlunge();
+      else this.end('win');
       return;
     }
 
@@ -810,6 +832,80 @@ export class BoutSim {
     this.emit({ type: 'door', open: false, by: 'you' });
   }
 
+  // ------------------------------------------------------------- the Finnish cycle
+  /** He's had enough of this round: everybody out, into the ice hole. */
+  private startPlunge() {
+    const P = this.cfg.opponent.rounds!;
+    this.phase = 'plunge';
+    this.nextExitGameS = this.drawExit(this.round + 1);
+    // The tell: his plunge time tracks how long he'll last next round.
+    const [lo, hi] = P.exitRangeGameMin[this.round];
+    const k = clamp((this.nextExitGameS / (60 * this.exitMul) - lo) / Math.max(0.01, hi - lo), 0, 1);
+    const hisS = lerp(P.plungeS[0], P.plungeS[1], k) + this.rng.range(-0.6, 0.6);
+    this.plunge = { t: 0, youIn: true, youS: 0, hisS, himIn: true, shiverS: 0, restT: 0 };
+    this.hazards.length = 0;
+    this.bubbles = [];
+    this.bubbleQueue = [];
+    this.delayed = [];
+    this.hazeS = this.blurS = this.itchS = this.stunS = this.hotS = this.psychS = this.calmS = 0;
+    this.hotMul = 1;
+    this.roomBoost = 0;
+    if (this.yoga.on) this.setYoga(false);
+    if (this.lie.on) this.setLie(false);
+    if (this.lights.on) this.lights = { on: false, t: 0 };
+    if (this.door.open) this.door = { open: false, t: 0 };
+    this.head.x = this.head.y = 0;
+    this.emit({ type: 'plunge', round: this.round, hisS });
+  }
+
+  private stepPlunge(dt: number) {
+    const P = T.plunge;
+    const pl = this.plunge;
+    for (const c of this.cmds.splice(0)) if (c.type === 'walkout') return this.end('walkout');
+    pl.t += dt;
+    if (pl.himIn && pl.t >= pl.hisS) {
+      pl.himIn = false;
+      this.emit({ type: 'plungeOut', who: 'him', s: pl.hisS });
+    }
+    if (pl.youIn) {
+      pl.youS = pl.t;
+      this.heat = Math.max(0, this.heat - P.coolPerS * dt);
+      const cold = this.heat <= P.coldHeat;
+      if (cold) {
+        if (pl.shiverS === 0) this.emit({ type: 'shiver', on: true });
+        pl.shiverS += dt;
+        this.shiverGameS += P.shiverGameSPerS * dt;
+      }
+      const letGo = !this.hold.pressed && pl.t >= P.graceS;
+      if (letGo || pl.t >= P.maxS) {
+        pl.youIn = false;
+        this.wobbleS = Math.min(P.wobbleMaxS, pl.shiverS * P.wobbleSPerS);
+        this.emit({ type: 'plungeOut', who: 'you', s: pl.youS });
+      }
+      return;
+    }
+    if (this.phase === 'plunge' && !pl.himIn) this.phase = 'rest';
+    this.heat = Math.max(0, this.heat - P.restCoolPerS * dt);
+    if (this.phase !== 'rest') return;
+    pl.restT += dt;
+    if (pl.restT >= P.restS) this.startRound();
+  }
+
+  private startRound() {
+    this.round++;
+    this.phase = 'sauna';
+    this.roundGameT = 0;
+    this.pressure = 0;
+    this.drawnExitGameS = this.nextExitGameS;
+    this.oppH = 0;
+    this.oppRevealed = 0;
+    this.oppState = 'cool';
+    this.move = null;
+    this.gapT = this.rng.range(2.5, 4);
+    if (this.wobbleS > 0) this.emit({ type: 'shiver', on: true });
+    this.emit({ type: 'round', round: this.round });
+  }
+
   // ------------------------------------------------------------- commands
   private handle(c: Command, late = false) {
     if (this.ended) return;
@@ -817,6 +913,7 @@ export class BoutSim {
       this.end('walkout');
       return;
     }
+    if (this.phase !== 'sauna') return; // in the ice hole or on the dock: only holding on counts
     const m = this.move;
     if (m && m.def.kind === 'still' && m.phase === 'strike' && !m.fidgeted) {
       m.fidgeted = true;

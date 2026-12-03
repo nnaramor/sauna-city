@@ -109,6 +109,11 @@ export interface OpponentDef {
     untilS: number;
   };
   intro: { home: string; taunt: string };
+  /**
+   * Multi-round bout (Pekka only): one exit range per round, with a cold plunge and a rest between.
+   * His plunge time is the tell: the longer he stays in the ice, the longer he'll last next round.
+   */
+  rounds?: { exitRangeGameMin: Array<[number, number]>; plungeS: [number, number] };
 }
 
 export interface VenueDef {

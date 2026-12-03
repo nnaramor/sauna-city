@@ -21,12 +21,14 @@ export interface Skill {
   ladleRandom: number;
   /** Lie down at this Heat, sit back up 20 below it. Unset = never lies down. */
   lieAt?: number;
+  /** Climbs out of the ice hole at about this Heat. */
+  plungeTo: number;
 }
 
 export const SKILLS: Record<string, Skill> = {
-  good: { name: 'good', reactMs: 330, reactSd: 110, miss: 0.06, wrongSide: 0.05, tiltGain: 2.4, tiltLagMs: 140, ladleHeatCap: 82, ladleRandom: 0.08 },
-  average: { name: 'average', reactMs: 470, reactSd: 170, miss: 0.13, wrongSide: 0.12, tiltGain: 1.8, tiltLagMs: 220, ladleHeatCap: 75, ladleRandom: 0.12 },
-  weak: { name: 'weak', reactMs: 640, reactSd: 240, miss: 0.25, wrongSide: 0.25, tiltGain: 1.2, tiltLagMs: 320, ladleHeatCap: 70, ladleRandom: 0.2 },
+  good: { name: 'good', reactMs: 330, reactSd: 110, miss: 0.06, wrongSide: 0.05, tiltGain: 2.4, tiltLagMs: 140, ladleHeatCap: 82, ladleRandom: 0.08, plungeTo: 16 },
+  average: { name: 'average', reactMs: 470, reactSd: 170, miss: 0.13, wrongSide: 0.12, tiltGain: 1.8, tiltLagMs: 220, ladleHeatCap: 75, ladleRandom: 0.12, plungeTo: 24 },
+  weak: { name: 'weak', reactMs: 640, reactSd: 240, miss: 0.25, wrongSide: 0.25, tiltGain: 1.2, tiltLagMs: 320, ladleHeatCap: 70, ladleRandom: 0.2, plungeTo: 35 },
 };
 
 export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResult & { sim: BoutSim } {
@@ -46,6 +48,14 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
     if (headHist.length > 200) headHist.shift();
     sim.setControl(clamp(-lagged.x * skill.tiltGain, -1, 1), clamp(-lagged.y * skill.tiltGain, -1, 1));
 
+    // Pekka's ice hole: hold on until you've cooled down to about your target, then climb out.
+    if (sim.phase !== 'sauna') {
+      pending.length = 0;
+      holdUntil = -1;
+      sim.setBreath(sim.plunge.youIn && sim.heat > skill.plungeTo + (rng.next() - 0.5) * 8);
+      sim.update(1 / 60);
+      continue;
+    }
     // Sitting through a "hold still" move: keep your hands to yourself.
     const holdStill = !!sim.move && sim.move.def.kind === 'still' && sim.move.phase !== 'recover';
     for (let i = pending.length - 1; i >= 0; i--) {

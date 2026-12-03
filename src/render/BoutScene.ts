@@ -10,6 +10,7 @@ import type { Clip } from './rig/Animator';
 import { PLAYER_CLIPS } from './clips/player';
 import { Steam, makeNoiseTexture } from './fx/Steam';
 import { CutIns } from '../ui/hud/CutIn';
+import { Plunge } from '../ui/hud/Plunge';
 import { Hud } from '../ui/hud/Hud';
 import { audio } from '../audio/AudioEngine';
 import { haptic } from '../platform/haptics';
@@ -118,6 +119,7 @@ export class BoutScene {
   private keys = new Set<string>();
   private lieK = 0;
   private cutIns!: CutIns;
+  private plungeUi: Plunge | null = null;
   private doorS: Sprite | null = null;
   private doorOpenS: Sprite | null = null;
   private switchS: Sprite | null = null;
@@ -431,6 +433,7 @@ export class BoutScene {
     this.updateFx(dt);
     this.updateCamera(dt);
     this.hud.update(sim, dt);
+    this.plungeUi?.update();
     if (!this.ended) audio.update(dt, sim.heat, this.roomHeat());
     if (this.hud.bubbleVisible) {
       const p = this.toScreen(this.brody.node('head')!, 0, -205);
@@ -711,7 +714,33 @@ export class BoutScene {
       }
       case 'stateChange':
         break;
+      case 'plunge':
+        // Everybody out: clear the room and head for the ice hole.
+        for (const b of this.bubbleEls.values()) b.remove();
+        this.bubbleEls.clear();
+        for (const s of this.beads.values()) s.destroy();
+        for (const s of this.fungi.values()) s.destroy();
+        this.beads.clear();
+        this.fungi.clear();
+        this.brodyAnim.stop('action');
+        audio.door();
+        this.plungeUi = new Plunge(this.hud.el.parentElement!, sim, e.round);
+        break;
+      case 'plungeOut':
+        this.plungeUi?.out(e.who);
+        break;
+      case 'shiver':
+        if (sim.phase === 'sauna') this.hud.hint('Still shivering from the ice: your head wobbles more for a bit.', 2.6);
+        break;
+      case 'round':
+        this.plungeUi?.destroy();
+        this.plungeUi = null;
+        audio.door();
+        this.hud.callout(`ROUND ${e.round}`, 'info');
+        break;
       case 'end':
+        this.plungeUi?.destroy();
+        this.plungeUi = null;
         this.finish(e.outcome);
         break;
     }
@@ -1483,6 +1512,7 @@ export class BoutScene {
     this.hud.destroy();
     this.app.stage.removeChild(this.camera, this.lens);
     this.cutIns.destroy();
+    this.plungeUi?.destroy();
     for (const b of this.bubbleEls.values()) b.remove();
     this.camera.destroy({ children: true });
     this.lens.destroy({ children: true });

@@ -38,6 +38,7 @@ export class Hud {
   private heatFill = h('div', 'meter-fill');
   private heatPct = h('span', 'meter-pct');
   private clock = h('div', 'clock-time');
+  private clockLabel = h('div', 'clock-label', 'MIN IN');
   private loylyFill = h('div', 'loyly-fill');
   private oppWrap = h('div', 'opp-meter');
   private oppFill = h('div', 'meter-fill opp');
@@ -86,7 +87,7 @@ export class Hud {
     }
 
     const clock = h('div', 'clock');
-    clock.append(this.clock, h('div', 'clock-label', 'MIN IN'));
+    clock.append(this.clock, this.clockLabel);
 
     const door = h('button', 'door-btn', `<svg viewBox="0 0 32 40" width="26" height="32"><rect x="3" y="2" width="26" height="36" rx="3" fill="#b9783f" stroke="#2b1a14" stroke-width="3"/><circle cx="23" cy="21" r="2.5" fill="#2b1a14"/></svg><span>OUT</span>`) as HTMLButtonElement;
     door.setAttribute('aria-label', 'Walk out');
@@ -202,6 +203,7 @@ export class Hud {
     this.heatPct.textContent = `${Math.floor(heat)}%`;
     this.el.classList.toggle('danger', heat > 80);
     this.clock.textContent = fmtClock(sim.gameT);
+    if (sim.rounds > 1) this.clockLabel.textContent = `ROUND ${sim.round}/${sim.rounds}`;
     this.loylyFill.style.transform = `scaleX(${sim.loyly})`;
     this.btnLoyly.classList.toggle('ready', sim.loyly >= 1);
     if (settings.practice) this.oppFill.style.transform = `scaleX(${Math.min(1, sim.oppH)})`;

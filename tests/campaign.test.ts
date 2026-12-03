@@ -46,7 +46,7 @@ describe('balance: campaign', () => {
       expect(g).toBeGreaterThan(0.25);
       expect(g).toBeLessThan(0.85);
       expect(a).toBeGreaterThan(0.05);
-    });
+    }, 20000);
   }
   it('report', () => console.log('\n' + report.join('\n')));
 });

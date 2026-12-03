@@ -165,6 +165,28 @@ export const TUNING = {
   },
 
   /** Rematch ("title defense") adjustments. */
+  /** Pekka's Finnish cycle: sauna → ice hole → rest, three times. Heat carries over between rounds. */
+  plunge: {
+    /** Your Heat drops this much per real second while you hold yourself under. */
+    coolPerS: 9,
+    /** Seconds to grab the edge before letting go counts as climbing out. */
+    graceS: 1.2,
+    /** Below this Heat the cold bites: you start shivering. */
+    coldHeat: 12,
+    /** Game seconds of Sweat Equity time lost per real second spent shivering. */
+    shiverGameSPerS: 20,
+    /** Seconds of shivering wobble next round, per second spent shivering (capped). */
+    wobbleSPerS: 2.5,
+    wobbleMaxS: 15,
+    /** Head wander multiplier while the shivers last. */
+    wobbleMul: 2.4,
+    /** Nobody stays in longer than this. */
+    maxS: 20,
+    /** Rest on the dock after you're both out, and how much Heat you shed there per second. */
+    restS: 3.5,
+    restCoolPerS: 0.8,
+  },
+
   titleDefense: {
     exitMul: 1.15,
     concealAdd: 0.1,
