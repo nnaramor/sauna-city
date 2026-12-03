@@ -123,6 +123,8 @@ export class BoutScene {
   private switchS: Sprite | null = null;
   private switchOnS: Sprite | null = null;
   private cloudFx = new Container();
+  private lizard: Sprite | null = null;
+  private lizardGone = false;
   private clouds = new Map<number, Sprite>();
   private lightsEl = document.createElement('div');
   private coldEl = document.createElement('div');
@@ -217,6 +219,13 @@ export class BoutScene {
     this.world.y = WORLD_DY;
     this.cloudFx.y = WORLD_DY;
     this.camera.addChild(this.world, this.player.root, this.cloudFx);
+    if (this.sim.has('lizard')) {
+      // Your lizard talisman, on the bench edge in the lower-left corner of your view.
+      this.lizard = new Sprite(tex(m.fx.lizard));
+      this.lizard.anchor.set(0.5);
+      this.lizard.scale.set(0.7);
+      this.lens.addChild(this.lizard);
+    }
     this.liePlank.visible = false;
     this.lens.addChild(this.liePlank);
     app.stage.addChild(this.camera, this.lens);
@@ -411,6 +420,7 @@ export class BoutScene {
     this.updatePlayer(dt);
     this.updateHazards();
     this.updateTapRings();
+    this.updateLizard(dt);
     this.updateFx(dt);
     this.updateCamera(dt);
     this.hud.update(sim, dt);
@@ -622,6 +632,12 @@ export class BoutScene {
           this.steam.wave(200, 600, 10, 0.5);
           this.once('door', 'Door’s open: cool air for <b>both</b> of you. <b>Tap the door</b> to close it, or leave it if you need the air.', 4.2);
         }
+        break;
+      case 'lizardFled':
+        this.lizardGone = true;
+        this.hud.callout('LIZARD BOLTED', 'bad');
+        this.once('lizard', 'Your lizard bolted: it’s <b>dangerously hot</b>. His Sweat Equity bonus went with him.', 3.5);
+        audio.swish();
         break;
       case 'fartBack':
         setTimeout(() => {
@@ -929,6 +945,30 @@ export class BoutScene {
       haptic('tap');
       this.sim.send({ type: 'door' });
     }
+  }
+
+  private updateLizard(dt: number) {
+    const z = this.lizard;
+    if (!z) return;
+    const top = this.viewTop();
+    const homeX = 96;
+    const homeY = top + this.viewH * 0.53;
+    if (this.lizardGone) {
+      // scurries off the bench, wiggling
+      z.x -= 900 * dt;
+      z.rotation = Math.PI + Math.sin(this.time * 40) * 0.15;
+      if (z.x < -200) {
+        z.destroy();
+        this.lizard = null;
+      }
+      return;
+    }
+    // Calm: slow tail sway and the odd head turn. Getting hot: twitchy little shuffles (a warning).
+    const nerves = Math.max(0, (this.sim.heat - 50) / (TUNING.gear.lizardFleeHeat - 50));
+    const jit = nerves > 0 ? Math.sin(this.time * (8 + nerves * 30)) * nerves : 0;
+    z.x = homeX + jit * 6;
+    z.y = homeY + Math.sin(this.time * 0.7) * 2;
+    z.rotation = -0.25 + Math.sin(this.time * 0.9) * 0.05 + jit * 0.12;
   }
 
   /** Pulsing rings over the switch / open door so they read as tappable. */

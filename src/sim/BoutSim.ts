@@ -101,6 +101,7 @@ export type SimEvent =
   | { type: 'lights'; on: boolean; by?: 'you' | 'auto'; perfect?: boolean }
   | { type: 'door'; open: boolean; by?: 'you' | 'auto' }
   | { type: 'fartBack' }
+  | { type: 'lizardFled' }
   | { type: 'hourglass'; s: number }
   | { type: 'end'; outcome: Outcome };
 
@@ -144,6 +145,8 @@ export class BoutSim {
   door = { open: false, t: 0 };
   /** Holding your breath (press-and-hold) and how long you've held through the current cloud. */
   hold = { pressed: false, heldMs: 0 };
+  /** The live lizard talisman: still on the bench? */
+  lizardHere = false;
   psychS = 0;
   /** Your heat rate is multiplied while this runs. */
   hotS = 0;
@@ -203,6 +206,7 @@ export class BoutSim {
       frond: this.mod('frond')?.cooldownS ?? 14,
       hourglass: this.mod('hourglass')?.cooldownS ?? 28,
     };
+    this.lizardHere = this.has('lizard');
     this.wanderAng = this.rng.range(0, Math.PI * 2);
     this.gapT = this.rng.range(2.5, 4); // first move comes a little early so you meet him
     this.tauntT = 1.2;
@@ -347,7 +351,26 @@ export class BoutSim {
     this.stepRoom(dt);
     this.stepNoHit();
 
+    if (this.lizardHere && this.heat >= T.gear.lizardFleeHeat) {
+      this.lizardHere = false;
+      this.emit({ type: 'lizardFled' });
+    }
     if (this.heat >= 100) this.end('passout');
+  }
+
+  /** Sweat Equity multiplier from talismans still with you (they stack). */
+  get talismanMul() {
+    let k = 1;
+    for (const id of this.cfg.loadout) {
+      if (id === 'lizard' && !this.lizardHere) continue;
+      k *= this.mod(id)?.seMul ?? 1;
+    }
+    return k;
+  }
+
+  /** True when you carry the counter item for this move. */
+  countered(def: MoveDef) {
+    return !!def.counteredBy && this.has(def.counteredBy);
   }
 
   private stepBalance(dt: number) {
@@ -491,8 +514,9 @@ export class BoutSim {
           const k = kicks[m.kicksDone++];
           const aimSign = m.aim === 'L' ? -1 : 1;
           const dir = k.dir === 'aim' ? aimSign : -aimSign;
-          this.kickV.x += dir * k.force * 6;
-          this.emit({ type: 'balanceKick', dir, force: k.force });
+          const force = k.force * (this.countered(m.def) ? T.gear.counterMul : 1);
+          this.kickV.x += dir * force * 6;
+          this.emit({ type: 'balanceKick', dir, force });
         }
       }
       if (m.t >= m.strikeMs) this.endStrike(m);
@@ -975,6 +999,8 @@ export class BoutSim {
   }
 
   private applyEffect(e: Effect, source: string, aim: Side = 'L') {
+    const def = this.cfg.opponent.moves.find((mv) => mv.id === source);
+    if (def && this.countered(def)) e = softenEffect(e, T.gear.counterMul);
     let harmful = false;
     if (e.heat) {
       this.heat = Math.min(100, this.heat + e.heat);
@@ -1009,4 +1035,19 @@ export class BoutSim {
     this.outcome = outcome;
     this.emit({ type: 'end', outcome });
   }
+}
+
+/** Scale an effect's strength (counter items): amounts and durations shrink, multipliers move toward 1. */
+export function softenEffect(e: Effect, k: number): Effect {
+  const toward1 = (m: number) => 1 + (m - 1) * k;
+  return {
+    ...e,
+    ...(e.heat ? { heat: e.heat * k } : {}),
+    ...(e.blurS ? { blurS: e.blurS * k } : {}),
+    ...(e.itchS ? { itchS: e.itchS * k } : {}),
+    ...(e.balanceKick ? { balanceKick: e.balanceKick * k } : {}),
+    ...(e.calmS ? { calmS: e.calmS * k } : {}),
+    ...(e.hot ? { hot: { s: e.hot.s * k, mul: toward1(e.hot.mul) } } : {}),
+    ...(e.hazardRush ? { hazardRush: { s: e.hazardRush.s * k, rateMul: toward1(e.hazardRush.rateMul), windowMul: toward1(e.hazardRush.windowMul) } } : {}),
+  };
 }

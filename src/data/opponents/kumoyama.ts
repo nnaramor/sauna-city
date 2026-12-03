@@ -15,6 +15,7 @@ export const KUMOYAMA: OpponentDef = {
   moves: [
     {
       id: 'stomp',
+      counteredBy: 'cushion',
       cutIn: { label: 'SHIKO STOMP', face: { brows: 'angry', mouth: 'blow', eyes: 'squint' } },
       kind: 'balance',
       fx: 'bench',

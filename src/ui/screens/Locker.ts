@@ -177,7 +177,7 @@ function confirmBuy(title: string, text: string, cost: number, ok: () => void) {
 
 function showShop(done: () => void) {
   const body = () => {
-    const rows = ITEM_ORDER.map((id) => {
+    const row = (id: ItemId) => {
       const def = ITEMS[id];
       const t = tierOf(id);
       const cost = nextTierCost(id);
@@ -186,10 +186,19 @@ function showShop(done: () => void) {
       return `<div class="shop-row">
         <div class="pick-icon">${ICONS[id]}</div>
         <div class="pick-text"><b>${t === undefined ? def.tiers[0].name : def.tiers[t].name}</b><div class="pips">${pips}</div>
-          <span>${next ? (t === undefined ? next.blurb : `<b>${next.name}:</b> ${next.blurb}`) : 'Fully upgraded.'}</span></div>
-        ${next ? `<button class="btn buy" data-id="${id}" ${cost! > save.se ? 'disabled' : ''}>${t === undefined ? 'Buy' : 'Upgrade'}<small>${ICONS.se}${cost}</small></button>` : '<div class="pick-tag">MAX</div>'}
+          <span>${next ? (t === undefined ? next.blurb : `<b>${next.name}:</b> ${next.blurb}`) : def.tiers.length > 1 ? 'Fully upgraded.' : def.tiers[0].blurb}</span></div>
+        ${next ? `<button class="btn buy" data-id="${id}" ${cost! > save.se ? 'disabled' : ''}>${t === undefined ? 'Buy' : 'Upgrade'}<small>${ICONS.se}${cost}</small></button>` : `<div class="pick-tag">${def.tiers.length > 1 ? 'MAX' : 'OWNED'}</div>`}
       </div>`;
-    }).join('');
+    };
+    const group = (title: string, note: string, ids: ItemId[]) =>
+      ids.length ? `<div class="shop-head"><b>${title}</b><span>${note}</span></div>${ids.map(row).join('')}` : '';
+    const of = (k: string) => ITEM_ORDER.filter((id) => ITEMS[id].kind === k);
+    // Counter items appear once you've faced the opponent they're for.
+    const counters = of('counter').filter((id) => (save.progress[ITEMS[id].counters!]?.attempts ?? 0) > 0);
+    const rows =
+      group('Gear', 'Responses and moves you can use in the bout.', [...of('response'), ...of('move')]) +
+      group('Counters', 'Each softens one opponent’s signature attack (about half). Never needed to win.', counters) +
+      group('Talismans', 'No effect in the bout. Each one multiplies the Sweat Equity you earn. They take a bag slot.', of('talisman'));
     const sc = nextSlotCost();
     const slotRow = `<div class="shop-row"><div class="pick-icon">${ICONS.slot}</div><div class="pick-text"><b>Bag slot ${sc === null ? '' : save.slots + 1}</b>
       <span>${sc === null ? 'Your bag is full size (4).' : 'Carry one more item into the sauna.'}</span></div>

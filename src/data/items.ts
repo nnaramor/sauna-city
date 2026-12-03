@@ -1,4 +1,4 @@
-import type { ItemId } from './types';
+import type { ItemId, OpponentId } from './types';
 
 /**
  * Shop items. Each has 2–3 tiers; tier 0 is the base item. Prices are in Sweat Equity (SE).
@@ -23,6 +23,8 @@ export interface ItemMods {
   /** Hourglass: his clock speed multiplier and duration. */
   rateMul?: number;
   durS?: number;
+  /** Talisman: Sweat Equity multiplier (they stack). */
+  seMul?: number;
 }
 
 export interface ItemTier {
@@ -34,7 +36,9 @@ export interface ItemTier {
 
 export interface ItemDef {
   id: ItemId;
-  kind: 'response' | 'move';
+  kind: 'response' | 'move' | 'talisman' | 'counter';
+  /** Counter items: the opponent it's for. Sold once you've faced him. */
+  counters?: OpponentId;
   /** What you get without it. */
   without: string;
   tiers: ItemTier[];
@@ -100,12 +104,64 @@ export const ITEMS: Record<ItemId, ItemDef> = {
       { name: 'Antique Hourglass', cost: 380, blurb: 'Strongest, longest, quickest to reuse.', mods: { rateMul: 1.9, durS: 10, cooldownS: 22 } },
     ],
   },
+  rock: {
+    id: 'rock',
+    kind: 'talisman',
+    without: '',
+    tiers: [{ name: 'Lucky Rock', cost: 80, blurb: 'Does nothing. Feels important. +8% Sweat Equity.', mods: { seMul: 1.08 } }],
+  },
+  crystal: {
+    id: 'crystal',
+    kind: 'talisman',
+    without: '',
+    tiers: [{ name: 'Sauna Crystal', cost: 160, blurb: 'Aligns something, probably. +12% Sweat Equity.', mods: { seMul: 1.12 } }],
+  },
+  book: {
+    id: 'book',
+    kind: 'talisman',
+    without: '',
+    tiers: [{ name: 'Damp Paperback', cost: 240, blurb: 'You’ll never read it in here. +16% Sweat Equity.', mods: { seMul: 1.16 } }],
+  },
+  lizard: {
+    id: 'lizard',
+    kind: 'talisman',
+    without: '',
+    tiers: [{ name: 'Live Lizard', cost: 320, blurb: '+25% Sweat Equity while he stays. He scurries off when it gets dangerously hot: a free warning, and you lose his bonus.', mods: { seMul: 1.25 } }],
+  },
+  sunglasses: {
+    id: 'sunglasses',
+    kind: 'counter',
+    counters: 'devin',
+    without: '',
+    tiers: [{ name: 'Sunglasses', cost: 150, blurb: 'Devin’s infrared blast only does about half as much.', mods: {} }],
+  },
+  noseclip: {
+    id: 'noseclip',
+    kind: 'counter',
+    counters: 'sage' as OpponentId,
+    without: '',
+    tiers: [{ name: 'Nose Clip', cost: 170, blurb: 'Sage’s incense haze lags you about half as much.', mods: {} }],
+  },
+  earplugs: {
+    id: 'earplugs',
+    kind: 'counter',
+    counters: 'estelle' as OpponentId,
+    without: '',
+    tiers: [{ name: 'Earplugs', cost: 190, blurb: 'Estelle’s chatter piles up about half as fast.', mods: {} }],
+  },
+  cushion: {
+    id: 'cushion',
+    kind: 'counter',
+    counters: 'kumoyama',
+    without: '',
+    tiers: [{ name: 'Bench Cushion', cost: 220, blurb: 'Kumoyama’s stomp shakes you about half as hard.', mods: {} }],
+  },
 };
 
 /** Loadout slot prices: index = slot count you are buying up to. */
 export const SLOT_COSTS: Record<3 | 4, number> = { 3: 150, 4: 400 };
 
-export const ITEM_ORDER: ItemId[] = ['towel', 'flipflops', 'ladle', 'frond', 'yoga', 'hourglass'];
+export const ITEM_ORDER: ItemId[] = ['towel', 'flipflops', 'ladle', 'frond', 'yoga', 'hourglass', 'rock', 'crystal', 'book', 'lizard', 'sunglasses', 'noseclip', 'earplugs', 'cushion'];
 
 /** Mods for an owned tier (or null if not owned). */
 export function itemMods(id: ItemId, tier: number | undefined): ItemMods | null {

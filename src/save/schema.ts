@@ -2,7 +2,8 @@ import type { ItemId, OpponentId } from '../data/types';
 
 export const ROSTER: OpponentId[] = ['brody', 'devin', 'ivan', 'kumoyama', 'pekka'];
 export const ALL_OPPONENTS: OpponentId[] = [...ROSTER, 'rob'];
-export const ALL_ITEMS: ItemId[] = ['towel', 'flipflops', 'ladle', 'frond', 'yoga', 'hourglass'];
+export { ITEM_ORDER as ALL_ITEMS } from '../data/items';
+import { ITEM_ORDER as ALL_ITEMS } from '../data/items';
 
 export interface SettingsV1 {
   control: 'tilt' | 'drag';

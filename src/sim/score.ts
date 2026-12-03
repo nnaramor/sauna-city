@@ -29,6 +29,11 @@ export function scoreBout(sim: BoutSim): BoutResult {
     const frac = outcome === 'walkout' ? S.walkOutFrac : S.passOutFrac;
     breakdown.push({ label: `Time survived (${gameMin.toFixed(1)} min) × ${Math.round(frac * 100)}%`, se: timeSE * frac });
   }
+  const tk = sim.talismanMul;
+  if (tk > 1 && breakdown.length) {
+    const sub = breakdown.reduce((a, b) => a + b.se, 0);
+    breakdown.push({ label: `Talismans ×${tk.toFixed(2)}`, se: sub * (tk - 1) });
+  }
   if (sim.cfg.difficulty >= 1 && breakdown.length) {
     const sub = breakdown.reduce((a, b) => a + b.se, 0);
     breakdown.push({ label: 'Title defense bonus', se: sub * (TUNING.titleDefense.seMul - 1) });

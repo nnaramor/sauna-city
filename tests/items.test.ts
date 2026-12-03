@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { BoutSim, type BoutConfig } from '../src/sim/BoutSim';
 import { BRODY } from '../src/data/opponents/brody';
+import { DEVIN } from '../src/data/opponents/devin';
+import { scoreBout } from '../src/sim/score';
 import { VENUES } from '../src/data/venues';
 import type { ItemId } from '../src/data/types';
 import { playBout, SKILLS } from '../tools/bot';
@@ -119,6 +121,34 @@ describe('items', () => {
     step(b, 0.05);
     expect(b.hazards.some((h) => h.kind === 'fart')).toBe(false);
     expect(b.pressure).toBeGreaterThan(pb + 5);
+  });
+  it('talismans multiply SE; the lizard bolts when it gets hot', () => {
+    const a = new BoutSim(cfg(['rock', 'crystal']));
+    expect(a.talismanMul).toBeCloseTo(1.08 * 1.12);
+    step(a, 30);
+    (a as any).end('walkout');
+    const b = new BoutSim(cfg([]));
+    step(b, 30);
+    (b as any).end('walkout');
+    expect(scoreBout(a).se).toBeGreaterThan(scoreBout(b).se);
+    const l = new BoutSim(cfg(['lizard']));
+    expect(l.talismanMul).toBeCloseTo(1.25);
+    l.heat = 80;
+    step(l, 0.05);
+    expect(l.lizardHere).toBe(false);
+    expect(l.talismanMul).toBe(1);
+  });
+  it('a counter item halves the signature attack', () => {
+    const hit = (loadout: ItemId[]) => {
+      const sim = new BoutSim({ opponent: DEVIN, venue: VENUES.biohack, difficulty: 0, seed: 3, loadout });
+      const ir = DEVIN.moves.find((m) => m.id === 'infrared')!;
+      (sim as any).applyEffect(ir.onHit, 'infrared');
+      return sim.hotMul;
+    };
+    const bare = hit([]);
+    const shades = hit(['sunglasses']);
+    expect(bare).toBeGreaterThan(1);
+    expect(shades - 1).toBeCloseTo((bare - 1) / 2);
   });
   it('title defense keeps him in longer', () => {
     let a = 0, b = 0;

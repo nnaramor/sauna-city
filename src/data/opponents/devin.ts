@@ -15,6 +15,7 @@ export const DEVIN: OpponentDef = {
   moves: [
     {
       id: 'infrared',
+      counteredBy: 'sunglasses',
       cutIn: { label: 'INFRARED: MAX', face: { brows: 'raised', mouth: 'smirk', eyes: 'down' } },
       kind: 'buff',
       fx: 'infrared',

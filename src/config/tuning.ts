@@ -149,6 +149,14 @@ export const TUNING = {
     toggleS: 0.5,
   },
 
+  /** Talismans and counter items. */
+  gear: {
+    /** The lizard bolts at this Heat (and takes his bonus with him). */
+    lizardFleeHeat: 72,
+    /** Counter items scale the countered move's effect by this. */
+    counterMul: 0.5,
+  },
+
   /** Rematch ("title defense") adjustments. */
   titleDefense: {
     exitMul: 1.15,

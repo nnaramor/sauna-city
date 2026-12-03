@@ -79,6 +79,7 @@ export const PEKKA: OpponentDef = {
     },
     {
       id: 'stomp',
+      counteredBy: 'cushion',
       kind: 'balance',
       fx: 'bench',
       windupMs: 1300,

@@ -2,7 +2,12 @@ export type Side = 'L' | 'R';
 export type HeatState = 'cool' | 'warming' | 'cooking' | 'breaking';
 export type OpponentId = 'brody' | 'devin' | 'ivan' | 'kumoyama' | 'pekka' | 'rob';
 export type VenueId = 'gym' | 'biohack' | 'banya' | 'sento' | 'smoke' | 'porch';
-export type ItemId = 'towel' | 'flipflops' | 'ladle' | 'frond' | 'yoga' | 'hourglass';
+export type ItemId =
+  | 'towel' | 'flipflops' | 'ladle' | 'frond' | 'yoga' | 'hourglass'
+  // talismans: no effect in the bout, multiply the Sweat Equity you earn
+  | 'rock' | 'crystal' | 'book' | 'lizard'
+  // counter items: each softens one opponent's signature attack
+  | 'sunglasses' | 'noseclip' | 'earplugs' | 'cushion';
 
 /** Something that happens to the player. */
 export interface Effect {
@@ -66,6 +71,8 @@ export interface MoveDef {
   callout?: string[];
   /** Sound cue id played at windup. */
   cue: string;
+  /** The counter item that roughly halves this move's effect. */
+  counteredBy?: ItemId;
   /** Signature move: a close-up cut-in panel pops in at windup. */
   cutIn?: { label: string; face?: Record<string, string>; show?: string[] };
 }

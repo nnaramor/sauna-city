@@ -77,3 +77,21 @@ export function fxRoom(book) {
       `<path d="M-30 -40 q 6 -10 12 0 q 6 10 12 0 M 30 -50 q 6 -10 12 0 q 6 10 12 0" stroke="#5c8a2e" stroke-width="5" fill="none" stroke-linecap="round"/>`,
   );
 }
+
+// The live lizard talisman, seen from above, head to the right.
+export function fxLizard(book) {
+  const K = 'stroke="#2b1a14" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+  book.fx(
+    'lizard',
+    [-90, -44, 180, 88],
+    `<path d="M-84 6 C -60 10, -40 -6, -22 0" fill="none" stroke="#2b1a14" stroke-width="14" stroke-linecap="round"/>
+<path d="M-84 6 C -60 10, -40 -6, -22 0" fill="none" stroke="#7cc24a" stroke-width="8" stroke-linecap="round"/>
+<path d="M-20 -14 L -34 -34 M-20 14 L -36 32 M30 -12 L 40 -34 M30 12 L 44 30" stroke="#2b1a14" stroke-width="7" stroke-linecap="round"/>
+<path d="M-20 -14 L -34 -34 M-20 14 L -36 32 M30 -12 L 40 -34 M30 12 L 44 30" stroke="#7cc24a" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="6" cy="0" rx="40" ry="17" fill="#7cc24a" ${K}/>
+<path d="M-24 0 C -6 -4, 14 -4, 34 0" stroke="#4f8f2a" stroke-width="4" fill="none" stroke-dasharray="6 6"/>
+<ellipse cx="56" cy="0" rx="22" ry="14" fill="#8ed35a" ${K}/>
+<circle cx="64" cy="-8" r="4" fill="#2b1a14"/><circle cx="64" cy="8" r="4" fill="#2b1a14"/>
+<circle cx="65" cy="-9" r="1.3" fill="#fff"/><circle cx="65" cy="7" r="1.3" fill="#fff"/>`,
+  );
+}
