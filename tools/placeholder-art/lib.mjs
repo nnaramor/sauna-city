@@ -52,6 +52,7 @@ export class Book {
         pivot: p.pivot,
         z: p.z,
         ...(p.hidden ? { hidden: true } : {}),
+        ...(p.tint ? { tint: p.tint } : {}),
         ...(p.alpha !== undefined ? { alpha: p.alpha } : {}),
         frames,
       };

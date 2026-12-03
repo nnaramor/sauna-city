@@ -25,7 +25,8 @@ export type Command =
   | { type: 'walkout' }
   | { type: 'frond'; at: 'self' | 'him' }
   | { type: 'yoga' }
-  | { type: 'hourglass' };
+  | { type: 'hourglass' }
+  | { type: 'lie' };
 
 export type HazardKind = 'sweat' | 'fungus';
 export type Outcome = 'win' | 'passout' | 'walkout';
@@ -93,6 +94,7 @@ export type SimEvent =
   | { type: 'hazardRush'; s: number }
   | { type: 'frond'; at: 'self' | 'him'; amount: number }
   | { type: 'yoga'; on: boolean }
+  | { type: 'lie'; on: boolean }
   | { type: 'hourglass'; s: number }
   | { type: 'end'; outcome: Outcome };
 
@@ -129,6 +131,8 @@ export class BoutSim {
   /** Max cooldowns for the current loadout (for HUD rings). */
   cdMax = { ladle: 1, frond: 1, hourglass: 1 };
   yoga = { on: false, t: 0, pressed: false, inSync: true, syncedS: 0 };
+  /** Lie Down: on, time since the last toggle, and game-seconds spent lying (for scoring). */
+  lie = { on: false, t: 99, gameS: 0 };
   psychS = 0;
   /** Your heat rate is multiplied while this runs. */
   hotS = 0;
@@ -168,6 +172,8 @@ export class BoutSim {
   private rushRate = 1;
   private rushWindow = 1;
   private used = new Set<string>();
+  /** Reactions queued while lying down (they land a beat late). */
+  private delayed: Array<{ cmd: Command; at: number }> = [];
 
   constructor(cfg: BoutConfig) {
     this.cfg = cfg;
@@ -273,7 +279,14 @@ export class BoutSim {
     this.gameT = this.t * this.cfg.venue.timeScale;
 
     for (const c of this.cmds.splice(0)) this.handle(c);
+    if (this.delayed.length) {
+      const due = this.delayed.filter((d) => d.at <= this.t);
+      this.delayed = this.delayed.filter((d) => d.at > this.t);
+      for (const d of due) this.handle(d.cmd, true);
+    }
     if (this.ended) return;
+    this.lie.t += dt;
+    if (this.lie.on) this.lie.gameS += dt * this.cfg.venue.timeScale;
 
     // timers
     this.blurS = Math.max(0, this.blurS - dt);
@@ -314,15 +327,15 @@ export class BoutSim {
     this.wanderAng += (this.rng.next() - 0.5) * 2 * B.wanderChangeRate * dt * 6;
     const m = this.move;
     const restless = m && m.phase === 'strike' && m.def.kind === 'still' ? (m.def.stillWander ?? 1) : 1;
-    const still = (this.yoga.on ? T.yoga.wanderMul : 1) * restless;
+    const still = (this.yoga.on ? T.yoga.wanderMul : 1) * (this.lie.on ? T.lie.wanderMul : 1) * restless;
     const wMag = lerp(B.wanderAtCool, B.wanderAtHot, hf * hf) * itch * still;
     const wx = Math.cos(this.wanderAng) * wMag;
     const wy = Math.sin(this.wanderAng) * wMag * 0.6;
-    const spring = lerp(B.springAtCool, B.springAtHot, hf) * (this.yoga.on ? T.yoga.springMul : 1);
+    const spring = lerp(B.springAtCool, B.springAtHot, hf) * (this.yoga.on ? T.yoga.springMul : 1) * (this.lie.on ? T.lie.springMul : 1);
 
     let cx = 0,
       cy = 0;
-    if (this.stunS <= 0) {
+    if (this.stunS <= 0 && !this.lie.on) {
       cx = this.control.x * B.controlGain;
       cy = this.control.y * B.controlGain;
       if (this.itchS > 0) {
@@ -365,6 +378,7 @@ export class BoutSim {
     const offMul = 1 + (P.offCenterMaxMul - 1) * offK;
     let rate = this.cfg.venue.baseHeatRate * this.heatDiffMul * (1 + this.roomBoost * P.roomBoostHeatMul) * offMul;
     rate *= this.hotMul;
+    if (this.lie.on) rate *= T.lie.heatMul;
     if (this.yoga.on) rate *= this.yoga.inSync ? (this.mod('yoga')?.syncedMul ?? 0.3) : T.yoga.offSyncMul;
     this.heat = Math.min(100, this.heat + rate * dt);
   }
@@ -533,7 +547,7 @@ export class BoutSim {
           this.emit({ type: 'moveResolved', move: m, result: 'hit' });
         } else {
           m.whiffed = true;
-          const perfect = m.maxOff < hitAt * 0.55;
+          const perfect = m.maxOff < hitAt * 0.55 && !this.lie.on; // lying it out is safe, not skilful
           if (perfect) this.registerPerfect(m.def.id);
           this.emit({ type: 'moveResolved', move: m, result: perfect ? 'perfect' : 'beaten' });
         }
@@ -544,7 +558,7 @@ export class BoutSim {
           this.emit({ type: 'moveResolved', move: m, result: 'hit' });
         } else {
           m.whiffed = true;
-          const perfect = m.maxOff < hitAt * 0.5;
+          const perfect = m.maxOff < hitAt * 0.5 && !this.lie.on;
           if (perfect) this.registerPerfect(m.def.id);
           this.emit({ type: 'moveResolved', move: m, result: perfect ? 'perfect' : 'beaten' });
         }
@@ -623,7 +637,7 @@ export class BoutSim {
   }
 
   // ------------------------------------------------------------- commands
-  private handle(c: Command) {
+  private handle(c: Command, late = false) {
     if (this.ended) return;
     if (c.type === 'walkout') {
       this.end('walkout');
@@ -635,8 +649,20 @@ export class BoutSim {
       this.emit({ type: 'fidget', move: m });
     }
     if (this.stunS > 0) return;
-    if (c.type === 'yoga') return this.doYoga();
+    if (c.type === 'lie') return this.doLie();
+    if (c.type === 'yoga') {
+      if (this.lie.on) this.setLie(false);
+      return this.doYoga();
+    }
     if (this.yoga.on) return; // posing: no reactions until you come out of it
+    if (this.lie.on || this.lie.t < T.lie.toggleS) {
+      // Flat on the bench: no reaching the stove or fanning him; reactions land a beat late.
+      if (c.type === 'ladle' || c.type === 'loyly' || c.type === 'hourglass' || (c.type === 'frond' && c.at === 'him')) return;
+      if (!late && (c.type === 'towel' || c.type === 'feet' || c.type === 'dodge')) {
+        this.delayed.push({ cmd: c, at: this.t + T.lie.reactDelayS });
+        return;
+      }
+    }
     switch (c.type) {
       case 'towel':
         return this.doTowel();
@@ -770,6 +796,18 @@ export class BoutSim {
     this.psychS = m.durS ?? 8;
     this.psychMul = m.rateMul ?? 1.5;
     this.emit({ type: 'hourglass', s: this.psychS });
+  }
+
+  private doLie() {
+    if (this.lie.t < T.lie.toggleS) return;
+    this.setLie(!this.lie.on);
+  }
+
+  private setLie(on: boolean) {
+    if (this.lie.on === on) return;
+    this.lie.on = on;
+    this.lie.t = 0;
+    this.emit({ type: 'lie', on });
   }
 
   private doYoga() {

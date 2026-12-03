@@ -14,11 +14,13 @@ export function scoreBout(sim: BoutSim): BoutResult {
   const S = TUNING.se;
   const outcome = sim.outcome ?? 'walkout';
   const gameMin = sim.gameT / 60;
-  const timeSE = gameMin * S.perGameMinute * sim.cfg.venue.seMul;
+  // Time spent lying down only earns a fraction.
+  const lieMin = sim.lie.gameS / 60;
+  const timeSE = (gameMin - lieMin * (1 - TUNING.lie.seMul)) * S.perGameMinute * sim.cfg.venue.seMul;
   const breakdown: BoutResult['breakdown'] = [];
   const early = outcome === 'win' && sim.earlyExit;
   if (outcome === 'win') {
-    breakdown.push({ label: `Time survived (${gameMin.toFixed(1)} min)`, se: timeSE });
+    breakdown.push({ label: `Time survived (${gameMin.toFixed(1)} min${lieMin >= 0.1 ? `, ${lieMin.toFixed(1)} lying down` : ''})`, se: timeSE });
     if (early) breakdown.push({ label: 'Drove him out early', se: S.earlyExitBonus });
     if (sim.stats.perfects) breakdown.push({ label: `Perfect counters ×${sim.stats.perfects}`, se: sim.stats.perfects * S.perPerfect });
     if (sim.stats.noHitBonuses)

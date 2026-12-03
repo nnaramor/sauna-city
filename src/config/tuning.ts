@@ -110,6 +110,21 @@ export const TUNING = {
     springMul: 2,
   },
 
+  /** Lie Down: flat on the bench, out of the hottest air. Free, always available. */
+  lie: {
+    /** Heat-gain multiplier while lying (stacks with nothing else; yoga gets you up). */
+    heatMul: 0.5,
+    /** Head wander while lying (0 = no wobble) and extra self-centering. */
+    wanderMul: 0,
+    springMul: 3,
+    /** Towel/feet/dodge land this much later while you're lying down. */
+    reactDelayS: 0.2,
+    /** Share of time-survived Sweat Equity you keep for time spent lying. */
+    seMul: 0.25,
+    /** Lying down / sitting up takes this long; the button is locked meanwhile. */
+    toggleS: 0.5,
+  },
+
   /** Rematch ("title defense") adjustments. */
   titleDefense: {
     exitMul: 1.15,

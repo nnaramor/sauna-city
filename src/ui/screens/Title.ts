@@ -5,6 +5,7 @@ import { NAMES } from '../../config/names';
 import { settings, saveSettings } from '../settings';
 import { showSettings } from './Settings';
 import { showMap } from './Map';
+import { showCreator } from './Creator';
 import { save } from '../../save/store';
 import { ICONS } from '../icons';
 import { haptic } from '../../platform/haptics';
@@ -45,7 +46,7 @@ export function showTitle(app: Application) {
     ${isIOS() && !isStandalone() ? `<div class="install-tip">Install: tap <b>Share</b> → <b>Add to Home Screen</b> for full-screen and offline play.</div>` : ''}
     <div class="msg" id="msg"></div>
     ${save.totals.bouts ? `<div class="title-se">${ICONS.se}<b>${save.se}</b> Sweat Equity</div>` : ''}
-    <div class="version">Phase 4 · build ${__BUILD__}</div>
+    <div class="version">Phase 5 · build ${__BUILD__}</div>
   `;
   root.append(el);
 
@@ -68,7 +69,8 @@ export function showTitle(app: Application) {
         }, 600);
       }
     }
-    showMap(app);
+    if (!save.created) showCreator(() => showMap(app), { first: true });
+    else showMap(app);
   });
 }
 

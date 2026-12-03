@@ -1,4 +1,5 @@
-import { Application, BlurFilter, Container, DisplacementFilter, Sprite } from 'pixi.js';
+import { TUNING } from '../config/tuning';
+import { Application, BlurFilter, Container, DisplacementFilter, Graphics, Sprite } from 'pixi.js';
 import { BoutSim, type BoutConfig, type HazardInst, type SimEvent } from '../sim/BoutSim';
 import { scoreBout, type BoutResult } from '../sim/score';
 import { getManifest, tex } from './AssetLoader';
@@ -16,6 +17,8 @@ import { attachGestures } from '../input/Gestures';
 import { settings, memGet, memSet } from '../ui/settings';
 import { NAMES } from '../config/names';
 import { ICONS } from '../ui/icons';
+import { save } from '../save/store';
+import { applyLook } from './look';
 
 const W = 720;
 const H = 1560;
@@ -24,6 +27,12 @@ const SEAT = { x: 360, y: 752 };
 const PLAYER_Y = 1020;
 /** Room + opponent sit a bit lower so the HUD strip never covers his face. */
 const WORLD_DY = 100;
+/** Camera centre (scene y) while lying down: his bench, at eye level. */
+const LIE_PIVOT_Y = SEAT.y + WORLD_DY - 300;
+/** Height of your bench plank in the foreground while lying down (scene units). */
+const LIE_PLANK_H = 380;
+/** Right edge of the room art (scene x); lying down, it lines up with the top of the screen. */
+const ROOM_RIGHT = 820;
 /** Entrance cutscene length (s); tap to skip. */
 const INTRO_S = 3.6;
 const STOVE = { x: 640, y: 990 };
@@ -99,6 +108,10 @@ export class BoutScene {
   private endT = 0;
   private time = 0;
   private keys = new Set<string>();
+  private lieK = 0;
+  /** Your own bench plank, close to your face while lying down. */
+  private liePlank = new Graphics();
+  private pivotY0 = 0;
   private hintShown = new Set<string>();
   private destroyed = false;
   private tick = () => this.update(this.app.ticker.deltaMS / 1000);
@@ -138,6 +151,7 @@ export class BoutScene {
     this.brody.root.position.set(SEAT.x, SEAT.y);
     this.brodyAnim.play('base', this.clips.idle);
     this.player = new Rig(m.characters.player);
+    applyLook(this.player, save.player);
     this.player.root.position.set(0, PLAYER_Y);
     this.playerAnim.play('base', PLAYER_CLIPS.idle);
 
@@ -162,12 +176,15 @@ export class BoutScene {
     this.world.addChild(this.back, this.aura, this.brody.root, this.mid, this.floorFx, this.front, this.steam.view, this.projFx, this.shimmerSprite);
     this.world.y = WORLD_DY;
     this.camera.addChild(this.world, this.player.root);
+    this.liePlank.visible = false;
+    this.lens.addChild(this.liePlank);
     app.stage.addChild(this.camera, this.lens);
     this.applyFilters();
 
     // ---- HUD + input
     this.hud = new Hud(overlay, this.sim, {
       feet: () => this.sim.send({ type: 'feet' }),
+      lie: () => this.sim.send({ type: 'lie' }),
       move: (id, at) => this.sim.send(id === 'frond' ? { type: 'frond', at: at ?? 'self' } : { type: id }),
       loyly: () => this.sim.send({ type: 'loyly' }),
       walkout: () => this.sim.send({ type: 'walkout' }),
@@ -250,6 +267,13 @@ export class BoutScene {
       const top = Math.min(60, Math.max(0, H - this.viewH) / 2);
       c.pivot.set(W / 2, top + this.viewH / 2);
     }
+    this.pivotY0 = this.camera.pivot.y;
+    const bot = this.viewTop() + this.viewH;
+    const g = this.liePlank.clear();
+    g.rect(-120, bot - LIE_PLANK_H, W + 240, LIE_PLANK_H + 40).fill(0xb9783f);
+    for (let i = 0; i < 4; i++) g.rect(-120, bot - LIE_PLANK_H + 40 + i * 78, W + 240, 6).fill({ color: 0x8a5228, alpha: 0.6 });
+    g.rect(-120, bot - LIE_PLANK_H, W + 240, 22).fill(0xd9a066);
+    g.rect(-120, bot - LIE_PLANK_H - 4, W + 240, 8).fill(0x2b1a14);
   }
 
   private viewTop() {
@@ -276,6 +300,7 @@ export class BoutScene {
     else if (k === 'arrowleft' || k === 'q') this.sim.send({ type: 'dodge', side: 'L' });
     else if (k === 'arrowright' || k === 'e') this.sim.send({ type: 'dodge', side: 'R' });
     else if (k === 'f') this.sim.send({ type: 'feet' });
+    else if (k === 'k') this.sim.send({ type: 'lie' });
     else if (k === 'l') this.sim.send({ type: 'ladle' });
     else if (k === ' ') this.sim.send({ type: 'loyly' });
     else if (k === 'r') this.sim.send({ type: 'frond', at: 'self' });
@@ -520,6 +545,11 @@ export class BoutScene {
         }
         break;
       }
+      case 'lie':
+        audio.swish();
+        this.benchJolt = 0.6;
+        if (e.on) this.once('lie', 'Lying down: <b>slow Heat</b>, no wobble, but your reactions are a beat late and you earn <b>much less SE</b>.', 4);
+        break;
       case 'yoga':
         if (e.on) {
           audio.ready();
@@ -772,6 +802,10 @@ export class BoutScene {
     this.dodgeX += (target - this.dodgeX) * (1 - Math.exp(-dt * (target ? 22 : 9)));
     this.player.root.x = this.dodgeX * 150;
     this.player.root.rotation = this.dodgeX * 0.14;
+    // Lie Down: ease toward flat; your back sinks out of frame as the view tips.
+    const lt = sim.lie.on ? 1 : 0;
+    this.lieK += (lt - this.lieK) * (1 - Math.exp(-dt / (TUNING.lie.toggleS / 3)));
+    this.player.root.y = PLAYER_Y + this.lieK * 760;
   }
 
   // ------------------------------------------------------------------ hazards
@@ -1070,9 +1104,19 @@ export class BoutScene {
     if (sim.stunS > 0) rot += Math.sin(this.time * 7) * 0.05 * rm;
     if (sim.itchS > 0) rot += (Math.random() - 0.5) * 0.01 * rm;
     if (this.ended && sim.outcome === 'passout') rot += Math.min(0.5, this.endT * 0.25);
+    // Lying down: the view tips 90° and drops to bench level, zoomed so the room still fills the screen.
+    const lk = this.lieK * this.lieK * (3 - 2 * this.lieK);
+    rot += -Math.PI / 2 * lk;
     this.camera.rotation = rot;
     const z = this.introZoom * this.introZoom * (3 - 2 * this.introZoom);
-    this.camera.scale.set(this.scale * (1 + 0.14 * z));
+    // Zoom a little; the room's right edge meets the top of the screen and the gap at the bottom is your own bench.
+    const lieZoom = 1.12;
+    this.camera.scale.set(this.scale * (1 + 0.14 * z) * (1 + (lieZoom - 1) * lk));
+    const pivotX = ROOM_RIGHT - this.viewH / lieZoom / 2;
+    this.camera.pivot.x = W / 2 + (pivotX - W / 2) * lk;
+    this.camera.pivot.y = this.pivotY0 + (LIE_PIVOT_Y - this.pivotY0) * lk;
+    this.liePlank.visible = lk > 0.01;
+    this.liePlank.y = (1 - lk) * (LIE_PLANK_H + 60);
     const s = this.scale;
     const w = this.app.screen.width;
     const h = this.app.screen.height;

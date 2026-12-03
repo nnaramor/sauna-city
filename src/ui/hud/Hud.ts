@@ -12,6 +12,7 @@ const LABEL: Record<MoveItem, string> = { ladle: 'LADLE', frond: 'FROND', yoga: 
 
 export interface HudHandlers {
   feet(): void;
+  lie(): void;
   move(id: MoveItem, at?: 'self' | 'him'): void;
   loyly(): void;
   walkout(): void;
@@ -45,6 +46,7 @@ export class Hud {
   private calloutBox = h('div', 'callouts');
   private hintEl = h('div', 'hint');
   private btnFeet: HTMLButtonElement;
+  private btnLie: HTMLButtonElement;
   private btnLoyly: HTMLButtonElement;
   private moveBtns = new Map<MoveItem, { b: HTMLButtonElement; ring: HTMLElement }>();
   private breathEl = h('div', 'breath', '<div class="breath-ring"></div><div class="breath-core"></div><div class="breath-lbl"></div>');
@@ -126,6 +128,8 @@ export class Hud {
     const hasFlip = sim.has('flipflops');
     this.btnFeet = mk('feet', hasFlip ? 'FLIP FLOPS' : 'LIFT FEET', ICONS.feet, hd.feet);
     this.btnLoyly = mk('loyly-btn', 'LÖYLY!', ICONS.loyly, hd.loyly);
+    // Lie Down is free and always there: the safe, low-reward turtle.
+    this.btnLie = mk('move lie sm', 'LIE DOWN', ICONS.lie, hd.lie);
 
     const moves = sim.cfg.loadout.filter((id): id is MoveItem => (MOVE_ITEMS as ItemId[]).includes(id));
     const mkMove = (id: MoveItem, small: boolean) => {
@@ -164,6 +168,7 @@ export class Hud {
     right.prepend(this.btnLoyly);
     left.append(this.btnFeet);
     for (const id of moves.slice(2)) left.prepend(mkMove(id, true));
+    left.prepend(this.btnLie);
 
     // Keep the bottom-centre clear: your own head is the balance read-out.
     const center = h('div', 'tray-center');
@@ -221,6 +226,8 @@ export class Hud {
       (this.breathEl.lastElementChild as HTMLElement).textContent = phase === 'in' ? 'HOLD · IN' : 'LET GO · OUT';
     } else this.breathEl.classList.remove('on');
     this.sandEl.classList.toggle('on', sim.psychS > 0);
+    this.btnLie.classList.toggle('active', sim.lie.on);
+    (this.btnLie.querySelector('.lbl') as HTMLElement).textContent = sim.lie.on ? 'SIT UP' : 'LIE DOWN';
     const fungusAtFeet = sim.hazards.some((z) => z.kind === 'fungus' && z.phase === 'window');
     this.btnFeet.classList.toggle('open', fungusAtFeet);
     this.el.classList.toggle('stunned', sim.stunS > 0);

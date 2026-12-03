@@ -431,6 +431,7 @@
             420
           ],
           "z": 0,
+          "tint": "skin",
           "frames": {
             "default": {
               "src": "characters/player/back.svg",
@@ -463,13 +464,53 @@
             }
           }
         },
+        "wrap": {
+          "parent": "back",
+          "pivot": [
+            360,
+            420
+          ],
+          "z": 2,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/player/wrap.svg",
+              "w": 852,
+              "h": 166,
+              "anchor": [
+                0.5,
+                -0.12
+              ]
+            }
+          }
+        },
+        "drape": {
+          "parent": "back",
+          "pivot": [
+            360,
+            420
+          ],
+          "z": 3,
+          "frames": {
+            "default": {
+              "src": "characters/player/drape.svg",
+              "w": 244,
+              "h": 316,
+              "anchor": [
+                1.377,
+                0.411
+              ]
+            }
+          }
+        },
         "head": {
           "parent": "back",
           "pivot": [
             360,
             340
           ],
-          "z": 2,
+          "z": 4,
+          "tint": "skin",
           "frames": {
             "default": {
               "src": "characters/player/head.svg",
@@ -482,21 +523,126 @@
             }
           }
         },
+        "shine": {
+          "parent": "head",
+          "pivot": [
+            360,
+            340
+          ],
+          "z": 5,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/player/shine.svg",
+              "w": 90,
+              "h": 56,
+              "anchor": [
+                0.933,
+                4.464
+              ]
+            }
+          }
+        },
+        "hair": {
+          "parent": "head",
+          "pivot": [
+            360,
+            340
+          ],
+          "z": 6,
+          "tint": "hair",
+          "frames": {
+            "buzz": {
+              "src": "characters/player/hair_buzz.svg",
+              "w": 320,
+              "h": 476,
+              "anchor": [
+                0.5,
+                0.681
+              ]
+            },
+            "short": {
+              "src": "characters/player/hair_short.svg",
+              "w": 320,
+              "h": 476,
+              "anchor": [
+                0.5,
+                0.681
+              ]
+            },
+            "long": {
+              "src": "characters/player/hair_long.svg",
+              "w": 320,
+              "h": 476,
+              "anchor": [
+                0.5,
+                0.681
+              ]
+            },
+            "bun": {
+              "src": "characters/player/hair_bun.svg",
+              "w": 320,
+              "h": 476,
+              "anchor": [
+                0.5,
+                0.681
+              ]
+            },
+            "curly": {
+              "src": "characters/player/hair_curly.svg",
+              "w": 320,
+              "h": 476,
+              "anchor": [
+                0.5,
+                0.681
+              ]
+            },
+            "ponytail": {
+              "src": "characters/player/hair_ponytail.svg",
+              "w": 320,
+              "h": 476,
+              "anchor": [
+                0.5,
+                0.681
+              ]
+            }
+          }
+        },
         "armL": {
           "parent": null,
           "pivot": [
             80,
             630
           ],
-          "z": 3,
+          "z": 7,
+          "tint": "skin",
           "frames": {
             "default": {
               "src": "characters/player/armL.svg",
-              "w": 270,
-              "h": 390,
+              "w": 230,
+              "h": 334,
               "anchor": [
-                0.185,
-                0.944
+                0.217,
+                0.934
+              ]
+            }
+          }
+        },
+        "towelHand": {
+          "parent": "armL",
+          "pivot": [
+            80,
+            630
+          ],
+          "z": 8,
+          "frames": {
+            "default": {
+              "src": "characters/player/towelHand.svg",
+              "w": 152,
+              "h": 140,
+              "anchor": [
+                -0.461,
+                2.629
               ]
             }
           }
@@ -507,15 +653,441 @@
             640,
             630
           ],
-          "z": 3,
+          "z": 7,
+          "tint": "skin",
           "frames": {
             "default": {
               "src": "characters/player/armR.svg",
-              "w": 296,
-              "h": 626,
+              "w": 216,
+              "h": 410,
               "anchor": [
-                0.574,
-                0.968
+                0.787,
+                0.951
+              ]
+            }
+          }
+        },
+        "ladle": {
+          "parent": "armR",
+          "pivot": [
+            640,
+            630
+          ],
+          "z": 6,
+          "frames": {
+            "default": {
+              "src": "characters/player/ladle.svg",
+              "w": 220,
+              "h": 220,
+              "anchor": [
+                0.427,
+                2.755
+              ]
+            }
+          }
+        }
+      }
+    },
+    "playerFull": {
+      "origin": [
+        250,
+        430
+      ],
+      "scale": 1,
+      "parts": {
+        "upperArmL": {
+          "parent": "torso",
+          "pivot": [
+            176,
+            222
+          ],
+          "z": -1,
+          "tint": "skin",
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/upperArmL.svg",
+              "w": 80,
+              "h": 160,
+              "anchor": [
+                0.6,
+                0.163
+              ]
+            }
+          }
+        },
+        "forearmL": {
+          "parent": "upperArmL",
+          "pivot": [
+            150,
+            324
+          ],
+          "z": -1,
+          "tint": "skin",
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/forearmL.svg",
+              "w": 54,
+              "h": 146,
+              "anchor": [
+                0.519,
+                0.164
+              ]
+            }
+          }
+        },
+        "legs": {
+          "parent": null,
+          "pivot": [
+            250,
+            430
+          ],
+          "z": 0,
+          "tint": "skin",
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/legs.svg",
+              "w": 360,
+              "h": 340,
+              "anchor": [
+                0.278,
+                0.265
+              ]
+            }
+          }
+        },
+        "flipflops": {
+          "parent": "legs",
+          "pivot": [
+            250,
+            430
+          ],
+          "z": 1,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/flipflops.svg",
+              "w": 196,
+              "h": 54,
+              "anchor": [
+                -0.357,
+                -3.704
+              ]
+            }
+          }
+        },
+        "torso": {
+          "parent": null,
+          "pivot": [
+            250,
+            430
+          ],
+          "z": 2,
+          "tint": "skin",
+          "frames": {
+            "m": {
+              "src": "characters/playerFull/torso_m.svg",
+              "w": 240,
+              "h": 260,
+              "anchor": [
+                0.5,
+                0.938
+              ]
+            },
+            "f": {
+              "src": "characters/playerFull/torso_f.svg",
+              "w": 240,
+              "h": 260,
+              "anchor": [
+                0.5,
+                0.938
+              ]
+            }
+          }
+        },
+        "sweat": {
+          "parent": "torso",
+          "pivot": [
+            250,
+            430
+          ],
+          "z": 3,
+          "alpha": 0,
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/sweat.svg",
+              "w": 160,
+              "h": 150,
+              "anchor": [
+                0.463,
+                1.213
+              ]
+            }
+          }
+        },
+        "towel": {
+          "parent": "torso",
+          "pivot": [
+            250,
+            430
+          ],
+          "z": 4,
+          "frames": {
+            "waist": {
+              "src": "characters/playerFull/towel_waist.svg",
+              "w": 290,
+              "h": 116,
+              "anchor": [
+                0.345,
+                0.517
+              ]
+            },
+            "wrap": {
+              "src": "characters/playerFull/towel_wrap.svg",
+              "w": 294,
+              "h": 238,
+              "anchor": [
+                0.354,
+                0.731
+              ]
+            }
+          }
+        },
+        "head": {
+          "parent": "torso",
+          "pivot": [
+            250,
+            220
+          ],
+          "z": 6,
+          "tint": "skin",
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/head.svg",
+              "w": 218,
+              "h": 232,
+              "anchor": [
+                0.413,
+                0.897
+              ]
+            }
+          }
+        },
+        "face": {
+          "parent": "head",
+          "pivot": [
+            250,
+            220
+          ],
+          "z": 7,
+          "frames": {
+            "open": {
+              "src": "characters/playerFull/face_open.svg",
+              "w": 60,
+              "h": 70,
+              "anchor": [
+                -1.1,
+                2.143
+              ]
+            },
+            "squint": {
+              "src": "characters/playerFull/face_squint.svg",
+              "w": 60,
+              "h": 70,
+              "anchor": [
+                -1.1,
+                2.143
+              ]
+            },
+            "closed": {
+              "src": "characters/playerFull/face_closed.svg",
+              "w": 60,
+              "h": 70,
+              "anchor": [
+                -1.1,
+                2.143
+              ]
+            },
+            "wince": {
+              "src": "characters/playerFull/face_wince.svg",
+              "w": 60,
+              "h": 70,
+              "anchor": [
+                -1.1,
+                2.143
+              ]
+            },
+            "ko": {
+              "src": "characters/playerFull/face_ko.svg",
+              "w": 60,
+              "h": 70,
+              "anchor": [
+                -1.1,
+                2.143
+              ]
+            }
+          }
+        },
+        "hair": {
+          "parent": "head",
+          "pivot": [
+            250,
+            220
+          ],
+          "z": 8,
+          "tint": "hair",
+          "frames": {
+            "buzz": {
+              "src": "characters/playerFull/hair_buzz.svg",
+              "w": 240,
+              "h": 330,
+              "anchor": [
+                0.417,
+                0.667
+              ]
+            },
+            "short": {
+              "src": "characters/playerFull/hair_short.svg",
+              "w": 240,
+              "h": 330,
+              "anchor": [
+                0.417,
+                0.667
+              ]
+            },
+            "long": {
+              "src": "characters/playerFull/hair_long.svg",
+              "w": 240,
+              "h": 330,
+              "anchor": [
+                0.417,
+                0.667
+              ]
+            },
+            "bun": {
+              "src": "characters/playerFull/hair_bun.svg",
+              "w": 240,
+              "h": 330,
+              "anchor": [
+                0.417,
+                0.667
+              ]
+            },
+            "curly": {
+              "src": "characters/playerFull/hair_curly.svg",
+              "w": 240,
+              "h": 330,
+              "anchor": [
+                0.417,
+                0.667
+              ]
+            },
+            "ponytail": {
+              "src": "characters/playerFull/hair_ponytail.svg",
+              "w": 240,
+              "h": 330,
+              "anchor": [
+                0.417,
+                0.667
+              ]
+            }
+          }
+        },
+        "upperArmR": {
+          "parent": "torso",
+          "pivot": [
+            322,
+            226
+          ],
+          "z": 9,
+          "tint": "skin",
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/upperArmR.svg",
+              "w": 82,
+              "h": 160,
+              "anchor": [
+                0.39,
+                0.188
+              ]
+            }
+          }
+        },
+        "forearmR": {
+          "parent": "upperArmR",
+          "pivot": [
+            346,
+            330
+          ],
+          "z": 10,
+          "tint": "skin",
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/forearmR.svg",
+              "w": 78,
+              "h": 134,
+              "anchor": [
+                0.308,
+                0.179
+              ]
+            }
+          }
+        },
+        "ladle": {
+          "parent": "forearmR",
+          "pivot": [
+            346,
+            330
+          ],
+          "z": 9,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/ladle.svg",
+              "w": 230,
+              "h": 186,
+              "anchor": [
+                -0.052,
+                0.484
+              ]
+            }
+          }
+        },
+        "towelHand": {
+          "parent": "forearmR",
+          "pivot": [
+            346,
+            330
+          ],
+          "z": 11,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/towelHand.svg",
+              "w": 124,
+              "h": 112,
+              "anchor": [
+                0.323,
+                -0.179
+              ]
+            }
+          }
+        },
+        "frond": {
+          "parent": "forearmR",
+          "pivot": [
+            346,
+            330
+          ],
+          "z": 9,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/playerFull/frond.svg",
+              "w": 250,
+              "h": 290,
+              "anchor": [
+                0.296,
+                0.655
               ]
             }
           }

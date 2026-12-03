@@ -28,6 +28,21 @@ export interface OpponentRecord {
   walkOuts: number;
 }
 
+/** Player creator choices. Skin and hair are tints applied to neutral art. */
+export interface Appearance {
+  body: 'm' | 'f';
+  hair: HairStyle;
+  hairColor: string;
+  skin: string;
+}
+export const HAIR_STYLES = ['bald', 'buzz', 'short', 'long', 'bun', 'curly', 'ponytail'] as const;
+export type HairStyle = (typeof HAIR_STYLES)[number];
+export const SKIN_TONES = ['#f8dcc8', '#f1c7a5', '#e9b08a', '#d99a6c', '#c08052', '#a0663e', '#7e4c2c', '#5c3620', '#40261a'];
+export const HAIR_COLORS = ['#1e1612', '#3a2418', '#5a3a22', '#8a5a32', '#c48a44', '#e8c46a', '#f0e2b0', '#b0b0b0', '#c4271f', '#3a6fd6'];
+export function defaultAppearance(): Appearance {
+  return { body: 'm', hair: 'short', hairColor: '#3a2418', skin: '#e9b08a' };
+}
+
 export interface SaveV1 {
   version: 1;
   createdAt: number;
@@ -42,6 +57,9 @@ export interface SaveV1 {
   totals: { seEarned: number; bouts: number };
   secrets: { robUnlocked: boolean };
   settings: SettingsV1;
+  player: Appearance;
+  /** False until the player creator has been completed once. */
+  created: boolean;
 }
 
 export type SaveLatest = SaveV1;
@@ -72,6 +90,8 @@ export function newSave(now = Date.now()): SaveLatest {
     totals: { seEarned: 0, bouts: 0 },
     secrets: { robUnlocked: false },
     settings: defaultSettings(),
+    player: defaultAppearance(),
+    created: false,
   };
 }
 
@@ -139,5 +159,17 @@ export function migrate(raw: unknown): SaveLatest {
       practice: bool(st.practice, false),
     };
   }
+  if (isObj(raw.player)) {
+    const p = raw.player;
+    const hex = (v: unknown, d: string) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : d);
+    s.player = {
+      body: p.body === 'f' ? 'f' : 'm',
+      hair: HAIR_STYLES.includes(p.hair as HairStyle) ? (p.hair as HairStyle) : 'short',
+      hairColor: hex(p.hairColor, s.player.hairColor),
+      skin: hex(p.skin, s.player.skin),
+    };
+  }
+  // Older saves never saw the creator, so they get it once on their next launch.
+  s.created = typeof raw.created === 'boolean' ? raw.created : false;
   return s;
 }

@@ -6,7 +6,14 @@ import { ASSET_BASE, loadManifest } from '../render/AssetLoader';
  */
 export async function portrait(
   character: string,
-  opts: { frames?: Record<string, string>; crop?: [number, number, number, number] } = {},
+  opts: {
+    frames?: Record<string, string>;
+    crop?: [number, number, number, number];
+    /** Show/hide parts regardless of the manifest's `hidden` flag. */
+    visible?: Record<string, boolean>;
+    /** Tints for parts marked `tint: 'skin' | 'hair'` (same multiply the bout uses). */
+    tint?: { skin?: string; hair?: string };
+  } = {},
 ): Promise<HTMLElement> {
   const m = await loadManifest();
   const c = m.characters[character];
@@ -20,7 +27,9 @@ export async function portrait(
   inner.style.width = `${cw}px`;
   inner.style.height = `${ch}px`;
   wrap.style.aspectRatio = `${cw} / ${ch}`;
-  const parts = Object.entries(c.parts).filter(([, p]) => !p.hidden && (p.alpha ?? 1) > 0).sort((a, b) => a[1].z - b[1].z);
+  const parts = Object.entries(c.parts)
+    .filter(([name, p]) => (opts.visible?.[name] ?? !p.hidden) && (p.alpha ?? 1) > 0)
+    .sort((a, b) => a[1].z - b[1].z);
   for (const [name, p] of parts) {
     const want = opts.frames?.[name];
     const f = (want && p.frames[want]) || p.frames.default || Object.values(p.frames)[0];
@@ -28,8 +37,17 @@ export async function portrait(
     img.src = ASSET_BASE + f.src;
     img.alt = '';
     img.draggable = false;
-    img.style.cssText = `position:absolute;left:${p.pivot[0] - f.anchor[0] * f.w - cx}px;top:${p.pivot[1] - f.anchor[1] * f.h - cy}px;width:${f.w}px;height:${f.h}px`;
+    const box = `position:absolute;left:${p.pivot[0] - f.anchor[0] * f.w - cx}px;top:${p.pivot[1] - f.anchor[1] * f.h - cy}px;width:${f.w}px;height:${f.h}px`;
+    img.style.cssText = box;
     inner.append(img);
+    const tint = p.tint && opts.tint?.[p.tint];
+    if (tint) {
+      // Multiply a colour layer, masked to this part's own shape, over it.
+      const t = document.createElement('div');
+      const url = `url("${ASSET_BASE + f.src}")`;
+      t.style.cssText = `${box};background:${tint};mix-blend-mode:multiply;-webkit-mask:${url} center/100% 100% no-repeat;mask:${url} center/100% 100% no-repeat`;
+      inner.append(t);
+    }
   }
   wrap.append(inner);
   // Scale the fixed-size inner box to the wrapper's width.

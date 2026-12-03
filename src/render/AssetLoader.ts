@@ -18,6 +18,8 @@ export interface PartEntry {
   pivot: [number, number];
   z: number;
   hidden?: boolean;
+  /** Tinted at runtime: 'skin' or 'hair' (draw these parts in neutral light tones). */
+  tint?: 'skin' | 'hair';
   alpha?: number;
   frames: Record<string, FrameEntry>;
 }

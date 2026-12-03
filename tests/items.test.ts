@@ -47,6 +47,42 @@ describe('items', () => {
     step(y, 0.05);
     expect(y.cd.towel).toBe(0);
   });
+  it('lie down: slower heat, no wobble, late reactions, no offense, less SE', () => {
+    const l = new BoutSim(cfg(['ladle', 'towel']));
+    const n = new BoutSim(cfg(['ladle', 'towel']));
+    l.send({ type: 'lie' });
+    step(l, 10);
+    step(n, 10);
+    expect(l.lie.on).toBe(true);
+    expect(l.heat).toBeLessThan(n.heat * 0.7);
+    expect(Math.hypot(l.head.x, l.head.y)).toBeLessThan(0.05);
+    l.send({ type: 'ladle' });
+    step(l, 0.05);
+    expect(l.stats.ladles).toBe(0);
+    l.send({ type: 'towel' });
+    step(l, 0.05);
+    expect(l.cd.towel).toBe(0); // still queued
+    step(l, 0.3);
+    expect(l.cd.towel).toBeGreaterThan(0);
+    // sit up, and the toggle has a short lockout
+    l.send({ type: 'lie' });
+    step(l, 0.05);
+    expect(l.lie.on).toBe(false);
+    l.send({ type: 'lie' });
+    step(l, 0.05);
+    expect(l.lie.on).toBe(false);
+  });
+  it('time spent lying earns less Sweat Equity', () => {
+    const N = 60;
+    let a = 0, b = 0;
+    for (let i = 1; i <= N; i++) {
+      const sit = playBout({ ...cfg(['towel', 'ladle']), seed: i }, SKILLS.good, i);
+      const lie = playBout({ ...cfg(['towel', 'ladle']), seed: i }, { ...SKILLS.good, lieAt: 30 }, i);
+      if (sit.outcome === 'win') a += sit.se / sit.gameS;
+      if (lie.outcome === 'win') b += lie.se / lie.gameS;
+    }
+    expect(b).toBeLessThan(a);
+  });
   it('title defense keeps him in longer', () => {
     let a = 0, b = 0;
     for (let s = 1; s < 40; s++) {

@@ -12,6 +12,7 @@ interface RigPart {
   baseAlpha: number;
   frames: Record<string, FrameEntry>;
   frame: string;
+  tint?: 'skin' | 'hair';
 }
 
 /**
@@ -46,6 +47,7 @@ export class Rig {
         baseAlpha: p.alpha ?? 1,
         frames: p.frames,
         frame: '',
+        tint: p.tint,
       };
       node.position.set(part.baseX, part.baseY);
       node.alpha = part.baseAlpha;
@@ -75,6 +77,11 @@ export class Rig {
 
   hasFrame(id: string, frame: string) {
     return !!this.parts.get(id)?.frames[frame];
+  }
+
+  /** Tint every part drawn for this role ('skin' | 'hair'). */
+  setTint(role: 'skin' | 'hair', color: number | string) {
+    for (const p of this.parts.values()) if (p.tint === role) p.sprite.tint = color;
   }
 
   setVisible(id: string, v: boolean) {

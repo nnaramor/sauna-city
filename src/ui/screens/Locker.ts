@@ -11,6 +11,7 @@ import { audio } from '../../audio/AudioEngine';
 import { showSettings } from './Settings';
 import { startBout } from './Bout';
 import { showResult, type AfterBout } from './Result';
+import { showCreator } from './Creator';
 
 const ui = () => document.getElementById('ui')!;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
@@ -53,6 +54,7 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
         <button class="btn small" id="back">‹ Circuit</button>
         <div class="bar-title">Locker Room</div>
         <div class="se-pill">${ICONS.se}<b>${save.se}</b></div>
+        <button class="btn small" id="look">Look</button>
         <button class="btn small icon" id="gear" aria-label="Settings">⚙</button>
       </header>
       <div class="locker-body scroll">
@@ -86,6 +88,7 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
 
     el.querySelector('#back')!.addEventListener('click', async () => (await import('./Map')).showMap(app));
     el.querySelector('#gear')!.addEventListener('click', () => showSettings(render));
+    el.querySelector('#look')!.addEventListener('click', () => showCreator(() => showLocker(app, oppId)));
     el.querySelector('#shop')!.addEventListener('click', () => showShop(render));
     el.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) =>
       b.addEventListener('click', () => {

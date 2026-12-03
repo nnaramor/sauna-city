@@ -19,6 +19,8 @@ export interface Skill {
   ladleHeatCap: number;
   /** Chance per second to throw a non-punish ladle while cool. */
   ladleRandom: number;
+  /** Lie down at this Heat, sit back up 20 below it. Unset = never lies down. */
+  lieAt?: number;
 }
 
 export const SKILLS: Record<string, Skill> = {
@@ -75,6 +77,10 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
     if (!sim.move && sim.heat < 45 && rng.chance(skill.ladleRandom / 60)) schedule({ type: 'ladle' }, 0);
     if (sim.has('frond') && sim.cd.frond <= 0 && sim.heat > 35) schedule({ type: 'frond', at: 'self' }, react());
     if (sim.has('hourglass') && sim.cd.hourglass <= 0 && sim.t > 5) schedule({ type: 'hourglass' }, react());
+    if (skill.lieAt !== undefined && sim.lie.t > 1) {
+      if (!sim.lie.on && sim.heat >= skill.lieAt) sim.send({ type: 'lie' });
+      else if (sim.lie.on && sim.heat < skill.lieAt - 20) sim.send({ type: 'lie' });
+    }
     // yoga: pose during quiet stretches, breathe in rhythm, bail when something starts
     if (sim.has('yoga')) {
       const quiet = !sim.move && sim.hazards.length === 0;
