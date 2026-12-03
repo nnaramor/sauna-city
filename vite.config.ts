@@ -13,7 +13,7 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['icons/*.png'],
       manifest: {
-        name: 'Sauna Survivor',
+        name: 'Sauna City',
         short_name: 'Sauna',
         description: 'Outlast your opponent in a sauna showdown.',
         start_url: base,

@@ -128,7 +128,7 @@ export function applyResult(opp: OpponentId, r: BoutResult, titleDefense: boolea
 // ---------- export / import ----------
 
 export function exportJson(): string {
-  return JSON.stringify({ game: 'sauna-survivor', ...save }, null, 1);
+  return JSON.stringify({ game: 'sauna-city', ...save }, null, 1);
 }
 
 export function parseImport(text: string): SaveLatest {
@@ -138,7 +138,9 @@ export function parseImport(text: string): SaveLatest {
   } catch {
     throw new Error('That file isn’t valid save data.');
   }
-  if (!raw || typeof raw !== 'object' || (raw as { game?: string }).game !== 'sauna-survivor') throw new Error('Not a Sauna Survivor save.');
+  // 'sauna-survivor' is the game's earlier name; those exports still import.
+  const game = raw && typeof raw === 'object' ? (raw as { game?: string }).game : undefined;
+  if (game !== 'sauna-city' && game !== 'sauna-survivor') throw new Error('Not a Sauna City save.');
   return migrate(raw);
 }
 

@@ -4,6 +4,7 @@ import { openDB, type IDBPDatabase } from 'idb';
  * Persistent storage for the single save slot. IndexedDB first; localStorage if IndexedDB
  * is unavailable (some private modes). Both hold the same JSON.
  */
+/** Kept from the game's earlier name so existing saves still load. */
 const DB = 'sauna-survivor';
 const STORE = 'save';
 const KEY = 'slot0';

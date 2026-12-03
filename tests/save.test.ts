@@ -51,6 +51,7 @@ describe('store actions', () => {
   });
   it('import validates the marker', () => {
     expect(() => store.parseImport('{"version":1}')).toThrow();
+    expect(store.parseImport(store.exportJson().replace('"sauna-city"', '"sauna-survivor"')).se).toBe(store.save.se);
     const back = store.parseImport(store.exportJson());
     expect(back.loadout).toEqual(store.save.loadout);
   });

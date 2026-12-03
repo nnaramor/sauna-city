@@ -82,10 +82,10 @@ const bool = (v: unknown, d: boolean) => (typeof v === 'boolean' ? v : d);
 /**
  * Bring any older or partially-damaged save up to the latest version.
  * Unknown fields are dropped; missing fields get defaults; bad values are clamped.
- * Throws only if the input isn't a Sauna Survivor save at all.
+ * Throws only if the input isn't a Sauna City save at all.
  */
 export function migrate(raw: unknown): SaveLatest {
-  if (!isObj(raw) || typeof raw.version !== 'number') throw new Error('Not a Sauna Survivor save.');
+  if (!isObj(raw) || typeof raw.version !== 'number') throw new Error('Not a Sauna City save.');
   if (raw.version > SAVE_VERSION) throw new Error('This save is from a newer version of the game.');
   // v1 is the first version: future migrations chain here (v1 → v2 → …).
   const d = newSave(num(raw.createdAt, Date.now()));

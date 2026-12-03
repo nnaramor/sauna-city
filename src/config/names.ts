@@ -2,7 +2,7 @@
  * Display names. Rename anyone here (the final boss name is a placeholder).
  */
 export const NAMES = {
-  game: 'Sauna Survivor',
+  game: 'Sauna City',
   opponents: {
     brody: 'Brody',
     devin: 'Devin',

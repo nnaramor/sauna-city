@@ -28,7 +28,7 @@ export function showTitle(app: Application) {
     <div class="steam-bg"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="logo">
       <div class="logo-top">SAUNA</div>
-      <div class="logo-bot">SURVIVOR</div>
+      <div class="logo-bot">CITY</div>
       <div class="logo-sub">Outlast them. Don’t pass out.</div>
     </div>
     <div class="card opponent-card">

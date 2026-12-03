@@ -27,7 +27,7 @@ const icon = (pad) => `
 const splash = (w, h) => `
 <html><body style="margin:0;width:${w}px;height:${h}px;background:#3a2010;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Arial Rounded MT Bold, Arial, sans-serif">
 <div style="width:${w * 0.36}px;height:${w * 0.36}px;border-radius:${w * 0.08}px;overflow:hidden;border:${w * 0.012}px solid ${INK};box-shadow:0 ${w * 0.015}px 0 ${INK}">${icon(0.05).replace('width="512" height="512"', 'width="100%" height="100%"')}</div>
-<div style="margin-top:${w * 0.07}px;font-weight:900;font-size:${w * 0.13}px;line-height:0.9;text-align:center;color:#ffd27a;-webkit-text-stroke:${w * 0.012}px ${INK};paint-order:stroke fill;text-shadow:0 ${w * 0.012}px 0 ${INK}">SAUNA<br><span style="color:#ff8a3d">SURVIVOR</span></div>
+<div style="margin-top:${w * 0.07}px;font-weight:900;font-size:${w * 0.13}px;line-height:0.9;text-align:center;color:#ffd27a;-webkit-text-stroke:${w * 0.012}px ${INK};paint-order:stroke fill;text-shadow:0 ${w * 0.012}px 0 ${INK}">SAUNA<br><span style="color:#ff8a3d">CITY</span></div>
 </body></html>`;
 
 const SPLASH = [

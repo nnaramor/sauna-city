@@ -1,4 +1,4 @@
-# Sauna Survivor — Phase 1 plan
+# Sauna City — Phase 1 plan
 
 Status: **awaiting approval**. Nothing below is built yet.
 

@@ -66,11 +66,11 @@ const stamp = () => new Date().toISOString().slice(0, 10);
 
 async function doExport() {
   const json = exportJson();
-  const name = `sauna-survivor-${stamp()}.json`;
+  const name = `sauna-city-${stamp()}.json`;
   const f = new File([json], name, { type: 'application/json' });
   try {
     if (navigator.canShare?.({ files: [f] })) {
-      await navigator.share({ files: [f], title: 'Sauna Survivor save' });
+      await navigator.share({ files: [f], title: 'Sauna City save' });
       return;
     }
   } catch (e) {

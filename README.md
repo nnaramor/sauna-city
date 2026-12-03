@@ -1,4 +1,4 @@
-# Sauna Survivor
+# Sauna City
 
 A cartoon endurance duel set in saunas around the world. Outlast your opponent; don't pass out.
 
