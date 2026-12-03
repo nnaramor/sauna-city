@@ -60,3 +60,20 @@ export function fx4(book) {
   book.fx('palm', [-70, -80, 140, 160], `<path d="M-40 60 L -44 -10 C -46 -40, -30 -46, -24 -20 L -22 -50 C -20 -74, 0 -74, 0 -50 L 2 -56 C 4 -78, 24 -76, 24 -52 L 26 -40 C 30 -62, 48 -58, 46 -34 L 44 20 C 50 6, 66 10, 60 28 L 40 64 Z" fill="#f3c39a" stroke="#2b1a14" stroke-width="6" stroke-linejoin="round"/>`);
   book.fx('spray', [-50, -50, 100, 100], Array.from({ length: 14 }, (_, i) => { const a = i * 2.4, r = 10 + (i * 7) % 36; return `<circle cx="${(Math.cos(a) * r).toFixed(0)}" cy="${(Math.sin(a) * r).toFixed(0)}" r="${4 + (i % 3) * 2}" fill="#9fe7ff" stroke="#2b1a14" stroke-width="2"/>`; }).join(''));
 }
+
+// Room hazards: the door (closed / open), the light switch (off / on) and a fart cloud.
+import { doorProps } from './room.mjs';
+export function fxRoom(book) {
+  for (const p of doorProps('#8a5a32', '#b9783f')) {
+    if (p.id === 'lamp' || p.id === 'lampOn') continue;
+    book.fx(p.id, p.box, p.body, undefined, [0, 0]);
+  }
+  const puffs = [[-40, 10, 38], [0, -14, 44], [40, 8, 36], [-10, 26, 30], [62, -10, 24], [-66, -12, 22]];
+  book.fx(
+    'cloud',
+    [-100, -70, 200, 140],
+    puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#9fd36a" stroke="#2b1a14" stroke-width="4" opacity="0.92"/>`).join('') +
+      puffs.map(([x, y, r]) => `<circle cx="${x - r * 0.3}" cy="${y - r * 0.3}" r="${r * 0.35}" fill="#d6f2a6" opacity="0.8"/>`).join('') +
+      `<path d="M-30 -40 q 6 -10 12 0 q 6 10 12 0 M 30 -50 q 6 -10 12 0 q 6 10 12 0" stroke="#5c8a2e" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  );
+}

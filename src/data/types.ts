@@ -110,7 +110,14 @@ export interface VenueDef {
   /** Visual room temperature 0..1 (steam colour, shimmer). */
   roomTemp: number;
   steamDensity: number;
-  hazards: { sweatEveryS: [number, number]; fungusEveryS: [number, number] };
+  hazards: {
+    sweatEveryS: [number, number];
+    fungusEveryS: [number, number];
+    /** Room hazards; leave out for none at this venue. */
+    fartEveryS?: [number, number];
+    lightsEveryS?: [number, number];
+    doorEveryS?: [number, number];
+  };
   /** Tutorial venues never stack a hazard on top of an attack. */
   allowOverlap: boolean;
 }

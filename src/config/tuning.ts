@@ -61,6 +61,30 @@ export const TUNING = {
       bareWindowMul: 0.75,
       bareBalanceKick: 0.35,
     },
+    /** Flatulence: a green cloud drifts along the bench. Frond it away (at him is better) or hold your breath. */
+    fart: {
+      driftMs: 2200, // the cloud rolls along the bench toward you
+      windowMs: 2600, // it's on you: frond it, or hold your breath until it passes
+      /** Hold your breath for this share of the window to get through it. */
+      holdFrac: 0.7,
+      missHeat: 5,
+      missBlurS: 2.0,
+      /** Fanning it back at him adds this much pressure (game s). */
+      backPressure: 10,
+    },
+    /** Someone flips the overhead light on: tells and steam wash out until you hit the switch. */
+    lights: {
+      maxS: 6, // someone else turns it off eventually
+      perfectS: 1.0,
+    },
+    /** Someone opens the door: cool air for both of you until you close it. */
+    door: {
+      maxOpenS: 10, // someone closes it eventually
+      /** Your Heat drops this much per real second while it's open. */
+      coolPerS: 0.9,
+      /** His clock runs this much slower while it's open (0.5 = half speed). */
+      breather: 0.85,
+    },
   },
 
   moves: {

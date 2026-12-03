@@ -83,6 +83,43 @@ describe('items', () => {
     }
     expect(b).toBeLessThan(a);
   });
+  it('room hazards: lights hide tells, the door cools both of you, the cloud can be fanned or held', () => {
+    const sim = new BoutSim(cfg(['frond']));
+    step(sim, 1);
+    (sim as any).nextSpawn.lights = 0;
+    (sim as any).nextSpawn.door = 0;
+    step(sim, 0.1);
+    expect(sim.lights.on).toBe(true);
+    expect(sim.door.open).toBe(true);
+    expect(sim.oppRevealed).toBe(0);
+    sim.heat = 40;
+    const p0 = sim.pressure;
+    step(sim, 2);
+    expect(sim.heat).toBeLessThan(40);
+    expect(sim.pressure).toBeLessThan(p0);
+    sim.send({ type: 'switch' });
+    sim.send({ type: 'door' });
+    step(sim, 0.05);
+    expect(sim.lights.on).toBe(false);
+    expect(sim.door.open).toBe(false);
+    // the cloud: hold your breath through it
+    const a = new BoutSim(cfg([]));
+    (a as any).spawnHazard('fart');
+    step(a, 2.3);
+    a.setBreath(true);
+    step(a, 3);
+    expect(a.hazards.some((h) => h.kind === 'fart')).toBe(false);
+    expect(a.stats.hitsTaken).toBe(0);
+    // or fan it back at him
+    const b = new BoutSim(cfg(['frond']));
+    (b as any).spawnHazard('fart');
+    step(b, 1);
+    const pb = b.pressure;
+    b.send({ type: 'frond', at: 'him' });
+    step(b, 0.05);
+    expect(b.hazards.some((h) => h.kind === 'fart')).toBe(false);
+    expect(b.pressure).toBeGreaterThan(pb + 5);
+  });
   it('title defense keeps him in longer', () => {
     let a = 0, b = 0;
     for (let s = 1; s < 40; s++) {

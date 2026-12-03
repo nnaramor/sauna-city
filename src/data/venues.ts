@@ -9,7 +9,7 @@ export const VENUES: Record<VenueId, VenueDef> = {
     seMul: 1.0,
     roomTemp: 0.3,
     steamDensity: 0.7,
-    hazards: { sweatEveryS: [8, 13], fungusEveryS: [15, 22] },
+    hazards: { sweatEveryS: [8, 13], fungusEveryS: [15, 22], fartEveryS: [30, 45], lightsEveryS: [35, 55], doorEveryS: [40, 60] },
     allowOverlap: false,
   },
   biohack: {
@@ -19,7 +19,7 @@ export const VENUES: Record<VenueId, VenueDef> = {
     seMul: 1.3,
     roomTemp: 0.4,
     steamDensity: 0.35,
-    hazards: { sweatEveryS: [6, 10], fungusEveryS: [11, 17] },
+    hazards: { sweatEveryS: [6, 10], fungusEveryS: [11, 17], fartEveryS: [40, 60], lightsEveryS: [28, 42], doorEveryS: [45, 70] },
     allowOverlap: false,
   },
   banya: {
@@ -29,7 +29,7 @@ export const VENUES: Record<VenueId, VenueDef> = {
     seMul: 1.6,
     roomTemp: 0.6,
     steamDensity: 0.8,
-    hazards: { sweatEveryS: [5, 9], fungusEveryS: [10, 15] },
+    hazards: { sweatEveryS: [5, 9], fungusEveryS: [10, 15], fartEveryS: [30, 45], lightsEveryS: [50, 80], doorEveryS: [35, 55] },
     allowOverlap: true,
   },
   sento: {
@@ -39,7 +39,7 @@ export const VENUES: Record<VenueId, VenueDef> = {
     seMul: 1.9,
     roomTemp: 0.7,
     steamDensity: 0.7,
-    hazards: { sweatEveryS: [5, 8], fungusEveryS: [9, 14] },
+    hazards: { sweatEveryS: [5, 8], fungusEveryS: [9, 14], fartEveryS: [35, 50], lightsEveryS: [45, 70], doorEveryS: [40, 60] },
     allowOverlap: true,
   },
   smoke: {
@@ -49,7 +49,7 @@ export const VENUES: Record<VenueId, VenueDef> = {
     seMul: 2.5,
     roomTemp: 0.9,
     steamDensity: 1.0,
-    hazards: { sweatEveryS: [4, 7], fungusEveryS: [8, 12] },
+    hazards: { sweatEveryS: [4, 7], fungusEveryS: [8, 12], fartEveryS: [30, 45], doorEveryS: [30, 50] },
     allowOverlap: true,
   },
   porch: {

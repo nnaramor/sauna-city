@@ -26,9 +26,12 @@ export type Command =
   | { type: 'frond'; at: 'self' | 'him' }
   | { type: 'yoga' }
   | { type: 'hourglass' }
-  | { type: 'lie' };
+  | { type: 'lie' }
+  | { type: 'door' }
+  | { type: 'switch' };
 
-export type HazardKind = 'sweat' | 'fungus';
+export type HazardKind = 'sweat' | 'fungus' | 'fart';
+export type RoomEvent = 'lights' | 'door';
 export type Outcome = 'win' | 'passout' | 'walkout';
 export type MovePhase = 'windup' | 'strike' | 'recover';
 
@@ -95,6 +98,9 @@ export type SimEvent =
   | { type: 'frond'; at: 'self' | 'him'; amount: number }
   | { type: 'yoga'; on: boolean }
   | { type: 'lie'; on: boolean }
+  | { type: 'lights'; on: boolean; by?: 'you' | 'auto'; perfect?: boolean }
+  | { type: 'door'; open: boolean; by?: 'you' | 'auto' }
+  | { type: 'fartBack' }
   | { type: 'hourglass'; s: number }
   | { type: 'end'; outcome: Outcome };
 
@@ -133,6 +139,11 @@ export class BoutSim {
   yoga = { on: false, t: 0, pressed: false, inSync: true, syncedS: 0 };
   /** Lie Down: on, time since the last toggle, and game-seconds spent lying (for scoring). */
   lie = { on: false, t: 99, gameS: 0 };
+  /** Room hazards. */
+  lights = { on: false, t: 0 };
+  door = { open: false, t: 0 };
+  /** Holding your breath (press-and-hold) and how long you've held through the current cloud. */
+  hold = { pressed: false, heldMs: 0 };
   psychS = 0;
   /** Your heat rate is multiplied while this runs. */
   hotS = 0;
@@ -163,7 +174,7 @@ export class BoutSim {
   private edgeT = 0;
   private gapT: number;
   private tauntT: number;
-  private nextSpawn: Record<HazardKind, number>;
+  private nextSpawn: Record<HazardKind | RoomEvent, number>;
   private hazardSeq = 0;
   private lastPerfectT = -99;
   private lastDodgeOkT = -99;
@@ -196,14 +207,21 @@ export class BoutSim {
     this.gapT = this.rng.range(2.5, 4); // first move comes a little early so you meet him
     this.tauntT = 1.2;
     const hz = cfg.venue.hazards;
+    const first = (r?: [number, number]) => (r ? this.rng.range(r[0], r[1]) : Infinity);
     this.nextSpawn = {
-      sweat: this.rng.range(hz.sweatEveryS[0], hz.sweatEveryS[1]) * 0.6,
-      fungus: this.rng.range(hz.fungusEveryS[0], hz.fungusEveryS[1]) * 0.8,
+      sweat: first(hz.sweatEveryS) * 0.6,
+      fungus: first(hz.fungusEveryS) * 0.8,
+      fart: first(hz.fartEveryS),
+      lights: first(hz.lightsEveryS),
+      door: first(hz.doorEveryS),
     };
     const tut = this.tutorial;
     if (tut) {
       this.gapT = tut.firstMoveS;
-      this.nextSpawn = { sweat: tut.sweatFromS, fungus: tut.fungusFromS };
+      this.nextSpawn.sweat = tut.sweatFromS;
+      this.nextSpawn.fungus = tut.fungusFromS;
+      // room hazards wait until the lesson's over
+      for (const k of ['fart', 'lights', 'door'] as const) this.nextSpawn[k] += tut.untilS;
     }
   }
 
@@ -223,9 +241,20 @@ export class BoutSim {
     return itemMods(item, this.cfg.tiers?.[item] ?? 0);
   }
 
-  /** Breath input for the yoga pose (press-and-hold anywhere). */
+  /** Press-and-hold anywhere: the yoga breath, and holding your breath through a fart cloud. */
   setBreath(pressed: boolean) {
     this.yoga.pressed = pressed;
+    this.hold.pressed = pressed;
+  }
+
+  /** The fart cloud currently on you (its window is open). */
+  get fartOnYou() {
+    return this.hazards.find((h) => h.kind === 'fart' && h.phase === 'window');
+  }
+
+  /** Holding your breath through a cloud: your hands are busy (other reactions are blocked). */
+  get holdingBreath() {
+    return this.hold.pressed && !!this.fartOnYou && !this.yoga.on;
   }
 
   /** Yoga breathing cycle: IN (hold) for the first half, OUT (release) for the second. */
@@ -315,6 +344,7 @@ export class BoutSim {
     this.stepHeat(dt);
     this.stepOpponent(dt);
     this.stepHazards(dt);
+    this.stepRoom(dt);
     this.stepNoHit();
 
     if (this.heat >= 100) this.end('passout');
@@ -405,7 +435,7 @@ export class BoutSim {
     const opp = this.cfg.opponent;
     this.oppH = this.gameT / this.effectiveExitGameS;
     const c = Math.min(0.95, opp.concealment + this.concealAdd);
-    this.oppRevealed = this.calmS > 0 ? 0 : clamp((this.oppH - c) / (1 - c), 0, 1);
+    this.oppRevealed = this.calmS > 0 || this.lights.on ? 0 : clamp((this.oppH - c) / (1 - c), 0, 1);
     const st = this.heatState(this.oppRevealed);
     if (st !== this.oppState) {
       this.oppState = st;
@@ -575,7 +605,7 @@ export class BoutSim {
   // -------------------------------------------------------------- hazards
   private stepHazards(dt: number) {
     const v = this.cfg.venue;
-    for (const kind of ['sweat', 'fungus'] as HazardKind[]) {
+    for (const kind of ['sweat', 'fungus', 'fart'] as HazardKind[]) {
       this.nextSpawn[kind] -= dt * this.rushRate;
       if (this.nextSpawn[kind] > 0) continue;
       const busy =
@@ -587,7 +617,7 @@ export class BoutSim {
         continue;
       }
       this.spawnHazard(kind);
-      const range = kind === 'sweat' ? v.hazards.sweatEveryS : v.hazards.fungusEveryS;
+      const range = kind === 'sweat' ? v.hazards.sweatEveryS : kind === 'fungus' ? v.hazards.fungusEveryS : v.hazards.fartEveryS!;
       this.nextSpawn[kind] = this.rng.range(range[0], range[1]);
     }
 
@@ -597,12 +627,20 @@ export class BoutSim {
         h.phase = 'window';
         h.t = 0;
         this.emit({ type: 'hazardWindow', hazard: h });
-      } else if (h.phase === 'window' && h.t >= h.windowMs) {
+      } else if (h.phase === 'window') {
+        if (h.kind === 'fart' && this.holdingBreath) this.hold.heldMs += dt * 1000;
+        if (h.t < h.windowMs) continue;
         this.removeHazard(h);
-        this.emit({ type: 'hazardResolved', hazard: h, result: 'miss' });
         const H = T.hazards;
+        if (h.kind === 'fart' && this.hold.heldMs >= h.windowMs * H.fart.holdFrac) {
+          // you held your breath through it
+          this.emit({ type: 'hazardResolved', hazard: h, result: 'ok' });
+          continue;
+        }
+        this.emit({ type: 'hazardResolved', hazard: h, result: 'miss' });
         if (h.kind === 'sweat') this.applyEffect({ heat: H.sweat.missHeat, blurS: H.sweat.missBlurS }, 'sweat');
-        else this.applyEffect({ heat: H.fungus.missHeat, itchS: H.fungus.missItchS }, 'fungus');
+        else if (h.kind === 'fungus') this.applyEffect({ heat: H.fungus.missHeat, itchS: H.fungus.missItchS }, 'fungus');
+        else this.applyEffect({ heat: H.fart.missHeat, blurS: H.fart.missBlurS }, 'fart');
       }
     }
   }
@@ -613,9 +651,13 @@ export class BoutSim {
     if (kind === 'sweat') {
       teleMs = H.sweat.formMs;
       windowMs = H.sweat.windowMs * (this.mod('towel')?.windowMul ?? T.moves.towel.bareWindowMul);
-    } else {
+    } else if (kind === 'fungus') {
       teleMs = H.fungus.creepMs;
       windowMs = H.fungus.windowMs * (this.mod('flipflops')?.windowMul ?? H.fungus.bareWindowMul);
+    } else {
+      teleMs = H.fart.driftMs;
+      windowMs = H.fart.windowMs;
+      this.hold.heldMs = 0;
     }
     windowMs *= this.rushWindow;
     teleMs *= this.rushWindow;
@@ -636,6 +678,68 @@ export class BoutSim {
     this.hazards = this.hazards.filter((x) => x !== h);
   }
 
+  // ---------------------------------------------------------- room hazards
+  private stepRoom(dt: number) {
+    const H = T.hazards;
+    const m = this.move;
+    // Never flip the lights or open the door while he's asking you to sit perfectly still.
+    const still = !!m && m.def.kind === 'still' && m.phase !== 'recover';
+    for (const k of ['lights', 'door'] as const) {
+      const active = k === 'lights' ? this.lights.on : this.door.open;
+      if (active) continue;
+      this.nextSpawn[k] -= dt;
+      if (this.nextSpawn[k] > 0) continue;
+      if (!(k === 'lights' ? this.cfg.venue.hazards.lightsEveryS : this.cfg.venue.hazards.doorEveryS)) {
+        this.nextSpawn[k] = Infinity;
+        continue;
+      }
+      if (still) {
+        this.nextSpawn[k] = 1;
+        continue;
+      }
+      const r = k === 'lights' ? this.cfg.venue.hazards.lightsEveryS! : this.cfg.venue.hazards.doorEveryS!;
+      this.nextSpawn[k] = this.rng.range(r[0], r[1]);
+      if (k === 'lights') {
+        this.lights = { on: true, t: 0 };
+        this.emit({ type: 'lights', on: true });
+      } else {
+        this.door = { open: true, t: 0 };
+        this.emit({ type: 'door', open: true });
+      }
+    }
+    if (this.lights.on) {
+      this.lights.t += dt;
+      if (this.lights.t >= H.lights.maxS) {
+        this.lights.on = false;
+        this.emit({ type: 'lights', on: false, by: 'auto' });
+      }
+    }
+    if (this.door.open) {
+      this.door.t += dt;
+      // Cool air for both of you: your Heat drops, his clock slows.
+      this.heat = Math.max(0, this.heat - H.door.coolPerS * dt);
+      this.pressure = Math.max(-this.drawnExitGameS * 0.25, this.pressure - H.door.breather * this.cfg.venue.timeScale * dt);
+      if (this.door.t >= H.door.maxOpenS) {
+        this.door.open = false;
+        this.emit({ type: 'door', open: false, by: 'auto' });
+      }
+    }
+  }
+
+  private doSwitch() {
+    if (!this.lights.on) return;
+    const perfect = this.lights.t <= T.hazards.lights.perfectS;
+    this.lights.on = false;
+    if (perfect) this.registerPerfect('lights');
+    this.emit({ type: 'lights', on: false, by: 'you', perfect });
+  }
+
+  private doDoor() {
+    if (!this.door.open) return;
+    this.door.open = false;
+    this.emit({ type: 'door', open: false, by: 'you' });
+  }
+
   // ------------------------------------------------------------- commands
   private handle(c: Command, late = false) {
     if (this.ended) return;
@@ -649,6 +753,9 @@ export class BoutSim {
       this.emit({ type: 'fidget', move: m });
     }
     if (this.stunS > 0) return;
+    if (c.type === 'door') return this.doDoor();
+    if (c.type === 'switch') return this.doSwitch();
+    if (this.holdingBreath && c.type !== 'frond') return; // hands busy, cheeks puffed
     if (c.type === 'lie') return this.doLie();
     if (c.type === 'yoga') {
       if (this.lie.on) this.setLie(false);
@@ -776,6 +883,19 @@ export class BoutSim {
     const m = this.mod('frond');
     if (!m || this.cd.frond > 0) return;
     this.cd.frond = m.cooldownS ?? 14;
+    const cloud = this.hazards.find((h) => h.kind === 'fart');
+    if (cloud) {
+      // The fan goes into the cloud: wave it off, or (better) send it back at him.
+      this.removeHazard(cloud);
+      const back = at === 'him';
+      if (back) {
+        this.pressure += T.hazards.fart.backPressure;
+        this.registerPerfect('fart');
+        this.emit({ type: 'fartBack' });
+      }
+      this.emit({ type: 'hazardResolved', hazard: cloud, result: back ? 'perfect' : 'ok' });
+      return;
+    }
     if (at === 'self') {
       const amount = m.cool ?? 6;
       this.heat = Math.max(0, this.heat - amount);

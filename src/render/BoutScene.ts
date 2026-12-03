@@ -2,7 +2,7 @@ import { TUNING } from '../config/tuning';
 import { Application, BlurFilter, Container, DisplacementFilter, Graphics, Sprite } from 'pixi.js';
 import { BoutSim, type BoutConfig, type HazardInst, type SimEvent } from '../sim/BoutSim';
 import { scoreBout, type BoutResult } from '../sim/score';
-import { getManifest, tex } from './AssetLoader';
+import { getManifest, tex, type FrameEntry } from './AssetLoader';
 import { Rig } from './rig/Rig';
 import { Animator, mirrorClip } from './rig/Animator';
 import { clipsFor, MIRROR_ON_R } from './clips/moves';
@@ -34,6 +34,13 @@ const LIE_PIVOT_Y = SEAT.y + WORLD_DY - 300;
 const LIE_PLANK_H = 380;
 /** Right edge of the room art (scene x); lying down, it lines up with the top of the screen. */
 const ROOM_RIGHT = 820;
+/**
+ * Where the door and light switch hang in each venue (scene coords, top-left) and the door's scale.
+ * They sit on the wall beside him and you tap them in the scene.
+ */
+const ROOM_SPOTS: Record<string, { door: [number, number]; sw: [number, number]; s: number }> = {
+  default: { door: [74, 316], sw: [8, 470], s: 0.66 },
+};
 /** Entrance cutscene length (s); tap to skip. */
 const INTRO_S = 3.6;
 const STOVE = { x: 640, y: 990 };
@@ -111,6 +118,15 @@ export class BoutScene {
   private keys = new Set<string>();
   private lieK = 0;
   private cutIns!: CutIns;
+  private doorS: Sprite | null = null;
+  private doorOpenS: Sprite | null = null;
+  private switchS: Sprite | null = null;
+  private switchOnS: Sprite | null = null;
+  private cloudFx = new Container();
+  private clouds = new Map<number, Sprite>();
+  private lightsEl = document.createElement('div');
+  private coldEl = document.createElement('div');
+  private tapRings = { door: document.createElement('div'), sw: document.createElement('div') };
   /** Your own bench plank, close to your face while lying down. */
   private liePlank = new Graphics();
   private pivotY0 = 0;
@@ -137,6 +153,28 @@ export class BoutScene {
       s.position.set(p.pos[0], p.pos[1]);
       ({ back: this.back, mid: this.mid, front: this.front })[p.layer].addChild(s);
       this.props.set(id, s);
+    }
+    // ---- room hazard props: door + light switch on the wall beside him
+    {
+      const hz = cfg.venue.hazards;
+      const spot = ROOM_SPOTS[cfg.venue.id] ?? ROOM_SPOTS.default;
+      const put = (f: FrameEntry, x: number, y: number, k: number, visible = true) => {
+        const sp = new Sprite(tex(f));
+        sp.width = f.w * k;
+        sp.height = f.h * k;
+        sp.position.set(x, y);
+        sp.visible = visible;
+        this.back.addChild(sp);
+        return sp;
+      };
+      if (hz.doorEveryS) {
+        this.doorS = put(m.fx.door, spot.door[0], spot.door[1], spot.s);
+        this.doorOpenS = put(m.fx.doorOpen, spot.door[0] - 30 * spot.s, spot.door[1], spot.s, false);
+      }
+      if (hz.lightsEveryS) {
+        this.switchS = put(m.fx.switch, spot.sw[0], spot.sw[1], 1);
+        this.switchOnS = put(m.fx.switchOn, spot.sw[0] + 16, spot.sw[1] + 16, 1, false);
+      }
     }
     const sg0 = this.props.get('stoveGlow');
     if (sg0) [this.sgW, this.sgH] = [sg0.width, sg0.height];
@@ -177,13 +215,19 @@ export class BoutScene {
 
     this.world.addChild(this.back, this.aura, this.brody.root, this.mid, this.floorFx, this.front, this.steam.view, this.projFx, this.shimmerSprite);
     this.world.y = WORLD_DY;
-    this.camera.addChild(this.world, this.player.root);
+    this.cloudFx.y = WORLD_DY;
+    this.camera.addChild(this.world, this.player.root, this.cloudFx);
     this.liePlank.visible = false;
     this.lens.addChild(this.liePlank);
     app.stage.addChild(this.camera, this.lens);
     this.applyFilters();
 
     // ---- HUD + input
+    this.lightsEl.className = 'fx-lights';
+    this.coldEl.className = 'fx-cold';
+    this.tapRings.door.className = 'tap-ring';
+    this.tapRings.sw.className = 'tap-ring';
+    overlay.append(this.lightsEl, this.coldEl);
     this.hud = new Hud(overlay, this.sim, {
       feet: () => this.sim.send({ type: 'feet' }),
       lie: () => this.sim.send({ type: 'lie' }),
@@ -193,6 +237,7 @@ export class BoutScene {
       breath: (p) => this.sim.setBreath(p),
     });
     this.cutIns = new CutIns(overlay, cfg.opponent.id);
+    overlay.append(this.tapRings.door, this.tapRings.sw);
     attachGestures(this.hud.gestureLayer, {
       swipeUp: () => {
         haptic('tap');
@@ -202,6 +247,7 @@ export class BoutScene {
         haptic('tap');
         this.sim.send({ type: 'dodge', side });
       },
+      tap: (x, y) => this.onTap(x, y),
     });
     window.addEventListener('resize', this.onResize);
     window.addEventListener('keydown', this.onKeyDown);
@@ -364,6 +410,7 @@ export class BoutScene {
     this.updateBrody(dt);
     this.updatePlayer(dt);
     this.updateHazards();
+    this.updateTapRings();
     this.updateFx(dt);
     this.updateCamera(dt);
     this.hud.update(sim, dt);
@@ -461,7 +508,11 @@ export class BoutScene {
         this.hideStill();
         break;
       case 'hazardSpawn':
-        if (e.hazard.kind === 'sweat') {
+        if (e.hazard.kind === 'fart') {
+          this.spawnCloud(e.hazard);
+          audio.creak(0.5);
+          this.once('fart', sim.has('frond') ? 'Uh oh. <b>Fan it</b> with the frond (flick ↑ to send it back at him), or <b>hold the screen</b> to hold your breath.' : 'Uh oh. <b>Hold the screen</b> to hold your breath until it passes.', 4);
+        } else if (e.hazard.kind === 'sweat') {
           audio.drip();
           this.spawnBead(e.hazard);
           this.cutIns.sweat();
@@ -551,6 +602,34 @@ export class BoutScene {
         }
         break;
       }
+      case 'lights':
+        this.lightsEl.classList.toggle('on', e.on);
+        if (this.switchOnS) this.switchOnS.visible = e.on;
+        if (e.on) {
+          audio.crack();
+          haptic('hit');
+          this.hud.callout('LIGHTS!', 'info');
+          this.once('lights', 'Someone hit the lights: his tells are washed out. <b>Tap the switch</b> to kill them.', 3.5);
+        } else if (e.by === 'you') audio.swish();
+        break;
+      case 'door':
+        if (this.doorS) this.doorS.visible = !e.open;
+        if (this.doorOpenS) this.doorOpenS.visible = e.open;
+        this.coldEl.classList.toggle('on', e.open);
+        audio.door();
+        if (e.open) {
+          this.hud.callout('DOOR!', 'info');
+          this.steam.wave(200, 600, 10, 0.5);
+          this.once('door', 'Door’s open: cool air for <b>both</b> of you. <b>Tap the door</b> to close it, or leave it if you need the air.', 4.2);
+        }
+        break;
+      case 'fartBack':
+        setTimeout(() => {
+          if (this.ended || this.destroyed) return;
+          this.brodyAnim.play('overlay', this.clips.hit);
+          this.say(pick(['Hey!', 'Rude.', 'Wasn’t me.', 'Okay, fair.']), 'shout');
+        }, 450);
+        break;
       case 'lie':
         audio.swish();
         this.benchJolt = 0.6;
@@ -824,6 +903,48 @@ export class BoutScene {
     this.beads.set(h.id, s);
   }
 
+  private spawnCloud(h: HazardInst) {
+    const s = new Sprite(tex(getManifest().fx.cloud));
+    s.anchor.set(0.5);
+    s.alpha = 0;
+    this.cloudFx.addChild(s);
+    this.clouds.set(h.id, s);
+  }
+
+  /** Taps in the scene: the light switch and the door. */
+  private onTap(x: number, y: number) {
+    const r = this.app.canvas.getBoundingClientRect();
+    const px = x - r.left;
+    const py = y - r.top;
+    const hit = (sp: Sprite | null) => {
+      if (!sp || !sp.visible) return false;
+      const b = sp.getBounds();
+      const pad = 30;
+      return px >= b.minX - pad && px <= b.maxX + pad && py >= b.minY - pad && py <= b.maxY + pad;
+    };
+    if (this.sim.lights.on && hit(this.switchS)) {
+      haptic('tap');
+      this.sim.send({ type: 'switch' });
+    } else if (this.sim.door.open && hit(this.doorOpenS)) {
+      haptic('tap');
+      this.sim.send({ type: 'door' });
+    }
+  }
+
+  /** Pulsing rings over the switch / open door so they read as tappable. */
+  private updateTapRings() {
+    const r = this.app.canvas.getBoundingClientRect();
+    const place = (el: HTMLElement, sp: Sprite | null, on: boolean) => {
+      el.classList.toggle('on', on && !!sp);
+      if (!on || !sp) return;
+      const b = sp.getBounds();
+      const size = Math.max(64, Math.min(b.width, b.height));
+      el.style.cssText = `left:${r.left + b.minX + b.width / 2 - size / 2}px;top:${r.top + b.minY + b.height / 2 - size / 2}px;width:${size}px;height:${size}px`;
+    };
+    place(this.tapRings.sw, this.switchS, this.sim.lights.on && !this.ended);
+    place(this.tapRings.door, this.doorOpenS, this.sim.door.open && !this.ended);
+  }
+
   private spawnFungus(h: HazardInst) {
     const s = new Sprite(tex(getManifest().fx.fungus));
     s.anchor.set(0.5);
@@ -854,6 +975,24 @@ export class BoutScene {
           s.y = y0 + 6 + e * (y1 - y0 - 6);
           s.scale.set(0.9 + e * 0.3, 0.9 + e * 0.45);
           s.rotation = 0;
+        }
+      } else if (h.kind === 'fart') {
+        const s = this.clouds.get(h.id);
+        if (!s) continue;
+        const wob = Math.sin(this.time * 3 + h.id) * 0.06;
+        if (h.phase === 'tele') {
+          // rolls along his bench toward you
+          const u = h.t / h.teleMs;
+          const e = u * u * (3 - 2 * u);
+          s.x = lerp(SEAT.x + (h.side === 'L' ? -190 : 190), 360, e) + Math.sin(this.time * 2) * 20;
+          s.y = lerp(SEAT.y - 20, 980, e * e);
+          s.scale.set(lerp(0.7, 2.4, e) * (1 + wob));
+          s.alpha = Math.min(0.9, u * 4);
+        } else {
+          s.x = 360 + Math.sin(this.time * 1.6) * 30;
+          s.y = 980 + Math.sin(this.time * 2.3) * 14;
+          s.scale.set(2.5 * (1 + wob));
+          s.alpha = 0.82;
         }
       } else {
         const s = this.fungi.get(h.id);
@@ -890,6 +1029,31 @@ export class BoutScene {
           s.y = y0 - u * 300;
           s.x += (s.x < 360 ? -1 : 1) * 6;
           s.alpha = 1 - u;
+        }, () => s.destroy());
+      }
+    } else if (h.kind === 'fart') {
+      const s = this.clouds.get(h.id);
+      this.clouds.delete(h.id);
+      if (!s) return;
+      const [x0, y0, k0] = [s.x, s.y, s.scale.x];
+      if (result === 'perfect') {
+        // fanned straight back at him
+        this.tween(0.5, (u) => {
+          s.x = lerp(x0, SEAT.x, u);
+          s.y = lerp(y0, SEAT.y - 200, u);
+          s.scale.set(lerp(k0, 1.4, u));
+          s.alpha = u < 0.7 ? 0.85 : (1 - u) * 2.8;
+        }, () => s.destroy());
+      } else if (result === 'miss') {
+        this.tween(0.8, (u) => {
+          s.scale.set(k0 * (1 + u * 1.5));
+          s.alpha = 0.85 * (1 - u);
+        }, () => s.destroy());
+      } else {
+        this.tween(0.6, (u) => {
+          s.y = y0 - u * 260;
+          s.x = x0 + u * 120;
+          s.alpha = 0.85 * (1 - u);
         }, () => s.destroy());
       }
     } else {

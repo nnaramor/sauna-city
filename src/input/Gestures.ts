@@ -3,6 +3,8 @@ import type { Side } from '../data/types';
 export interface GestureHandlers {
   swipeUp(): void;
   swipe(side: Side): void;
+  /** A short tap that didn't turn into a swipe (client coords). */
+  tap?(x: number, y: number): void;
 }
 
 /**
@@ -42,7 +44,11 @@ export function attachGestures(el: HTMLElement, h: GestureHandlers) {
     }
   });
   const end = (e: PointerEvent) => active.delete(e.pointerId);
-  el.addEventListener('pointerup', end);
+  el.addEventListener('pointerup', (e) => {
+    const s = active.get(e.pointerId);
+    if (s && !s.fired && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 14 && performance.now() - s.t < 450) h.tap?.(e.clientX, e.clientY);
+    end(e);
+  });
   el.addEventListener('pointercancel', end);
 }
 

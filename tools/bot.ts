@@ -37,6 +37,8 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
   const lagSteps = Math.round(skill.tiltLagMs / (1000 / 60));
   const react = () => Math.max(120, skill.reactMs + (rng.next() + rng.next() + rng.next() - 1.5) * 2 * skill.reactSd) / 1000;
   const schedule = (cmd: Command, delayS: number) => pending.push({ at: sim.t + delayS, cmd });
+  let holdUntil = -1;
+  let doorWatch = false;
 
   while (!sim.ended && sim.t < 600) {
     headHist.push({ ...sim.head });
@@ -56,7 +58,18 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
 
     const events = sim.update(1 / 60);
     for (const e of events) {
-      if (e.type === 'hazardWindow' && !rng.chance(skill.miss)) {
+      if (e.type === 'hazardWindow' && e.hazard.kind === 'fart') {
+        if (rng.chance(skill.miss)) continue;
+        // Fan it back at him if the frond is ready, else hold your breath through it.
+        if (sim.has('frond') && sim.cd.frond <= 0.5 && !sim.lie.on) schedule({ type: 'frond', at: 'him' }, react());
+        else holdUntil = sim.t + react() + e.hazard.windowMs / 1000;
+      } else if (e.type === 'lights' && e.on && !rng.chance(skill.miss)) {
+        schedule({ type: 'switch' }, react() * 1.3);
+      } else if (e.type === 'door' && e.open) {
+        // A decision: close it unless you're the one who needs the air.
+        if (sim.heat < 60) schedule({ type: 'door' }, react() * 1.5);
+        else doorWatch = true;
+      } else if (e.type === 'hazardWindow' && !rng.chance(skill.miss)) {
         schedule({ type: e.hazard.kind === 'sweat' ? 'towel' : 'feet' }, react());
       } else if (e.type === 'subStrike' && !rng.chance(skill.miss)) {
         const correct: 'L' | 'R' = e.aim === 'L' ? 'R' : 'L';
@@ -73,6 +86,12 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
         schedule({ type: 'loyly' }, 1.5);
       }
     }
+    if (doorWatch && sim.door.open && sim.heat < 35) {
+      sim.send({ type: 'door' });
+      doorWatch = false;
+    }
+    const holding = holdUntil > sim.t && holdUntil - sim.t < 3.5 && !!sim.fartOnYou;
+    if (!sim.yoga.on) sim.setBreath(holding);
     if (holdStill) continue;
     if (!sim.move && sim.heat < 45 && rng.chance(skill.ladleRandom / 60)) schedule({ type: 'ladle' }, 0);
     if (sim.has('frond') && sim.cd.frond <= 0 && sim.heat > 35) schedule({ type: 'frond', at: 'self' }, react());

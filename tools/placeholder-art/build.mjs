@@ -10,7 +10,7 @@ import { brody } from './brody.mjs';
 import { player } from './player.mjs';
 import { playerFull } from './playerFull.mjs';
 import { gym } from './gym.mjs';
-import { fx, fx4 } from './fx.mjs';
+import { fx, fx4, fxRoom } from './fx.mjs';
 import { devin, ivan, kumoyama, pekka } from './opponents.mjs';
 import { biohack, banya, sento, smoke } from './venues.mjs';
 
@@ -22,6 +22,7 @@ playerFull(book);
 gym(book);
 fx(book);
 fx4(book);
+fxRoom(book);
 devin(book);
 ivan(book);
 kumoyama(book);

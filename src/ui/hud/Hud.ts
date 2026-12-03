@@ -51,6 +51,7 @@ export class Hud {
   private moveBtns = new Map<MoveItem, { b: HTMLButtonElement; ring: HTMLElement }>();
   private breathEl = h('div', 'breath', '<div class="breath-ring"></div><div class="breath-core"></div><div class="breath-lbl"></div>');
   private sandEl = h('div', 'sand');
+  private holdEl = h('div', 'hold-breath', '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="hb-track"/><circle cx="50" cy="50" r="44" class="hb-fill" pathLength="1"/></svg><div class="hb-lbl"></div>');
   private dragPad: HTMLElement | null = null;
   readDrag: (() => { x: number; y: number }) | null = null;
   private vignette = h('div', 'fx-vignette');
@@ -181,13 +182,14 @@ export class Hud {
     }
     tray.append(left, center, right);
 
-    // Yoga breathing: press-and-hold anywhere during IN, let go during OUT.
-    if (moves.includes('yoga')) {
+    // Press-and-hold anywhere: yoga breathing (IN/OUT), and holding your breath through a fart cloud.
+    {
       const g = this.gestureLayer;
       g.addEventListener('pointerdown', () => hd.breath(true));
       for (const ev of ['pointerup', 'pointercancel', 'pointerleave'] as const) g.addEventListener(ev, () => hd.breath(false));
-      this.el.append(this.breathEl);
     }
+    if (moves.includes('yoga')) this.el.append(this.breathEl);
+    this.el.append(this.holdEl);
     if (moves.includes('hourglass')) this.el.append(this.sandEl);
 
     this.el.append(top, this.bubbleEl, this.calloutBox, this.hintEl, tray);
@@ -226,6 +228,21 @@ export class Hud {
       (this.breathEl.lastElementChild as HTMLElement).textContent = phase === 'in' ? 'HOLD · IN' : 'LET GO · OUT';
     } else this.breathEl.classList.remove('on');
     this.sandEl.classList.toggle('on', sim.psychS > 0);
+    // Fart cloud on you: frond it, or hold the screen to hold your breath.
+    const cloud = sim.fartOnYou;
+    const frondReady = sim.has('frond') && sim.cd.frond <= 0;
+    this.holdEl.classList.toggle('on', !!cloud && !sim.yoga.on);
+    if (cloud) {
+      const need = cloud.windowMs * TUNING.hazards.fart.holdFrac;
+      (this.holdEl.querySelector('.hb-fill') as SVGElement).style.strokeDashoffset = String(1 - Math.min(1, sim.hold.heldMs / need));
+      this.holdEl.classList.toggle('held', sim.holdingBreath);
+      (this.holdEl.querySelector('.hb-lbl') as HTMLElement).innerHTML = sim.holdingBreath
+        ? 'HOLDING…'
+        : frondReady
+          ? 'FAN IT <small>or hold to hold your breath</small>'
+          : 'HOLD YOUR BREATH <small>press and hold</small>';
+    }
+    this.moveBtns.get('frond')?.b.classList.toggle('open', !!sim.hazards.find((z) => z.kind === 'fart') && frondReady);
     this.btnLie.classList.toggle('active', sim.lie.on);
     (this.btnLie.querySelector('.lbl') as HTMLElement).textContent = sim.lie.on ? 'SIT UP' : 'LIE DOWN';
     const fungusAtFeet = sim.hazards.some((z) => z.kind === 'fungus' && z.phase === 'window');
