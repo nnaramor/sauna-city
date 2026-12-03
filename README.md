@@ -2,7 +2,7 @@
 
 A cartoon endurance duel set in saunas around the world. Outlast your opponent; don't pass out.
 
-Play: https://nnaramor.github.io/sauna-survivor/ (iPhone: Safari → Share → Add to Home Screen)
+Play: https://nnaramor.github.io/sauna-city/ (iPhone: Safari → Share → Add to Home Screen)
 
 ## Develop
 

@@ -1,8 +1,8 @@
 import { defineConfig } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// Served from https://<user>.github.io/sauna-survivor/
-const base = process.env.BASE_PATH ?? '/sauna-survivor/';
+// Served from https://<user>.github.io/sauna-city/
+const base = process.env.BASE_PATH ?? '/sauna-city/';
 
 export default defineConfig({
   base,
