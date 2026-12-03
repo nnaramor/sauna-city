@@ -48,7 +48,7 @@ const lowerR = (dur: number, prop: string): Clip => ({
   tracks: {
     upperArmR: [{ t: 0, rot: -0.6 }, { t: 400, e: 'inOut' }],
     forearmR: [{ t: 0, rot: 0.3 }, { t: 400, e: 'inOut' }],
-    torso: wiggle(0, dur, 300, 0.02, 0, 'sy'),
+    torso: wiggle(0, dur, 300, 0.02, 1, 'sy'),
     head: [{ t: 0 }, { t: 300, rot: 0.1, y: 8, e: 'out' }, { t: dur - 200, rot: 0.1, y: 8 }, { t: dur, e: 'inOut' }],
   },
   show: { [prop]: [[0, true], [dur - 150, false]] },
@@ -111,7 +111,7 @@ const SHARED: Record<string, Clip> = {
       forearmL: [{ t: 0, rot: 1.5 }, { t: 400, e: 'inOut' }],
       upperArmR: [{ t: 0, rot: -0.9 }, { t: 400, e: 'inOut' }],
       forearmR: [{ t: 0, rot: -1.5 }, { t: 400, e: 'inOut' }],
-      torso: wiggle(0, 1400, 280, 0.025, 0, 'sy'),
+      torso: wiggle(0, 1400, 280, 0.025, 1, 'sy'),
     },
     frames: { mouth: [[0, 'o']], eyes: [[0, 'closed']], brows: [[0, 'worried']] },
   },
@@ -140,7 +140,7 @@ const SHARED: Record<string, Clip> = {
   },
   recover_stomp: {
     dur: 1500,
-    tracks: { torso: wiggle(0, 1500, 300, 0.02, 0, 'sy'), head: [{ t: 0 }, { t: 300, y: 8, rot: 0.08, e: 'out' }, { t: 1300, y: 8, rot: 0.08 }, { t: 1500, e: 'inOut' }] },
+    tracks: { torso: wiggle(0, 1500, 300, 0.02, 1, 'sy'), head: [{ t: 0 }, { t: 300, y: 8, rot: 0.08, e: 'out' }, { t: 1300, y: 8, rot: 0.08 }, { t: 1500, e: 'inOut' }] },
     frames: { mouth: [[0, 'o']], eyes: [[0, 'closed']], brows: [[0, 'neutral']] },
   },
 
