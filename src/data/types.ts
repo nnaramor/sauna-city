@@ -79,8 +79,6 @@ export interface MoveDef {
   cue: string;
   /** The counter item that softens this move's effect (by TUNING.gear.counterMul). */
   counteredBy?: ItemId;
-  /** Signature move: a close-up cut-in panel pops in at windup. */
-  cutIn?: { label: string; face?: Record<string, string>; show?: string[] };
 }
 
 export interface OpponentDef {

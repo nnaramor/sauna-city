@@ -2,14 +2,13 @@ import { TUNING } from '../config/tuning';
 import { Application, BlurFilter, Container, DisplacementFilter, Graphics, Sprite } from 'pixi.js';
 import { BoutSim, type BoutConfig, type HazardInst, type SimEvent } from '../sim/BoutSim';
 import { scoreBout, type BoutResult } from '../sim/score';
-import { getManifest, tex, type FrameEntry } from './AssetLoader';
+import { ASSET_BASE, getManifest, tex, type FrameEntry } from './AssetLoader';
 import { Rig } from './rig/Rig';
 import { Animator, mirrorClip } from './rig/Animator';
 import { clipsFor, MIRROR_ON_R } from './clips/moves';
 import type { Clip } from './rig/Animator';
 import { PLAYER_CLIPS } from './clips/player';
 import { Steam, makeNoiseTexture } from './fx/Steam';
-import { CutIns } from '../ui/hud/CutIn';
 import { Plunge } from '../ui/hud/Plunge';
 import { Hud } from '../ui/hud/Hud';
 import { audio } from '../audio/AudioEngine';
@@ -91,7 +90,8 @@ export class BoutScene {
   private blur = new BlurFilter({ strength: 0, quality: 2 });
   private hud: Hud;
   private beads = new Map<number, Sprite>();
-  private fungi = new Map<number, Sprite>();
+  /** Foot fungus: a DOM blob creeping in from the side, just above the button tray (the floor itself is hidden under the HUD). */
+  private fungi = new Map<number, { el: HTMLElement; destroy: () => void }>();
   private snap: { s: Sprite; done: boolean; result: 'hit' | 'dodged' | null; to: { x: number; y: number }; aim: 'L' | 'R' } | null = null;
   private waves: Array<{ s: Sprite; t: number; dur: number; y0: number; y1: number; up: boolean }> = [];
   private drops: Array<{ s: Sprite; vy: number; vx: number; life: number }> = [];
@@ -118,7 +118,6 @@ export class BoutScene {
   private time = 0;
   private keys = new Set<string>();
   private lieK = 0;
-  private cutIns!: CutIns;
   private plungeUi: Plunge | null = null;
   private doorS: Sprite | null = null;
   private doorOpenS: Sprite | null = null;
@@ -252,7 +251,6 @@ export class BoutScene {
       walkout: () => this.sim.send({ type: 'walkout' }),
       breath: (p) => this.sim.setBreath(p),
     });
-    this.cutIns = new CutIns(overlay, cfg.opponent.id);
     overlay.append(this.tapRings.door, this.tapRings.sw);
     attachGestures(this.hud.gestureLayer, {
       swipeUp: () => {
@@ -462,7 +460,6 @@ export class BoutScene {
         if (def.fx === 'calm') this.once('calm', 'Total calm: his tells are hidden. <b>Survive it.</b>', 3.2);
         if (def.fx === 'infrared' || def.fx === 'stoke' || def.fx === 'inhale') this.once('hot', 'He’s heating the room — <b>LADLE</b> him while he’s busy!', 3.2);
         if (e.callout) this.say(e.callout, 'shout');
-        this.cutIns.move(def);
         break;
       }
       case 'moveStrike': {
@@ -535,10 +532,8 @@ export class BoutScene {
         } else if (e.hazard.kind === 'sweat') {
           audio.drip();
           this.spawnBead(e.hazard);
-          this.cutIns.sweat();
         } else {
           this.spawnFungus(e.hazard);
-          this.cutIns.fungus(sim.has('flipflops'));
           this.once('fungus', 'Foot fungus creeping in! Tap <b>FEET</b> when it reaches you', 3.5);
         }
         break;
@@ -1062,11 +1057,11 @@ export class BoutScene {
   }
 
   private spawnFungus(h: HazardInst) {
-    const s = new Sprite(tex(getManifest().fx.fungus));
-    s.anchor.set(0.5);
-    s.alpha = 0;
-    this.floorFx.addChild(s);
-    this.fungi.set(h.id, s);
+    const el = document.createElement('div');
+    el.className = `fungus-creep from-${h.side === 'L' ? 'l' : 'r'}`;
+    el.innerHTML = `<img alt="" src="${ASSET_BASE + getManifest().fx.fungus.src}"><i class="fc-glow"></i>`;
+    this.overlayEl.append(el);
+    this.fungi.set(h.id, { el, destroy: () => el.remove() });
   }
 
   private updateHazards() {
@@ -1111,20 +1106,12 @@ export class BoutScene {
           s.alpha = 0.82;
         }
       } else {
-        const s = this.fungi.get(h.id);
-        if (!s) continue;
-        const sx = h.side === 'L' ? -140 : 860;
-        if (h.phase === 'tele') {
-          const u = h.t / h.teleMs;
-          s.x = lerp(sx, h.side === 'L' ? 280 : 440, u);
-          s.y = lerp(1150, 1270, u);
-          s.alpha = Math.min(1, u * 3) * (0.75 + 0.25 * Math.sin(this.time * 20));
-          s.scale.set(lerp(0.8, 1.2, u), lerp(0.8, 1.0, u));
-        } else {
-          const pulse = 1.2 + 0.12 * Math.sin(this.time * 18);
-          s.scale.set(pulse, 1.05);
-          s.alpha = 0.85 + 0.15 * Math.sin(this.time * 30);
-        }
+        const f = this.fungi.get(h.id);
+        if (!f) continue;
+        // creeps in from the side toward your feet; at your feet it throbs
+        const u = h.phase === 'tele' ? h.t / h.teleMs : 1;
+        f.el.style.setProperty('--u', u.toFixed(3));
+        f.el.classList.toggle('at-feet', h.phase === 'window');
       }
     }
   }
@@ -1173,14 +1160,11 @@ export class BoutScene {
         }, () => s.destroy());
       }
     } else {
-      const s = this.fungi.get(h.id);
+      const f = this.fungi.get(h.id);
       this.fungi.delete(h.id);
-      if (!s) return;
-      const sx = s.scale.x;
-      this.tween(result === 'miss' ? 0.9 : 0.35, (u) => {
-        s.scale.x = result === 'miss' ? sx * (1 + u) : sx * (1 - u);
-        s.alpha = 1 - u;
-      }, () => s.destroy());
+      if (!f) return;
+      f.el.classList.add(result === 'miss' ? 'spread' : 'gone');
+      setTimeout(() => f.destroy(), result === 'miss' ? 900 : 350);
     }
   }
 
@@ -1511,7 +1495,6 @@ export class BoutScene {
     audio.stopAmbient();
     this.hud.destroy();
     this.app.stage.removeChild(this.camera, this.lens);
-    this.cutIns.destroy();
     this.plungeUi?.destroy();
     for (const b of this.bubbleEls.values()) b.remove();
     this.camera.destroy({ children: true });

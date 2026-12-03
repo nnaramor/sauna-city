@@ -554,7 +554,7 @@ export class BoutSim {
     const m = this.move;
     if (!m) {
       this.gapT -= dt;
-      const blocked = !this.cfg.venue.allowOverlap && this.hazards.length > 0;
+      const blocked = (!this.cfg.venue.allowOverlap && this.hazards.length > 0) || this.busyCount >= T.pace.maxBusy;
       if (this.gapT <= 0 && !blocked) this.startMove();
       // taunts while idle
       if (this.calmS <= 0) this.tauntT -= dt;
@@ -599,7 +599,7 @@ export class BoutSim {
     } else if (m.phase === 'recover' && m.t >= m.recoverMs) {
       this.emit({ type: 'moveEnd', move: m });
       this.move = null;
-      this.gapT = this.rng.range(opp.gapS[0], opp.gapS[1]) * opp.gapMul[this.oppState] * (this.tutorial?.gapMul ?? 1) * this.gapDiffMul;
+      this.gapT = this.rng.range(opp.gapS[0], opp.gapS[1]) * T.pace.gapMul * opp.gapMul[this.oppState] * (this.tutorial?.gapMul ?? 1) * this.gapDiffMul;
       this.tauntT = Math.max(this.tauntT, 1.5);
     }
   }
@@ -703,6 +703,12 @@ export class BoutSim {
   }
 
   // -------------------------------------------------------------- hazards
+  /** Things demanding a reaction right now: his move (windup/strike), live hazards, the lights or door. */
+  get busyCount() {
+    const m = this.move;
+    return (m && m.phase !== 'recover' ? 1 : 0) + this.hazards.length + (this.lights.on ? 1 : 0) + (this.door.open ? 1 : 0);
+  }
+
   private stepHazards(dt: number) {
     const v = this.cfg.venue;
     for (const kind of ['sweat', 'fungus', 'fart'] as HazardKind[]) {
@@ -710,6 +716,7 @@ export class BoutSim {
       if (this.nextSpawn[kind] > 0) continue;
       const busy =
         this.hazards.some((h) => h.kind === kind) ||
+        this.busyCount >= T.pace.maxBusy ||
         (!v.allowOverlap && (this.hazards.length > 0 || (this.move !== null && this.move.phase !== 'recover'))) ||
         (this.move !== null && this.move.def.kind === 'still' && this.move.phase !== 'recover');
       if (busy) {
@@ -718,7 +725,7 @@ export class BoutSim {
       }
       this.spawnHazard(kind);
       const range = kind === 'sweat' ? v.hazards.sweatEveryS : kind === 'fungus' ? v.hazards.fungusEveryS : v.hazards.fartEveryS!;
-      this.nextSpawn[kind] = this.rng.range(range[0], range[1]);
+      this.nextSpawn[kind] = this.rng.range(range[0], range[1]) * T.pace.hazardEveryMul;
     }
 
     for (const h of [...this.hazards]) {
@@ -793,12 +800,12 @@ export class BoutSim {
         this.nextSpawn[k] = Infinity;
         continue;
       }
-      if (still) {
+      if (still || this.busyCount >= T.pace.maxBusy) {
         this.nextSpawn[k] = 1;
         continue;
       }
       const r = k === 'lights' ? this.cfg.venue.hazards.lightsEveryS! : this.cfg.venue.hazards.doorEveryS!;
-      this.nextSpawn[k] = this.rng.range(r[0], r[1]);
+      this.nextSpawn[k] = this.rng.range(r[0], r[1]) * T.pace.hazardEveryMul;
       if (k === 'lights') {
         this.lights = { on: true, t: 0 };
         this.emit({ type: 'lights', on: true });

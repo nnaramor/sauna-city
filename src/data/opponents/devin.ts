@@ -13,7 +13,6 @@ export const DEVIN: OpponentDef = {
     {
       id: 'infrared',
       counteredBy: 'sunglasses',
-      cutIn: { label: 'INFRARED: MAX', face: { brows: 'raised', mouth: 'smirk', eyes: 'down' } },
       kind: 'buff',
       fx: 'infrared',
       windupMs: 1400, // thumb tapping his phone app

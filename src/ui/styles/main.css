@@ -1764,57 +1764,6 @@ button {
 .swatch.on { outline: 3px solid #ffd23a; outline-offset: 2px; }
 .intro-look { position: absolute; top: 8px; right: 8px; }
 
-/* ---- Cut-ins: a quick angled close-up, never blocks input ---- */
-.cutin {
-  position: absolute;
-  top: 27%;
-  width: 64%;
-  pointer-events: none;
-  z-index: 4;
-  opacity: 0;
-}
-.cutin.from-l { left: -2%; }
-.cutin.from-r { right: -2%; }
-.cutin-panel {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: repeating-conic-gradient(from 0deg at 50% 50%, #ffcf8a 0 6deg, #ffb35c 6deg 12deg);
-  clip-path: polygon(6% 0, 100% 6%, 94% 100%, 0 92%);
-  transform: rotate(-4deg);
-}
-.from-r .cutin-panel { transform: rotate(4deg); clip-path: polygon(0 6%, 94% 0, 100% 92%, 6% 100%); }
-.cutin-panel::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  clip-path: inherit;
-  box-shadow: inset 0 0 0 5px var(--ink);
-}
-.cutin-pic { position: absolute; inset: 0; }
-.cutin-pic .portrait { width: 100%; height: 100%; }
-.cutin-lbl {
-  position: absolute;
-  bottom: 6%;
-  left: 8%;
-  font-weight: 900;
-  font-size: 18px;
-  letter-spacing: 1px;
-  color: #fff;
-  background: var(--ink);
-  padding: 2px 10px;
-  transform: skewX(-10deg);
-}
-.from-r .cutin-lbl { left: auto; right: 8%; }
-.cutin.in { animation: cutin-in-l 0.16s ease-out forwards; }
-.cutin.from-r.in { animation-name: cutin-in-r; }
-.cutin.out { opacity: 1; animation: cutin-out 0.14s ease-in forwards; }
-.cutin.calm.in, .cutin.calm.out { animation-name: cutin-fade; }
-.cutin.calm.out { animation-direction: reverse; }
-@keyframes cutin-in-l { from { opacity: 1; transform: translateX(-110%); } to { opacity: 1; transform: none; } }
-@keyframes cutin-in-r { from { opacity: 1; transform: translateX(110%); } to { opacity: 1; transform: none; } }
-@keyframes cutin-out { to { opacity: 0; transform: scale(1.08); } }
-@keyframes cutin-fade { from { opacity: 0; } to { opacity: 1; } }
-
 /* ---- Room hazards ---- */
 .hold-breath {
   position: absolute;
@@ -2140,3 +2089,31 @@ button {
 }
 .world-banner small { display: block; font-size: 15px; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 var(--ink); margin-bottom: 6px; }
 .world-banner.on { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+.pin.sel { z-index: 2; }
+.pin-head { pointer-events: auto; }
+.pin { pointer-events: none; }
+.pin:not(.hidden) .pin-head, .pin:not(.hidden) .pin-flag { pointer-events: auto; }
+
+/* ---- Foot fungus: creeps in from the side above the button tray, so it's never hidden ---- */
+.fungus-creep {
+  --u: 0;
+  position: absolute; bottom: calc(26% + var(--safe-b, 0px)); width: 150px; height: 70px;
+  pointer-events: none; z-index: 3; opacity: calc(0.35 + var(--u) * 0.65);
+  transition: opacity 0.3s, transform 0.35s;
+}
+.fungus-creep img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 6px rgba(120, 255, 90, 0.9)); }
+.fungus-creep.from-l { left: calc(-150px + var(--u) * 46vw); }
+.fungus-creep.from-r { right: calc(-150px + var(--u) * 46vw); transform: scaleX(-1); }
+.fungus-creep .fc-glow {
+  position: fixed; bottom: 0; width: 60vw; height: 34vh; pointer-events: none;
+  opacity: calc(var(--u) * 0.7);
+}
+.fungus-creep.from-l .fc-glow { left: 0; background: radial-gradient(ellipse at 0% 100%, rgba(110, 230, 60, 0.55), transparent 65%); }
+.fungus-creep.from-r .fc-glow { left: 0; background: radial-gradient(ellipse at 0% 100%, rgba(110, 230, 60, 0.55), transparent 65%); }
+.fungus-creep.at-feet img { animation: fc-throb 0.18s ease-in-out infinite alternate; }
+@keyframes fc-throb { to { transform: scale(1.15, 0.92); } }
+.fungus-creep.gone { opacity: 0; transform: scale(0.3); }
+.fungus-creep.from-r.gone { transform: scaleX(-1) scale(0.3); }
+.fungus-creep.spread { opacity: 0; transform: scale(2.2); transition: opacity 0.9s, transform 0.9s; }
+.hud .move-btn.warn, button.warn { animation: feet-warn 0.45s ease-in-out infinite alternate; }
+@keyframes feet-warn { to { box-shadow: 0 0 0 6px rgba(110, 230, 60, 0.85), 0 0 22px rgba(110, 230, 60, 0.9); } }

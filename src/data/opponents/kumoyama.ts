@@ -13,7 +13,6 @@ export const KUMOYAMA: OpponentDef = {
     {
       id: 'stomp',
       counteredBy: 'cushion',
-      cutIn: { label: 'SHIKO STOMP', face: { brows: 'angry', mouth: 'blow', eyes: 'squint' } },
       kind: 'balance',
       fx: 'bench',
       windupMs: 1500, // leg raised high, the whole bench holds its breath

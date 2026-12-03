@@ -249,6 +249,7 @@ export class Hud {
     (this.btnLie.querySelector('.lbl') as HTMLElement).textContent = sim.lie.on ? 'SIT UP' : 'LIE DOWN';
     const fungusAtFeet = sim.hazards.some((z) => z.kind === 'fungus' && z.phase === 'window');
     this.btnFeet.classList.toggle('open', fungusAtFeet);
+    this.btnFeet.classList.toggle('warn', !fungusAtFeet && sim.hazards.some((z) => z.kind === 'fungus'));
     this.el.classList.toggle('stunned', sim.stunS > 0);
     this.el.classList.toggle('itch', sim.itchS > 0 && !settings.reducedMotion);
 

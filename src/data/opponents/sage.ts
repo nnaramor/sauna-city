@@ -13,7 +13,6 @@ export const SAGE: OpponentDef = {
     {
       id: 'incense',
       counteredBy: 'noseclip',
-      cutIn: { label: 'INCENSE', face: { brows: 'raised', mouth: 'smirk', eyes: 'calm' }, show: ['incense'] },
       kind: 'buff',
       fx: 'haze',
       windupMs: 1500, // lights the bundle, waves it around

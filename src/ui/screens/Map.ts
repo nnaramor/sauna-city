@@ -83,10 +83,26 @@ export function showMap(app: Application) {
     pins.set(id, b);
   });
   globe.onFrame = () => {
-    for (const [id, b] of pins) {
-      const p = globe.project(WORLD[id].at);
-      b.style.transform = `translate(${p.x}px, ${p.y}px) scale(${0.75 + 0.25 * Math.max(0, p.facing)})`;
+    const pts = [...pins.keys()].map((id) => ({ id, ...globe.project(WORLD[id].at), dx: 0 }));
+    // Pins that land on top of each other (Moscow and the Finnish lakes, zoomed out) lean apart.
+    const MIN = 34;
+    for (let i = 0; i < pts.length; i++)
+      for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i], b = pts[j];
+        if (!a.visible || !b.visible) continue;
+        const gap = Math.hypot(a.x - b.x, a.y - b.y);
+        if (gap >= MIN) continue;
+        const push = (MIN - gap) / 2 + 1;
+        const left = a.x <= b.x ? a : b;
+        const right = left === a ? b : a;
+        left.dx -= push;
+        right.dx += push;
+      }
+    for (const p of pts) {
+      const b = pins.get(p.id)!;
+      b.style.transform = `translate(${p.x + p.dx}px, ${p.y}px) scale(${0.75 + 0.25 * Math.max(0, p.facing)})`;
       b.classList.toggle('hidden', !p.visible);
+      b.classList.toggle('leaned', p.dx !== 0);
     }
   };
   globe.onDragStart = () => {

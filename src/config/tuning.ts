@@ -43,6 +43,17 @@ export const TUNING = {
     tiltYWeight: 0.6,
   },
 
+  /**
+   * Pacing: how much happens at once. Gaps between his moves and between hazards are
+   * stretched by these, and a new hazard waits while you're already handling two things.
+   */
+  pace: {
+    gapMul: 1.15,
+    hazardEveryMul: 1.2,
+    /** Max things demanding a reaction at once (his move in windup/strike counts as one). */
+    maxBusy: 2,
+  },
+
   hazards: {
     sweat: {
       formMs: 1500, // bead slowly forms at the top of your view (telegraph)
@@ -52,8 +63,8 @@ export const TUNING = {
       missHeat: 2,
     },
     fungus: {
-      creepMs: 1700, // green shimmer creeps across the floor
-      windowMs: 1100, // it's at your feet: tap Feet / Flip Flops
+      creepMs: 2200, // green shimmer creeps across the floor (the Feet button glows green meanwhile)
+      windowMs: 1300, // it's at your feet: tap Feet / Flip Flops
       perfectFrac: 0.4,
       missItchS: 4.0,
       missHeat: 3,
@@ -237,21 +248,21 @@ export const TUNING = {
       tauntEveryS: [6, 10],
     },
     estelle: {
-      exitRangeGameMin: [16.2, 20.2],
+      exitRangeGameMin: [16.8, 20.8],
       concealment: 0.35,
       gapS: [3.0, 5.0],
       gapMul: { cool: 1, warming: 0.9, cooking: 0.84, breaking: 0.78 },
       tauntEveryS: [4.5, 7.5],
     },
     ivan: {
-      exitRangeGameMin: [16, 20],
+      exitRangeGameMin: [17.3, 21.3],
       concealment: 0.25,
       gapS: [3.2, 5.2],
       gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
       tauntEveryS: [6, 10],
     },
     kumoyama: {
-      exitRangeGameMin: [20.5, 23.5],
+      exitRangeGameMin: [22.5, 25.5],
       concealment: 0.4,
       gapS: [3.4, 5.6],
       gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
@@ -260,14 +271,14 @@ export const TUNING = {
     pekka: {
       exitRangeGameMin: [25, 30], // not used while `rounds` is set
       // Three rounds of sauna → ice hole → rest. Each round has its own hidden exit; your Heat carries over.
-      rounds: { exitRangeGameMin: [[17.5, 20.5], [18.5, 22.5], [20, 24]], plungeS: [5, 13] },
+      rounds: { exitRangeGameMin: [[20.5, 23.5], [21.5, 25.5], [23, 27]], plungeS: [5, 13] },
       concealment: 0.5,
       gapS: [2.9, 4.8],
       gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
       tauntEveryS: [7, 12],
     },
     sage: {
-      exitRangeGameMin: [14, 18],
+      exitRangeGameMin: [15, 19],
       concealment: 0.18,
       gapS: [3.4, 5.6],
       gapMul: { cool: 1, warming: 0.92, cooking: 0.85, breaking: 0.8 },
@@ -281,14 +292,14 @@ export const TUNING = {
       baseHeatRate: 0.45,
       timeScale: 6,
       seMul: 1.0,
-      hazards: { sweatEveryS: [8, 13], fungusEveryS: [15, 22], fartEveryS: [30, 45], lightsEveryS: [35, 55], doorEveryS: [40, 60] },
+      hazards: { sweatEveryS: [8, 13], fungusEveryS: [15, 22], lightsEveryS: [35, 55], doorEveryS: [40, 60] },
       allowOverlap: false,
     },
     biohack: {
       baseHeatRate: 0.43,
       timeScale: 6,
       seMul: 1.3,
-      hazards: { sweatEveryS: [6, 10], fungusEveryS: [11, 17], fartEveryS: [40, 60], lightsEveryS: [28, 42], doorEveryS: [45, 70] },
+      hazards: { sweatEveryS: [6, 10], fungusEveryS: [11, 17], lightsEveryS: [28, 42], doorEveryS: [45, 70] },
       allowOverlap: false,
     },
     barrel: {
@@ -302,7 +313,7 @@ export const TUNING = {
       baseHeatRate: 0.37,
       timeScale: 7.5,
       seMul: 1.6,
-      hazards: { sweatEveryS: [5, 9], fungusEveryS: [10, 15], fartEveryS: [30, 45], lightsEveryS: [50, 80], doorEveryS: [35, 55] },
+      hazards: { sweatEveryS: [5, 9], fungusEveryS: [10, 15], lightsEveryS: [50, 80], doorEveryS: [35, 55] },
       allowOverlap: true,
     },
     schvitz: {
@@ -316,14 +327,14 @@ export const TUNING = {
       baseHeatRate: 0.52,
       timeScale: 8,
       seMul: 1.9,
-      hazards: { sweatEveryS: [5, 8], fungusEveryS: [9, 14], fartEveryS: [35, 50], lightsEveryS: [45, 70], doorEveryS: [40, 60] },
+      hazards: { sweatEveryS: [5, 8], fungusEveryS: [9, 14], lightsEveryS: [45, 70], doorEveryS: [40, 60] },
       allowOverlap: true,
     },
     smoke: {
       baseHeatRate: 0.7,
       timeScale: 9,
       seMul: 2.5,
-      hazards: { sweatEveryS: [4, 7], fungusEveryS: [8, 12], fartEveryS: [30, 45], doorEveryS: [30, 50] },
+      hazards: { sweatEveryS: [4, 7], fungusEveryS: [8, 12], doorEveryS: [30, 50] },
       allowOverlap: true,
     },
     porch: {

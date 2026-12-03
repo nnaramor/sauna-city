@@ -13,7 +13,6 @@ export const ESTELLE: OpponentDef = {
     {
       id: 'chatter',
       counteredBy: 'earplugs',
-      cutIn: { label: 'THE CHATTER', face: { brows: 'raised', mouth: 'talk', eyes: 'wide' } },
       kind: 'buff',
       fx: 'chatter',
       windupMs: 900, // leans in: "Did I tell you about…"
