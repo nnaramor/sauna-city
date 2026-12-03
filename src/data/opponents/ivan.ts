@@ -15,6 +15,7 @@ export const IVAN: OpponentDef = {
   moves: [
     {
       id: 'whisk',
+      cutIn: { label: 'VENIK!', face: { brows: 'angry', mouth: 'grin', eyes: 'wide' }, show: ['venik'] },
       kind: 'dodge',
       fx: 'flurry',
       hits: 3,

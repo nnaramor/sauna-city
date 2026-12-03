@@ -66,6 +66,8 @@ export interface MoveDef {
   callout?: string[];
   /** Sound cue id played at windup. */
   cue: string;
+  /** Signature move: a close-up cut-in panel pops in at windup. */
+  cutIn?: { label: string; face?: Record<string, string>; show?: string[] };
 }
 
 export interface OpponentDef {

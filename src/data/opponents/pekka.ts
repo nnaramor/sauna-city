@@ -15,6 +15,7 @@ export const PEKKA: OpponentDef = {
   moves: [
     {
       id: 'bigLoyly',
+      cutIn: { label: 'BIG LÖYLY', face: { brows: 'neutral', mouth: 'flat', eyes: 'calm' } },
       kind: 'dodge',
       fx: 'wave',
       aimFixed: 'R', // the stove is on your right: the steam rolls from there

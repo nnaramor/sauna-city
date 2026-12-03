@@ -9,6 +9,7 @@ import { clipsFor, MIRROR_ON_R } from './clips/moves';
 import type { Clip } from './rig/Animator';
 import { PLAYER_CLIPS } from './clips/player';
 import { Steam, makeNoiseTexture } from './fx/Steam';
+import { CutIns } from '../ui/hud/CutIn';
 import { Hud } from '../ui/hud/Hud';
 import { audio } from '../audio/AudioEngine';
 import { haptic } from '../platform/haptics';
@@ -109,6 +110,7 @@ export class BoutScene {
   private time = 0;
   private keys = new Set<string>();
   private lieK = 0;
+  private cutIns!: CutIns;
   /** Your own bench plank, close to your face while lying down. */
   private liePlank = new Graphics();
   private pivotY0 = 0;
@@ -190,6 +192,7 @@ export class BoutScene {
       walkout: () => this.sim.send({ type: 'walkout' }),
       breath: (p) => this.sim.setBreath(p),
     });
+    this.cutIns = new CutIns(overlay, cfg.opponent.id);
     attachGestures(this.hud.gestureLayer, {
       swipeUp: () => {
         haptic('tap');
@@ -392,6 +395,7 @@ export class BoutScene {
         if (def.fx === 'calm') this.once('calm', 'Total calm: his tells are hidden. <b>Survive it.</b>', 3.2);
         if (def.fx === 'infrared' || def.fx === 'stoke' || def.fx === 'inhale') this.once('hot', 'He’s heating the room — <b>LADLE</b> him while he’s busy!', 3.2);
         if (e.callout) this.say(e.callout, 'shout');
+        this.cutIns.move(def);
         break;
       }
       case 'moveStrike': {
@@ -460,8 +464,10 @@ export class BoutScene {
         if (e.hazard.kind === 'sweat') {
           audio.drip();
           this.spawnBead(e.hazard);
+          this.cutIns.sweat();
         } else {
           this.spawnFungus(e.hazard);
+          this.cutIns.fungus(sim.has('flipflops'));
           this.once('fungus', 'Foot fungus creeping in! Tap <b>FEET</b> when it reaches you', 3.5);
         }
         break;
@@ -1225,6 +1231,7 @@ export class BoutScene {
     audio.stopAmbient();
     this.hud.destroy();
     this.app.stage.removeChild(this.camera, this.lens);
+    this.cutIns.destroy();
     this.camera.destroy({ children: true });
     this.lens.destroy({ children: true });
   }

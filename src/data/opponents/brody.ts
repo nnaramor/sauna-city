@@ -15,6 +15,7 @@ export const BRODY: OpponentDef = {
   moves: [
     {
       id: 'curls',
+      cutIn: { label: 'CURLS!', face: { brows: 'angry', mouth: 'grunt', eyes: 'squint' } },
       kind: 'balance',
       windupMs: 1500, // flex + grunt
       strikeMs: 2100,
