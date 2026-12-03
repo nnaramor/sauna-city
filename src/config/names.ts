@@ -6,7 +6,9 @@ export const NAMES = {
   opponents: {
     brody: 'Brody',
     devin: 'Devin',
+    sage: 'Sage',
     ivan: 'Ivan',
+    estelle: 'Estelle',
     kumoyama: 'Kumoyama',
     pekka: 'Pekka', // final boss: placeholder name, change freely
     rob: 'Rob',
@@ -14,7 +16,9 @@ export const NAMES = {
   venues: {
     gym: 'Iron Temple Fitness',
     biohack: 'OptiMind Recovery Lab',
+    barrel: 'Moonwater Hot Springs',
     banya: 'Birch & Stone Banya',
+    schvitz: 'Rivington Street Baths',
     sento: 'Kumo-no-Yu',
     smoke: 'Lakeside Smoke Sauna',
     porch: 'The Back Porch',

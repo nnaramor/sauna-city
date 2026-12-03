@@ -128,3 +128,5 @@ export function smoke(book) {
     { id: 'bucket', box: [420, 1104, 100, 116], body: woodBucket('#1d140e'), layer: 'front', z: 2 },
   ]);
 }
+
+export { planks, logs, floor, benchUpper, benchLower, stones, glow, woodBucket, thermo };

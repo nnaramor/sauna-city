@@ -124,6 +124,9 @@ export class BoutScene {
   private switchOnS: Sprite | null = null;
   private cloudFx = new Container();
   private lizard: Sprite | null = null;
+  private hazeEl = document.createElement('div');
+  private bubbleEls = new Map<number, HTMLElement>();
+  private overlayEl!: HTMLElement;
   private lizardGone = false;
   private clouds = new Map<number, Sprite>();
   private lightsEl = document.createElement('div');
@@ -236,7 +239,9 @@ export class BoutScene {
     this.coldEl.className = 'fx-cold';
     this.tapRings.door.className = 'tap-ring';
     this.tapRings.sw.className = 'tap-ring';
-    overlay.append(this.lightsEl, this.coldEl);
+    this.hazeEl.className = 'fx-haze';
+    this.overlayEl = overlay;
+    overlay.append(this.hazeEl, this.lightsEl, this.coldEl);
     this.hud = new Hud(overlay, this.sim, {
       feet: () => this.sim.send({ type: 'feet' }),
       lie: () => this.sim.send({ type: 'lie' }),
@@ -421,6 +426,8 @@ export class BoutScene {
     this.updateHazards();
     this.updateTapRings();
     this.updateLizard(dt);
+    this.steam.view.alpha += ((sim.lights.on ? 0.3 : 1) - this.steam.view.alpha) * Math.min(1, dt * 12);
+    this.hazeEl.style.opacity = String(Math.min(1, sim.hazeS / 2));
     this.updateFx(dt);
     this.updateCamera(dt);
     this.hud.update(sim, dt);
@@ -633,6 +640,39 @@ export class BoutScene {
           this.once('door', 'Door’s open: cool air for <b>both</b> of you. <b>Tap the door</b> to close it, or leave it if you need the air.', 4.2);
         }
         break;
+      case 'haze':
+        audio.hiss(false);
+        this.once('haze', 'Incense haze: everything you do lands <b>a beat late</b>. Act early.', 3.6);
+        break;
+      case 'chatter': {
+        const lines = sim.cfg.opponent.lines.chatter ?? ['…'];
+        const b = document.createElement('button');
+        b.className = 'chat-bubble';
+        b.textContent = lines[e.bubble.line % lines.length];
+        b.style.left = `${e.bubble.u * 100}%`;
+        b.style.top = `${10 + e.bubble.v * 70}%`;
+        b.style.setProperty('--tilt', `${((e.bubble.line % 7) - 3) * 2}deg`);
+        b.addEventListener('pointerdown', (ev) => {
+          ev.stopPropagation();
+          ev.preventDefault();
+          haptic('tap');
+          this.sim.send({ type: 'shush', id: e.bubble.id });
+        });
+        this.overlayEl.append(b);
+        this.bubbleEls.set(e.bubble.id, b);
+        audio.auxTap();
+        this.once('chatter', 'She won’t stop talking: <b>tap the bubbles</b> away. Each one left up makes you hotter.', 3.6);
+        break;
+      }
+      case 'shush': {
+        const b = this.bubbleEls.get(e.id);
+        this.bubbleEls.delete(e.id);
+        if (b) {
+          b.classList.add('pop');
+          setTimeout(() => b.remove(), 220);
+        }
+        break;
+      }
       case 'lizardFled':
         this.lizardGone = true;
         this.hud.callout('LIZARD BOLTED', 'bad');
@@ -743,6 +783,13 @@ export class BoutScene {
         break;
       case 'infrared':
         audio.hum(0.8);
+        break;
+      case 'drum':
+        for (let i = 0; i < 4; i++) setTimeout(() => { if (!this.destroyed) { audio.stomp(); this.benchJolt = 0.5; } }, i * 260);
+        this.hud.callout('DRUM CIRCLE', 'info');
+        break;
+      case 'haze':
+        this.steam.burst(SEAT.x, SEAT.y - 120, 18, 1.2);
         break;
     }
   }
@@ -1436,6 +1483,7 @@ export class BoutScene {
     this.hud.destroy();
     this.app.stage.removeChild(this.camera, this.lens);
     this.cutIns.destroy();
+    for (const b of this.bubbleEls.values()) b.remove();
     this.camera.destroy({ children: true });
     this.lens.destroy({ children: true });
   }

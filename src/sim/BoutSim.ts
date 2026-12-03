@@ -28,12 +28,22 @@ export type Command =
   | { type: 'hourglass' }
   | { type: 'lie' }
   | { type: 'door' }
-  | { type: 'switch' };
+  | { type: 'switch' }
+  | { type: 'shush'; id: number };
 
 export type HazardKind = 'sweat' | 'fungus' | 'fart';
 export type RoomEvent = 'lights' | 'door';
 export type Outcome = 'win' | 'passout' | 'walkout';
 export type MovePhase = 'windup' | 'strike' | 'recover';
+
+/** One of Estelle's speech bubbles: u/v are its place on screen (0..1), line picks the text. */
+export interface ChatBubble {
+  id: number;
+  u: number;
+  slot: number;
+  v: number;
+  line: number;
+}
 
 export interface HazardInst {
   id: number;
@@ -102,6 +112,9 @@ export type SimEvent =
   | { type: 'door'; open: boolean; by?: 'you' | 'auto' }
   | { type: 'fartBack' }
   | { type: 'lizardFled' }
+  | { type: 'chatter'; bubble: ChatBubble }
+  | { type: 'shush'; id: number }
+  | { type: 'haze'; s: number }
   | { type: 'hourglass'; s: number }
   | { type: 'end'; outcome: Outcome };
 
@@ -147,6 +160,13 @@ export class BoutSim {
   hold = { pressed: false, heldMs: 0 };
   /** The live lizard talisman: still on the bench? */
   lizardHere = false;
+  /** Incense haze: inputs land late while it lingers. */
+  hazeS = 0;
+  hazeLagMs = 0;
+  /** Chatter bubbles on screen, and ones still queued to pop up. */
+  bubbles: ChatBubble[] = [];
+  private bubbleQueue: number[] = [];
+  private bubbleSeq = 0;
   psychS = 0;
   /** Your heat rate is multiplied while this runs. */
   hotS = 0;
@@ -188,6 +208,7 @@ export class BoutSim {
   private used = new Set<string>();
   /** Reactions queued while lying down (they land a beat late). */
   private delayed: Array<{ cmd: Command; at: number }> = [];
+  private lieDelayed = new WeakSet<Command>();
 
   constructor(cfg: BoutConfig) {
     this.cfg = cfg;
@@ -330,6 +351,24 @@ export class BoutSim {
     this.hotS = Math.max(0, this.hotS - dt);
     if (this.hotS <= 0) this.hotMul = 1;
     this.calmS = Math.max(0, this.calmS - dt);
+    this.hazeS = Math.max(0, this.hazeS - dt);
+    if (this.bubbleQueue.length) {
+      this.bubbleQueue = this.bubbleQueue.map((x) => x - dt);
+      while (this.bubbleQueue.length && this.bubbleQueue[0] <= 0) {
+        this.bubbleQueue.shift();
+        if (this.bubbles.length >= T.chatter.max) continue;
+        // Bubbles land where the action is: over his face, your brow, the floor.
+        // A free slot on a 2x4 grid (below the meters, above the buttons), so bubbles don't stack.
+        const used = new Set(this.bubbles.map((x) => x.slot));
+        const free = [0, 1, 2, 3, 4, 5, 6, 7].filter((k) => !used.has(k));
+        const slot = free[Math.floor(this.rng.next() * free.length)] ?? 0;
+        const u = (slot % 2 ? 0.66 : 0.3) + this.rng.range(-0.1, 0.1);
+        const v = 0.2 + Math.floor(slot / 2) * 0.12 + this.rng.range(-0.03, 0.03);
+        const b: ChatBubble = { id: ++this.bubbleSeq, u, v, slot, line: this.bubbleSeq * 7 };
+        this.bubbles.push(b);
+        this.emit({ type: 'chatter', bubble: b });
+      }
+    }
     if (this.psychS > 0) {
       this.psychS = Math.max(0, this.psychS - dt);
       // he believes there's longer to go: his clock effectively runs faster
@@ -432,6 +471,7 @@ export class BoutSim {
     let rate = this.cfg.venue.baseHeatRate * this.heatDiffMul * (1 + this.roomBoost * P.roomBoostHeatMul) * offMul;
     rate *= this.hotMul;
     if (this.lie.on) rate *= T.lie.heatMul;
+    rate *= 1 + this.bubbles.length * T.chatter.heatPerBubble;
     if (this.yoga.on) rate *= this.yoga.inSync ? (this.mod('yoga')?.syncedMul ?? 0.3) : T.yoga.offSyncMul;
     this.heat = Math.min(100, this.heat + rate * dt);
   }
@@ -758,6 +798,12 @@ export class BoutSim {
     this.emit({ type: 'lights', on: false, by: 'you', perfect });
   }
 
+  private doShush(id: number) {
+    const n = this.bubbles.length;
+    this.bubbles = this.bubbles.filter((b) => b.id !== id);
+    if (this.bubbles.length < n) this.emit({ type: 'shush', id });
+  }
+
   private doDoor() {
     if (!this.door.open) return;
     this.door.open = false;
@@ -777,6 +823,12 @@ export class BoutSim {
       this.emit({ type: 'fidget', move: m });
     }
     if (this.stunS > 0) return;
+    if (c.type === 'shush') return this.doShush(c.id);
+    // Incense haze: everything you do lands a beat late.
+    if (!late && this.hazeS > 0 && c.type !== 'lie') {
+      this.delayed.push({ cmd: c, at: this.t + this.hazeLagMs / 1000 });
+      return;
+    }
     if (c.type === 'door') return this.doDoor();
     if (c.type === 'switch') return this.doSwitch();
     if (this.holdingBreath && c.type !== 'frond') return; // hands busy, cheeks puffed
@@ -789,7 +841,8 @@ export class BoutSim {
     if (this.lie.on || this.lie.t < T.lie.toggleS) {
       // Flat on the bench: no reaching the stove or fanning him; reactions land a beat late.
       if (c.type === 'ladle' || c.type === 'loyly' || c.type === 'hourglass' || (c.type === 'frond' && c.at === 'him')) return;
-      if (!late && (c.type === 'towel' || c.type === 'feet' || c.type === 'dodge')) {
+      if (!this.lieDelayed.has(c) && (c.type === 'towel' || c.type === 'feet' || c.type === 'dodge')) {
+        this.lieDelayed.add(c);
         this.delayed.push({ cmd: c, at: this.t + T.lie.reactDelayS });
         return;
       }
@@ -1020,6 +1073,12 @@ export class BoutSim {
       this.hotMul = Math.max(this.hotMul, e.hot.mul);
     }
     if (e.calmS) this.calmS = Math.max(this.calmS, e.calmS);
+    if (e.haze) {
+      this.hazeS = Math.max(this.hazeS, e.haze.s);
+      this.hazeLagMs = e.haze.lagMs;
+      this.emit({ type: 'haze', s: e.haze.s });
+    }
+    if (e.chatter) for (let i = 0; i < e.chatter.n; i++) this.bubbleQueue.push((i * e.chatter.everyMs) / 1000);
     if (e.oppCool) this.pressure = Math.max(-this.drawnExitGameS * 0.15, this.pressure - e.oppCool);
     if (harmful) {
       this.stats.hitsTaken++;
@@ -1047,6 +1106,8 @@ export function softenEffect(e: Effect, k: number): Effect {
     ...(e.itchS ? { itchS: e.itchS * k } : {}),
     ...(e.balanceKick ? { balanceKick: e.balanceKick * k } : {}),
     ...(e.calmS ? { calmS: e.calmS * k } : {}),
+    ...(e.haze ? { haze: { s: e.haze.s, lagMs: e.haze.lagMs * k } } : {}),
+    ...(e.chatter ? { chatter: { n: Math.max(1, Math.round(e.chatter.n * k)), everyMs: e.chatter.everyMs / k } } : {}),
     ...(e.hot ? { hot: { s: e.hot.s * k, mul: toward1(e.hot.mul) } } : {}),
     ...(e.hazardRush ? { hazardRush: { s: e.hazardRush.s * k, rateMul: toward1(e.hazardRush.rateMul), windowMul: toward1(e.hazardRush.windowMul) } } : {}),
   };

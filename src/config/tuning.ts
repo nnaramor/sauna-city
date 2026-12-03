@@ -149,6 +149,13 @@ export const TUNING = {
     toggleS: 0.5,
   },
 
+  /** Estelle's chatter bubbles. */
+  chatter: {
+    /** Each bubble still on screen raises your heat rate by this share. */
+    heatPerBubble: 0.06,
+    max: 7,
+  },
+
   /** Talismans and counter items. */
   gear: {
     /** The lizard bolts at this Heat (and takes his bonus with him). */

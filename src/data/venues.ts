@@ -22,6 +22,16 @@ export const VENUES: Record<VenueId, VenueDef> = {
     hazards: { sweatEveryS: [6, 10], fungusEveryS: [11, 17], fartEveryS: [40, 60], lightsEveryS: [28, 42], doorEveryS: [45, 70] },
     allowOverlap: false,
   },
+  barrel: {
+    id: 'barrel',
+    baseHeatRate: 0.4,
+    timeScale: 7,
+    seMul: 1.45,
+    roomTemp: 0.5,
+    steamDensity: 0.9,
+    hazards: { sweatEveryS: [6, 10], fungusEveryS: [10, 16], fartEveryS: [28, 42], lightsEveryS: [60, 90], doorEveryS: [35, 55] },
+    allowOverlap: true,
+  },
   banya: {
     id: 'banya',
     baseHeatRate: 0.37,
@@ -30,6 +40,16 @@ export const VENUES: Record<VenueId, VenueDef> = {
     roomTemp: 0.6,
     steamDensity: 0.8,
     hazards: { sweatEveryS: [5, 9], fungusEveryS: [10, 15], fartEveryS: [30, 45], lightsEveryS: [50, 80], doorEveryS: [35, 55] },
+    allowOverlap: true,
+  },
+  schvitz: {
+    id: 'schvitz',
+    baseHeatRate: 0.45,
+    timeScale: 7.8,
+    seMul: 1.75,
+    roomTemp: 0.75,
+    steamDensity: 0.75,
+    hazards: { sweatEveryS: [5, 8], fungusEveryS: [9, 14], fartEveryS: [35, 50], lightsEveryS: [40, 60], doorEveryS: [30, 45] },
     allowOverlap: true,
   },
   sento: {

@@ -138,14 +138,14 @@ export const ITEMS: Record<ItemId, ItemDef> = {
   noseclip: {
     id: 'noseclip',
     kind: 'counter',
-    counters: 'sage' as OpponentId,
+    counters: 'sage',
     without: '',
     tiers: [{ name: 'Nose Clip', cost: 170, blurb: 'Sage’s incense haze lags you about half as much.', mods: {} }],
   },
   earplugs: {
     id: 'earplugs',
     kind: 'counter',
-    counters: 'estelle' as OpponentId,
+    counters: 'estelle',
     without: '',
     tiers: [{ name: 'Earplugs', cost: 190, blurb: 'Estelle’s chatter piles up about half as fast.', mods: {} }],
   },

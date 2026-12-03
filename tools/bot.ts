@@ -63,6 +63,9 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
         // Fan it back at him if the frond is ready, else hold your breath through it.
         if (sim.has('frond') && sim.cd.frond <= 0.5 && !sim.lie.on) schedule({ type: 'frond', at: 'him' }, react());
         else holdUntil = sim.t + react() + e.hazard.windowMs / 1000;
+      } else if (e.type === 'chatter') {
+        // tap each bubble away (sometimes you leave one up)
+        if (!rng.chance(skill.miss * 2)) schedule({ type: 'shush', id: e.bubble.id }, react() * 1.4);
       } else if (e.type === 'lights' && e.on && !rng.chance(skill.miss)) {
         schedule({ type: 'switch' }, react() * 1.3);
       } else if (e.type === 'door' && e.open) {

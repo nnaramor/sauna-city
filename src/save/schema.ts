@@ -1,6 +1,7 @@
 import type { ItemId, OpponentId } from '../data/types';
 
-export const ROSTER: OpponentId[] = ['brody', 'devin', 'ivan', 'kumoyama', 'pekka'];
+/** Campaign order. Beating one unlocks the next. */
+export const ROSTER: OpponentId[] = ['brody', 'devin', 'sage', 'ivan', 'estelle', 'kumoyama', 'pekka'];
 export const ALL_OPPONENTS: OpponentId[] = [...ROSTER, 'rob'];
 export { ITEM_ORDER as ALL_ITEMS } from '../data/items';
 import { ITEM_ORDER as ALL_ITEMS } from '../data/items';
@@ -172,5 +173,7 @@ export function migrate(raw: unknown): SaveLatest {
   }
   // Older saves never saw the creator, so they get it once on their next launch.
   s.created = typeof raw.created === 'boolean' ? raw.created : false;
+  // The roster grows (Sage and Estelle slotted in): anyone after an opponent you've beaten is open.
+  for (let i = 0; i + 1 < ROSTER.length; i++) if (s.progress[ROSTER[i]].beaten) s.progress[ROSTER[i + 1]].unlocked = true;
   return s;
 }

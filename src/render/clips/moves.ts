@@ -249,8 +249,60 @@ const RING_CHECK: Clip = {
   frames: { eyes: [[120, 'down']], brows: [[0, 'worried']] },
 };
 
+// ---------------------------------------------------------- Sage: incense, monologue, drum circle
+const talkHead = (dur: number, a = 0.05): Key[] => wiggle(0, dur, 260, a);
+const SAGE: Record<string, Clip> = {
+  windup_incense: {
+    dur: 1500,
+    tracks: { upperArmR: [{ t: 0 }, { t: 400, rot: -1.4, e: 'back' }, ...wiggle(500, 1500, 250, 0.25, -1.4)], forearmR: [{ t: 0 }, { t: 400, rot: -0.9, e: 'out' }], head: [{ t: 0 }, { t: 400, rot: -0.08, e: 'out' }] },
+    show: { incense: [[0, true]] },
+    frames: { mouth: [[0, 'smirk']], eyes: [[0, 'calm']], brows: [[0, 'raised']] },
+  },
+  strike_incense: { dur: 1000, tracks: { upperArmR: wiggle(0, 1000, 200, 0.4, -1.4), forearmR: [{ t: 0, rot: -0.9 }] }, show: { incense: [[0, true]] }, frames: { mouth: [[0, 'blow']], eyes: [[0, 'closed']] } },
+  recover_incense: lowerR(1700, 'incense'),
+  windup_monologue: { dur: 1100, tracks: { head: [{ t: 0 }, { t: 500, rot: -0.1, y: -6, e: 'out' }] }, frames: { eyes: [[0, 'calm']], mouth: [[0, 'smirk']], brows: [[0, 'raised']] } },
+  strike_monologue: {
+    dur: 4600,
+    tracks: { head: talkHead(4600, 0.06), upperArmL: [{ t: 0 }, { t: 600, rot: 0.6, e: 'out' }, ...wiggle(700, 4600, 600, 0.3, 0.6)], forearmL: [{ t: 0 }, { t: 600, rot: -1.0, e: 'out' }] },
+    frames: { mouth: [[0, 'talk'], [700, 'hum'], [1100, 'talk'], [2300, 'smirk'], [2600, 'talk']], eyes: [[0, 'calm']] },
+  },
+  recover_monologue: { dur: 1300, tracks: { upperArmL: [{ t: 0, rot: 0.6 }, { t: 500, e: 'inOut' }], forearmL: [{ t: 0, rot: -1.0 }, { t: 500, e: 'inOut' }] }, frames: { mouth: [[0, 'smirk']], eyes: [[0, 'closed']] } },
+  windup_drum: {
+    dur: 1300,
+    tracks: { upperArmL: wiggle(0, 1300, 160, 0.15, 0.2), upperArmR: wiggle(80, 1300, 160, 0.15, -0.2), head: wiggle(0, 1300, 320, 0.08) },
+    frames: { mouth: [[0, 'grin']], eyes: [[0, 'closed']] },
+  },
+  recover_drum: { dur: 1900, tracks: { head: wiggle(0, 1900, 320, 0.1), torso: wiggle(0, 1900, 320, 0.03) }, frames: { mouth: [[0, 'hum']], eyes: [[0, 'closed']] } },
+  // His tell: the serene smile goes and the dreamcatcher comes out as a fan.
+  glance: {
+    dur: 1400,
+    tracks: { upperArmL: [{ t: 0 }, { t: 250, rot: 0.9, e: 'back' }, ...wiggle(300, 1200, 120, 0.25, 0.9), { t: 1400, e: 'inOut' }], forearmL: [{ t: 0 }, { t: 250, rot: -1.9, e: 'out' }, { t: 1400, e: 'inOut' }] },
+    show: { dreamcatcher: [[0, true], [1300, false]] },
+    frames: { mouth: [[0, 'flat']], eyes: [[0, 'squint']], brows: [[0, 'worried']] },
+  },
+};
+
+// ---------------------------------------------------------- Estelle: chatter, bad jokes, the oven
+const ESTELLE: Record<string, Clip> = {
+  windup_chatter: { dur: 900, tracks: { torso: [{ t: 0 }, { t: 400, rot: -0.05, x: -10, e: 'out' }], head: [{ t: 0 }, { t: 400, rot: -0.12, e: 'out' }] }, frames: { mouth: [[0, 'talk']], eyes: [[0, 'wide']], brows: [[0, 'raised']] } },
+  strike_chatter: {
+    dur: 2800,
+    tracks: { head: talkHead(2800, 0.07), upperArmR: wiggle(0, 2800, 300, 0.25, -0.5), forearmR: [{ t: 0, rot: -1.2 }] },
+    frames: { mouth: [[0, 'talk'], [300, 'o'], [500, 'talk'], [900, 'grin'], [1100, 'talk'], [1700, 'o'], [1900, 'talk']], eyes: [[0, 'open']] },
+  },
+  recover_chatter: { dur: 1300, tracks: { torso: [{ t: 0, rot: -0.05, x: -10 }, { t: 600, e: 'inOut' }] }, frames: { mouth: [[0, 'smirk']] } },
+  windup_joke: { dur: 1700, tracks: { torso: [{ t: 0 }, { t: 500, x: -14, rot: -0.06, e: 'out' }], head: [{ t: 0 }, { t: 500, rot: -0.1, y: 6, e: 'out' }], upperArmR: [{ t: 0 }, { t: 500, rot: -0.9, e: 'out' }] }, frames: { mouth: [[0, 'smirk']], eyes: [[0, 'squint']], brows: [[0, 'raised']] } },
+  strike_joke: { dur: 900, tracks: { head: [{ t: 0, rot: -0.1 }, { t: 150, rot: 0.08, y: -8, e: 'out' }] }, frames: { mouth: [[0, 'grin']], eyes: [[0, 'wide']] } },
+  recover_joke: { dur: 1300, tracks: { torso: wiggle(0, 1300, 150, 0.03), head: wiggle(0, 1300, 150, 0.08) }, frames: { mouth: [[0, 'grin']], eyes: [[0, 'closed']] } },
+  windup_oven: { dur: 1400, tracks: { torso: [{ t: 0 }, { t: 500, rot: 0.12, x: 20, e: 'out' }], upperArmR: [{ t: 0 }, { t: 500, rot: -0.9, e: 'out' }], forearmR: [{ t: 0 }, { t: 500, rot: -0.8, e: 'out' }] }, frames: { eyes: [[0, 'side']], mouth: [[0, 'flat']] } },
+  // Her tell: mid-sentence, she just… stops.
+  glance: { dur: 1300, tracks: { head: [{ t: 0 }, { t: 200, rot: 0.06, y: 4, e: 'out' }, { t: 1100, rot: 0.06, y: 4 }, { t: 1300, e: 'inOut' }] }, frames: { mouth: [[0, 'o'], [200, 'flat']], eyes: [[0, 'side'], [600, 'down']], brows: [[0, 'worried']] } },
+};
+
 const OVERRIDES: Partial<Record<OpponentId, Record<string, Clip>>> = {
   devin: { glance: RING_CHECK },
+  sage: SAGE,
+  estelle: ESTELLE,
 };
 
 /** Moves whose clips are authored for aim L and mirrored for aim R. */

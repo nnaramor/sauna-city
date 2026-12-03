@@ -1862,3 +1862,40 @@ button {
 .shop-head { margin: 14px 2px 4px; display: flex; flex-direction: column; gap: 2px; }
 .shop-head b { font-weight: 900; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
 .shop-head span { font-size: 12px; opacity: 0.75; }
+.fx-haze {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(214, 170, 255, 0.55), transparent 60%),
+    radial-gradient(ellipse at 70% 60%, rgba(255, 170, 220, 0.5), transparent 60%),
+    rgba(200, 160, 240, 0.25);
+  filter: blur(6px);
+  animation: haze-drift 6s ease-in-out infinite alternate;
+}
+@keyframes haze-drift { from { transform: translate(-3%, 0) scale(1.05); } to { transform: translate(3%, -2%) scale(1.1); } }
+.chat-bubble {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  max-width: 46%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 3px solid var(--ink);
+  background: #fff8ec;
+  color: var(--ink);
+  font: 800 14px/1.15 inherit;
+  font-family: inherit;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+  z-index: 5;
+  pointer-events: auto;
+  animation: bubble-in 0.18s ease-out;
+}
+.chat-bubble::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  bottom: -12px;
+  border: 8px solid transparent;
+  border-top-color: var(--ink);
+}
+.chat-bubble.pop { animation: bubble-pop 0.2s ease-in forwards; }
+@keyframes bubble-in { from { transform: translate(-50%, -50%) scale(0.3) rotate(var(--tilt, 0deg)); } }
+@keyframes bubble-pop { to { transform: translate(-50%, -50%) scale(1.3) rotate(var(--tilt, 0deg)); opacity: 0; } }

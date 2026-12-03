@@ -1,7 +1,7 @@
 export type Side = 'L' | 'R';
 export type HeatState = 'cool' | 'warming' | 'cooking' | 'breaking';
-export type OpponentId = 'brody' | 'devin' | 'ivan' | 'kumoyama' | 'pekka' | 'rob';
-export type VenueId = 'gym' | 'biohack' | 'banya' | 'sento' | 'smoke' | 'porch';
+export type OpponentId = 'brody' | 'devin' | 'sage' | 'ivan' | 'estelle' | 'kumoyama' | 'pekka' | 'rob';
+export type VenueId = 'gym' | 'biohack' | 'barrel' | 'banya' | 'schvitz' | 'sento' | 'smoke' | 'porch';
 export type ItemId =
   | 'towel' | 'flipflops' | 'ladle' | 'frond' | 'yoga' | 'hourglass'
   // talismans: no effect in the bout, multiply the Sweat Equity you earn
@@ -23,6 +23,10 @@ export interface Effect {
   /** Opponent effects: hide his tells for a while (totonou), or cool himself down. */
   calmS?: number;
   oppCool?: number;
+  /** Incense haze: your inputs land this late for a while. */
+  haze?: { s: number; lagMs: number };
+  /** Chatter: this many speech bubbles pile up over the screen, one every everyMs. Tap to clear. */
+  chatter?: { n: number; everyMs: number };
 }
 
 export interface BalanceKick {
@@ -48,7 +52,7 @@ export interface MoveDef {
   /** still: head wander multiplier while it runs (restlessness). */
   stillWander?: number;
   /** How the scene draws it. */
-  fx?: 'whip' | 'flurry' | 'mist' | 'wave' | 'infrared' | 'psych' | 'silence' | 'calm' | 'aux' | 'stoke' | 'bench' | 'inhale';
+  fx?: 'whip' | 'flurry' | 'mist' | 'wave' | 'infrared' | 'psych' | 'silence' | 'calm' | 'aux' | 'stoke' | 'bench' | 'inhale' | 'haze' | 'chatter' | 'drum';
   windupMs: number;
   strikeMs: number;
   recoverMs: number;
@@ -89,7 +93,7 @@ export interface OpponentDef {
   moves: MoveDef[];
   taunts: Record<HeatState, string[]>;
   tauntEveryS: [number, number];
-  lines: { win: string[]; passout: string[]; walkout: string[]; hourglass?: string[] };
+  lines: { win: string[]; passout: string[]; walkout: string[]; hourglass?: string[]; chatter?: string[] };
   /**
    * First-meeting staging (difficulty 0 only): introduce one thing at a time.
    * Times are real seconds into the bout.
