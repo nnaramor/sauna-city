@@ -48,7 +48,10 @@ const SVG_RES = Math.min(2, Math.max(1.25, (globalThis.devicePixelRatio || 1) * 
 
 export async function loadManifest(): Promise<AssetManifest> {
   if (manifest) return manifest;
-  const res = await fetch(BASE + 'manifest.json');
+  // The manifest's filename isn't hashed, so never trust a stale HTTP-cached copy: a new build
+  // with an old manifest can't find its new characters. (Offline, the service worker answers.)
+  const res = await fetch(BASE + 'manifest.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`manifest.json: HTTP ${res.status}`);
   manifest = (await res.json()) as AssetManifest;
   return manifest;
 }
@@ -63,7 +66,12 @@ async function loadFrame(f: FrameEntry) {
 
 /** Load the textures for the given characters, venue and all fx. */
 export async function loadBundle(opts: { characters: string[]; venue: string }, onProgress?: (p: number) => void) {
-  const m = await loadManifest();
+  let m = await loadManifest();
+  if (opts.characters.some((id) => !m.characters[id]) || !m.venues[opts.venue]) {
+    // In-memory manifest predates this build's content: fetch it fresh once.
+    manifest = null;
+    m = await loadManifest();
+  }
   const frames: FrameEntry[] = [];
   for (const id of opts.characters) {
     const c = m.characters[id];

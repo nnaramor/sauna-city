@@ -1722,3 +1722,8 @@ button {
 }
 @keyframes lk-word { 0% { opacity: 0; transform: scale(0.5); } 25% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
 .lake-cut.rm .lk-runner, .lake-cut.rm .lk-runner b { animation-duration: 0.01s; }
+
+.load-fail { gap: 14px; text-align: center; padding: 24px; }
+.load-fail .lf-title { font-weight: 900; font-size: 22px; }
+.load-fail .lf-msg { font-size: 13px; opacity: 0.75; max-width: 300px; word-break: break-word; }
+.load-fail .lf-row { display: flex; gap: 12px; }
