@@ -11,8 +11,8 @@ import type { ItemId, OpponentId } from '../src/data/types';
 export const KITS: Record<Exclude<OpponentId, 'brody' | 'rob'>, { loadout: ItemId[]; tiers: Partial<Record<ItemId, number>> }> = {
   devin: { loadout: ['towel', 'ladle'], tiers: { towel: 0, ladle: 1 } },
   sage: { loadout: ['towel', 'ladle'], tiers: { towel: 1, ladle: 1 } },
-  ivan: { loadout: ['towel', 'ladle', 'flipflops'], tiers: { towel: 1, ladle: 1, flipflops: 0 } },
-  estelle: { loadout: ['towel', 'ladle', 'flipflops'], tiers: { towel: 1, ladle: 2, flipflops: 0 } },
+  estelle: { loadout: ['towel', 'ladle', 'flipflops'], tiers: { towel: 1, ladle: 1, flipflops: 0 } },
+  ivan: { loadout: ['towel', 'ladle', 'flipflops'], tiers: { towel: 1, ladle: 2, flipflops: 0 } },
   kumoyama: { loadout: ['towel', 'ladle', 'frond'], tiers: { towel: 1, ladle: 2, frond: 0 } },
   pekka: { loadout: ['towel', 'ladle', 'frond', 'flipflops'], tiers: { towel: 2, ladle: 2, frond: 1, flipflops: 1 } },
 };

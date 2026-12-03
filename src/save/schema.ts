@@ -1,7 +1,8 @@
 import type { ItemId, OpponentId } from '../data/types';
 
 /** Campaign order. Beating one unlocks the next. */
-export const ROSTER: OpponentId[] = ['brody', 'devin', 'sage', 'ivan', 'estelle', 'kumoyama', 'pekka'];
+/** Campaign order: the US Circuit (Brody → Estelle), then the World Circuit (Ivan → the champion). */
+export const ROSTER: OpponentId[] = ['brody', 'devin', 'sage', 'estelle', 'ivan', 'kumoyama', 'pekka'];
 export const ALL_OPPONENTS: OpponentId[] = [...ROSTER, 'rob'];
 export { ITEM_ORDER as ALL_ITEMS } from '../data/items';
 import { ITEM_ORDER as ALL_ITEMS } from '../data/items';
@@ -58,6 +59,8 @@ export interface SaveV1 {
   records: Record<OpponentId, OpponentRecord>;
   totals: { seEarned: number; bouts: number };
   secrets: { robUnlocked: boolean };
+  /** One-time map moments already shown (the spin to Eurasia when the World Circuit opens). */
+  seen: { world: boolean };
   settings: SettingsV1;
   player: Appearance;
   /** False until the player creator has been completed once. */
@@ -91,6 +94,7 @@ export function newSave(now = Date.now()): SaveLatest {
     records,
     totals: { seEarned: 0, bouts: 0 },
     secrets: { robUnlocked: false },
+    seen: { world: false },
     settings: defaultSettings(),
     player: defaultAppearance(),
     created: false,
@@ -150,6 +154,7 @@ export function migrate(raw: unknown): SaveLatest {
     }
   if (isObj(raw.totals)) s.totals = { seEarned: Math.floor(num(raw.totals.seEarned, 0, 0)), bouts: Math.floor(num(raw.totals.bouts, 0, 0)) };
   if (isObj(raw.secrets)) s.secrets = { robUnlocked: bool(raw.secrets.robUnlocked, false) };
+  if (isObj(raw.seen)) s.seen = { world: bool(raw.seen.world, false) };
   if (isObj(raw.settings)) {
     const st = raw.settings;
     s.settings = {
@@ -173,7 +178,7 @@ export function migrate(raw: unknown): SaveLatest {
   }
   // Older saves never saw the creator, so they get it once on their next launch.
   s.created = typeof raw.created === 'boolean' ? raw.created : false;
-  // The roster grows (Sage and Estelle slotted in): anyone after an opponent you've beaten is open.
+  // The roster grows and reorders: anyone after an opponent you've beaten is open.
   for (let i = 0; i + 1 < ROSTER.length; i++) if (s.progress[ROSTER[i]].beaten) s.progress[ROSTER[i + 1]].unlocked = true;
   return s;
 }

@@ -56,3 +56,17 @@ describe('store actions', () => {
     expect(back.loadout).toEqual(store.save.loadout);
   });
 });
+
+describe('world map save fields', () => {
+  it('remembers the World Circuit spin once seen, and defaults it off for older saves', () => {
+    const old = migrate({ version: 1, se: 5 });
+    expect(old.seen.world).toBe(false);
+    const seen = migrate({ version: 1, seen: { world: true } });
+    expect(seen.seen.world).toBe(true);
+  });
+  it('the US Circuit comes first: beating Estelle opens Ivan', () => {
+    const s = migrate({ version: 1, progress: { brody: { beaten: true }, devin: { beaten: true }, sage: { beaten: true }, estelle: { beaten: true } } });
+    expect(s.progress.ivan.unlocked).toBe(true);
+    expect(s.progress.kumoyama.unlocked).toBe(false);
+  });
+});

@@ -237,14 +237,14 @@ export const TUNING = {
       tauntEveryS: [6, 10],
     },
     estelle: {
-      exitRangeGameMin: [17, 21],
+      exitRangeGameMin: [16.2, 20.2],
       concealment: 0.35,
       gapS: [3.0, 5.0],
       gapMul: { cool: 1, warming: 0.9, cooking: 0.84, breaking: 0.78 },
       tauntEveryS: [4.5, 7.5],
     },
     ivan: {
-      exitRangeGameMin: [15, 19],
+      exitRangeGameMin: [16, 20],
       concealment: 0.25,
       gapS: [3.2, 5.2],
       gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
