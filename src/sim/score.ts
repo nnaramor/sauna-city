@@ -18,7 +18,9 @@ export function scoreBout(sim: BoutSim): BoutResult {
   const shivMin = sim.shiverGameS / 60;
   // Time spent lying down only earns a fraction.
   const lieMin = sim.lie.gameS / 60;
-  const timeSE = (gameMin - lieMin * (1 - TUNING.lie.seMul)) * S.perGameMinute * sim.cfg.venue.seMul;
+  // Bench tiers weight the time (higher pays more); on a single-bench venue benchGameT equals gameT.
+  const benchMin = Math.max(0, sim.benchGameT - sim.shiverGameS) / 60;
+  const timeSE = (benchMin - lieMin * (1 - TUNING.lie.seMul)) * S.perGameMinute * sim.cfg.venue.seMul;
   const breakdown: BoutResult['breakdown'] = [];
   const early = outcome === 'win' && sim.earlyExit;
   if (outcome === 'win') {

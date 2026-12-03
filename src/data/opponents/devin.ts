@@ -1,4 +1,5 @@
 import type { OpponentDef } from '../types';
+import { TUNING } from '../../config/tuning';
 
 /**
  * Devin — tech bro at a biohacking studio.
@@ -7,11 +8,7 @@ import type { OpponentDef } from '../types';
 export const DEVIN: OpponentDef = {
   id: 'devin',
   venue: 'biohack',
-  exitRangeGameMin: [12, 15],
-  concealment: 0.1,
-  gapS: [3.4, 5.6],
-  gapMul: { cool: 1, warming: 0.9, cooking: 0.8, breaking: 0.75 },
-  tauntEveryS: [6, 10],
+  ...TUNING.opponents.devin,
   moves: [
     {
       id: 'infrared',

@@ -67,3 +67,31 @@ describe("Pekka's Finnish cycle", () => {
     expect(scoreBout(s).gameS).toBe(s.gameT);
   });
 });
+
+describe('bench tiers (data model)', () => {
+  it('does nothing on single-bench venues', () => {
+    const s = mk();
+    s.send({ type: 'bench', dir: 'up' });
+    s.update(0.1);
+    expect(s.bench.you).toBe('mid');
+    expect(s.benchGameT).toBeCloseTo(s.gameT, 6);
+  });
+  it('higher bench: hotter, faster opponent clock, more SE', () => {
+    const venue = { ...VENUES.smoke, benches: ['low', 'mid', 'high'] as const };
+    const run = (dir?: 'up' | 'down') => {
+      const s = new BoutSim({ opponent: PEKKA, venue, difficulty: 0, seed: 3, loadout: [] });
+      if (dir) s.send({ type: 'bench', dir });
+      for (let i = 0; i < 600; i++) {
+        s['gapT'] = 1e9;
+        s.update(1 / 60);
+      }
+      return s;
+    };
+    const mid = run(), high = run('up'), low = run('down');
+    expect(high.bench.you).toBe('high');
+    expect(low.bench.you).toBe('low');
+    expect(high.heat).toBeGreaterThan(mid.heat);
+    expect(low.heat).toBeLessThan(mid.heat);
+    expect(high.benchGameT).toBeGreaterThan(mid.benchGameT);
+  });
+});

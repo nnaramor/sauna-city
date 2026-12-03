@@ -20,9 +20,14 @@ export const KITS: Record<Exclude<OpponentId, 'brody' | 'rob'>, { loadout: ItemI
 const N = Number((globalThis as any).process.env.BOT_N ?? 160);
 const report: string[] = [];
 
-function run(id: keyof typeof KITS, skill: keyof typeof SKILLS) {
+/** Each opponent's counter item (it softens his signature move). */
+export const COUNTERS: Partial<Record<keyof typeof KITS, ItemId>> = { devin: 'sunglasses', sage: 'noseclip', estelle: 'earplugs', kumoyama: 'cushion', pekka: 'cushion' };
+
+function run(id: keyof typeof KITS, skill: keyof typeof SKILLS, withCounter = false) {
   const opp = OPPONENTS[id]!;
-  const kit = KITS[id];
+  const base = KITS[id];
+  const c = COUNTERS[id];
+  const kit = withCounter && c ? { loadout: [...base.loadout, c], tiers: { ...base.tiers, [c]: 0 } } : base;
   let wins = 0, t = 0, se = 0, sew = 0;
   for (let i = 0; i < N; i++) {
     const r = playBout({ opponent: opp, venue: VENUES[opp.venue], difficulty: 0, seed: i + 1, loadout: kit.loadout, tiers: kit.tiers }, SKILLS[skill], i + 1);
@@ -30,7 +35,7 @@ function run(id: keyof typeof KITS, skill: keyof typeof SKILLS) {
     t += r.realS;
     se += r.se;
   }
-  const line = (`${id.padEnd(9)} ${skill.padEnd(8)} win ${((wins / N) * 100).toFixed(0).padStart(3)}%  avg ${(t / N).toFixed(0)}s  SE/try ${(se / N).toFixed(0)}  SE/win ${(sew / Math.max(1, wins)).toFixed(0)}`);
+  const line = (`${id.padEnd(9)} ${(skill + (withCounter ? '+ctr' : '')).padEnd(12)} win ${((wins / N) * 100).toFixed(0).padStart(3)}%  avg ${(t / N).toFixed(0)}s  SE/try ${(se / N).toFixed(0)}  SE/win ${(sew / Math.max(1, wins)).toFixed(0)}`);
   report.push(line);
   if ((globalThis as any).process.env.BOT_LOG) console.log(line);
   return wins / N;
@@ -47,6 +52,12 @@ describe('balance: campaign', () => {
       expect(g).toBeLessThan(0.85);
       expect(a).toBeGreaterThan(0.05);
     }, 20000);
+    if (COUNTERS[id])
+      it(`${id}: his counter item helps, but doesn't trivialise him`, () => {
+        const g = run(id, 'good', true);
+        run(id, 'average', true);
+        expect(g).toBeLessThan(0.92);
+      }, 20000);
   }
   it('report', () => console.log('\n' + report.join('\n')));
 });

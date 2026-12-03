@@ -1979,3 +1979,107 @@ button {
 }
 .pl-card small { display: block; font-size: 15px; -webkit-text-stroke: 0; color: #2b1a14; text-shadow: none; }
 .pl-card.on { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+/* ---------------------------------------------------------------- you, in the locker and on the result card */
+.bag-row { display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: stretch; }
+.bag-row .slots { grid-template-columns: repeat(2, 1fr); }
+.bag-row .slot { aspect-ratio: 1.3; }
+.bag-row .slot-icon svg { width: 40px; height: 40px; }
+.you-pic {
+  appearance: none; position: relative; padding: 6px 4px 22px; border: 4px solid var(--ink); border-radius: 16px;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 240, 210, 0.95), rgba(255, 200, 140, 0.85));
+  box-shadow: 0 4px 0 var(--ink); display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.you-pic .portrait { width: 100%; }
+.you-pic span {
+  position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); color: var(--gold);
+  font-weight: 900; font-size: 11px; letter-spacing: 2px; padding: 3px 0;
+}
+.res-you { width: 78px; margin: -4px auto 4px; }
+.res-you .portrait { width: 100%; }
+.passout .res-you { transform: rotate(-8deg); }
+
+/* ---------------------------------------------------------------- themed locker rooms, one per venue */
+.locker.theme-biohack {
+  background: linear-gradient(rgba(10, 25, 40, 0.25), rgba(10, 15, 25, 0.78)),
+    repeating-linear-gradient(90deg, #aab6c0 0 3px, #eef3f6 3px 92px, #c7d1d9 92px 96px);
+}
+.locker.theme-biohack::before {
+  -webkit-mask: none; mask: none;
+  background: linear-gradient(transparent calc(68px + var(--safe-t)), rgba(70, 230, 255, 0.9) calc(68px + var(--safe-t)) calc(72px + var(--safe-t)), transparent calc(72px + var(--safe-t)));
+  box-shadow: inset 0 0 40px rgba(70, 230, 255, 0.25);
+}
+.locker.theme-biohack::after { background: linear-gradient(#f4f8fb, #b9c6d0); box-shadow: 0 -6px 18px rgba(70, 230, 255, 0.5); }
+
+.locker.theme-barrel {
+  background: linear-gradient(rgba(30, 20, 10, 0.2), rgba(25, 15, 8, 0.78)),
+    repeating-linear-gradient(0deg, #6e4424 0 3px, #b9804a 3px 34px, #a86f3c 34px 36px);
+}
+.locker.theme-barrel::before {
+  -webkit-mask: none; mask: none;
+  background: radial-gradient(ellipse 60px 90px at 8% 30%, rgba(60, 120, 60, 0.7), transparent 70%),
+    radial-gradient(ellipse 50px 80px at 94% 44%, rgba(60, 120, 60, 0.6), transparent 70%);
+}
+.locker.theme-barrel::after { background: linear-gradient(#9ea39a, #6c716a); }
+
+.locker.theme-banya {
+  background: linear-gradient(rgba(30, 20, 10, 0.2), rgba(25, 15, 8, 0.78)),
+    repeating-linear-gradient(0deg, #6b4a2e 0 5px, #d0a56c 5px 40px, #b88b52 40px 46px);
+}
+.locker.theme-banya::before {
+  -webkit-mask: none; mask: none;
+  /* bundles of birch veniks hanging on the wall */
+  background: radial-gradient(ellipse 22px 44px at 18% 26%, #4f7a38 60%, transparent 62%),
+    radial-gradient(ellipse 22px 44px at 30% 24%, #5b8a40 60%, transparent 62%),
+    radial-gradient(ellipse 22px 44px at 82% 26%, #4f7a38 60%, transparent 62%);
+}
+.locker.theme-banya::after { background: linear-gradient(#e3c08a, #b08250); }
+
+.locker.theme-schvitz {
+  background: linear-gradient(rgba(20, 30, 30, 0.15), rgba(15, 20, 20, 0.75)),
+    repeating-linear-gradient(0deg, #9fb2b0 0 2px, transparent 2px 24px),
+    repeating-linear-gradient(90deg, #9fb2b0 0 2px, #e9efe8 2px 48px);
+}
+.locker.theme-schvitz::before {
+  -webkit-mask: none; mask: none;
+  background: linear-gradient(transparent 42%, #2f5f9e 42% 44%, #e9efe8 44% 45%, #2f5f9e 45% 47%, transparent 47%);
+  opacity: 0.8;
+}
+.locker.theme-schvitz::after { background: linear-gradient(#c7cfcf, #8d9898); }
+
+.locker.theme-sento {
+  background: linear-gradient(rgba(30, 20, 10, 0.2), rgba(25, 15, 8, 0.78)),
+    repeating-linear-gradient(0deg, #5a3a20 0 4px, transparent 4px 64px),
+    repeating-linear-gradient(90deg, #5a3a20 0 4px, #c9a06a 4px 64px);
+}
+.locker.theme-sento::before {
+  -webkit-mask: none; mask: none;
+  /* indigo noren curtain across the top */
+  background: linear-gradient(#22336b calc(110px + var(--safe-t)), transparent calc(110px + var(--safe-t))),
+    repeating-linear-gradient(90deg, transparent 0 calc(33.3% - 3px), #f4efe2 calc(33.3% - 3px) 33.3%);
+  -webkit-mask: linear-gradient(#000 calc(110px + var(--safe-t)), transparent calc(110px + var(--safe-t)));
+  mask: linear-gradient(#000 calc(110px + var(--safe-t)), transparent calc(110px + var(--safe-t)));
+}
+.locker.theme-sento::after { background: linear-gradient(#e0c08c, #a9804e); }
+
+.locker.theme-smoke {
+  background: linear-gradient(rgba(10, 6, 4, 0.3), rgba(10, 6, 4, 0.82)),
+    repeating-linear-gradient(0deg, #1e130c 0 6px, #5a3a24 6px 46px, #4a2f1d 46px 52px);
+}
+.locker.theme-smoke::before {
+  -webkit-mask: none; mask: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.55), transparent 60%);
+}
+.locker.theme-smoke::after { background: linear-gradient(#6a4a30, #3e2a1a); }
+
+.locker.theme-porch {
+  background: linear-gradient(rgba(15, 25, 15, 0.2), rgba(15, 20, 12, 0.78)),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 4px),
+    linear-gradient(#7fa36a, #3f6a3a);
+}
+.locker.theme-porch::before {
+  -webkit-mask: none; mask: none;
+  /* string lights */
+  background: radial-gradient(circle at 20px calc(96px + var(--safe-t)), #ffe08a 5px, rgba(255, 224, 138, 0.35) 9px, transparent 14px) 0 0 / 48px 100% repeat-x;
+}

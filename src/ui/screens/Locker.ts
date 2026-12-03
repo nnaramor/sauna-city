@@ -11,7 +11,7 @@ import { audio } from '../../audio/AudioEngine';
 import { showSettings } from './Settings';
 import { startBout } from './Bout';
 import { showResult, type AfterBout } from './Result';
-import { showCreator } from './Creator';
+import { showCreator, playerPic } from './Creator';
 
 const ui = () => document.getElementById('ui')!;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
@@ -27,7 +27,7 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
   root.innerHTML = '';
   document.getElementById('stage')!.classList.add('dim');
   const el = document.createElement('div');
-  el.className = 'screen locker';
+  el.className = `screen locker theme-${opp.venue}`;
   root.append(el);
   const name = NAMES.opponents[oppId];
 
@@ -76,7 +76,10 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
         </div>
         <div class="bag">
           <div class="bag-title">YOUR BAG <em>${save.loadout.length}/${save.slots}</em></div>
-          <div class="slots">${slots.join('')}</div>
+          <div class="bag-row">
+            <button class="you-pic" id="you" aria-label="Change your look"><span>YOU</span></button>
+            <div class="slots">${slots.join('')}</div>
+          </div>
           <div class="bag-note">${!save.loadout.includes('towel') ? 'No towel: you’ll wipe with your hand (shorter window). ' : ''}${!save.loadout.includes('flipflops') ? 'No flip flops: you’ll lift bare feet (tighter, wobbly).' : ''}</div>
         </div>
       </div>
@@ -88,7 +91,8 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
 
     el.querySelector('#back')!.addEventListener('click', async () => (await import('./Map')).showMap(app));
     el.querySelector('#gear')!.addEventListener('click', () => showSettings(render));
-    el.querySelector('#look')!.addEventListener('click', () => showCreator(() => showLocker(app, oppId)));
+    void playerPic(save.player, 'full').then((pic) => el.querySelector('.you-pic')?.prepend(pic));
+    for (const id of ['#look', '#you']) el.querySelector(id)!.addEventListener('click', () => showCreator(() => showLocker(app, oppId)));
     el.querySelector('#shop')!.addEventListener('click', () => showShop(render));
     el.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) =>
       b.addEventListener('click', () => {

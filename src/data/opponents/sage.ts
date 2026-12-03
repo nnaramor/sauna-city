@@ -1,4 +1,5 @@
 import type { OpponentDef } from '../types';
+import { TUNING } from '../../config/tuning';
 
 /**
  * Sage — barefoot hot-springs regular. Sunny, spaced out, lots of incense.
@@ -7,11 +8,7 @@ import type { OpponentDef } from '../types';
 export const SAGE: OpponentDef = {
   id: 'sage',
   venue: 'barrel',
-  exitRangeGameMin: [14, 18],
-  concealment: 0.18,
-  gapS: [3.4, 5.6],
-  gapMul: { cool: 1, warming: 0.92, cooking: 0.85, breaking: 0.8 },
-  tauntEveryS: [6, 10],
+  ...TUNING.opponents.sage,
   moves: [
     {
       id: 'incense',

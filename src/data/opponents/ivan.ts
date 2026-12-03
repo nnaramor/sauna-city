@@ -1,4 +1,5 @@
 import type { OpponentDef } from '../types';
+import { TUNING } from '../../config/tuning';
 
 /**
  * Ivan — banya master with a birch venik and a felt hat.
@@ -7,11 +8,7 @@ import type { OpponentDef } from '../types';
 export const IVAN: OpponentDef = {
   id: 'ivan',
   venue: 'banya',
-  exitRangeGameMin: [15, 19],
-  concealment: 0.25,
-  gapS: [3.2, 5.2],
-  gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
-  tauntEveryS: [6, 10],
+  ...TUNING.opponents.ivan,
   moves: [
     {
       id: 'whisk',

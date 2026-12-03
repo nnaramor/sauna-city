@@ -1,4 +1,5 @@
 import type { OpponentDef } from '../types';
+import { TUNING } from '../../config/tuning';
 
 /**
  * Estelle — Lower East Side schvitz regular, in the plastic chair she's sat in since 1974.
@@ -7,11 +8,7 @@ import type { OpponentDef } from '../types';
 export const ESTELLE: OpponentDef = {
   id: 'estelle',
   venue: 'schvitz',
-  exitRangeGameMin: [17, 21],
-  concealment: 0.35,
-  gapS: [3.0, 5.0],
-  gapMul: { cool: 1, warming: 0.9, cooking: 0.84, breaking: 0.78 },
-  tauntEveryS: [4.5, 7.5],
+  ...TUNING.opponents.estelle,
   moves: [
     {
       id: 'chatter',

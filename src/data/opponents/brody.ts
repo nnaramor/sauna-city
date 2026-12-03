@@ -1,4 +1,5 @@
 import type { OpponentDef } from '../types';
+import { TUNING } from '../../config/tuning';
 
 /**
  * Brody — the tutorial. Slow, honest tells; short exit times.
@@ -7,11 +8,7 @@ import type { OpponentDef } from '../types';
 export const BRODY: OpponentDef = {
   id: 'brody',
   venue: 'gym',
-  exitRangeGameMin: [10, 13],
-  concealment: 0,
-  gapS: [3.6, 6],
-  gapMul: { cool: 1, warming: 0.92, cooking: 0.82, breaking: 0.75 },
-  tauntEveryS: [6, 10],
+  ...TUNING.opponents.brody,
   moves: [
     {
       id: 'curls',

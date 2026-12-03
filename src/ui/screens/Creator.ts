@@ -7,7 +7,7 @@ const ui = () => document.getElementById('ui')!;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** A DOM picture of the player in a given look: 'full' (3/4 rear, whole body) or 'back' (the bout's view). */
-export function playerPic(look: Appearance, view: 'full' | 'back' = 'full') {
+export function playerPic(look: Appearance, view: 'full' | 'back' = 'full', face = 'open') {
   const bald = look.hair === 'bald';
   const tint = { skin: look.skin, hair: look.hairColor };
   if (view === 'back')
@@ -20,7 +20,7 @@ export function playerPic(look: Appearance, view: 'full' | 'back' = 'full') {
   return portrait('playerFull', {
     crop: [100, 0, 440, 700],
     tint,
-    frames: { hair: look.hair, torso: look.body, towel: look.body === 'f' ? 'wrap' : 'waist', face: 'open' },
+    frames: { hair: look.hair, torso: look.body, towel: look.body === 'f' ? 'wrap' : 'waist', face },
     visible: { hair: !bald, flipflops: true },
   });
 }

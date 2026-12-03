@@ -1,5 +1,5 @@
 import { TUNING } from '../config/tuning';
-import type { Effect, HeatState, ItemId, MoveDef, OpponentDef, Side, VenueDef } from '../data/types';
+import type { BenchTier, Effect, HeatState, ItemId, MoveDef, OpponentDef, Side, VenueDef } from '../data/types';
 import { Rng, clamp, lerp } from './rng';
 import { itemMods, type ItemMods } from '../data/items';
 
@@ -14,6 +14,8 @@ export interface BoutConfig {
   loadout: ItemId[];
   /** Owned tier per item (default 0 for anything equipped). */
   tiers?: Partial<Record<ItemId, number>>;
+  /** Starting bench tier (default 'mid'). */
+  bench?: BenchTier;
 }
 
 export type Command =
@@ -26,6 +28,7 @@ export type Command =
   | { type: 'frond'; at: 'self' | 'him' }
   | { type: 'yoga' }
   | { type: 'hourglass' }
+  | { type: 'bench'; dir: 'up' | 'down' }
   | { type: 'lie' }
   | { type: 'door' }
   | { type: 'switch' }
@@ -120,6 +123,7 @@ export type SimEvent =
   | { type: 'plungeOut'; who: 'you' | 'him'; s: number }
   | { type: 'shiver'; on: boolean }
   | { type: 'round'; round: number }
+  | { type: 'bench'; you: BenchTier; him: BenchTier }
   | { type: 'end'; outcome: Outcome };
 
 export interface BoutStats {
@@ -144,6 +148,9 @@ export class BoutSim {
   roundGameT = 0;
   /** The ice hole between rounds. */
   plunge = { t: 0, youIn: true, youS: 0, hisS: 0, himIn: true, shiverS: 0, restT: 0 };
+  /** Bench tiers: where you sit, where he sits, and SE-weighted game time (time × bench seMul). */
+  bench: { you: BenchTier; him: BenchTier; moveS: number } = { you: 'mid', him: 'mid', moveS: 0 };
+  benchGameT = 0;
   /** Game seconds of SE time lost to shivering, and shivering wobble still to come. */
   shiverGameS = 0;
   wobbleS = 0;
@@ -237,6 +244,8 @@ export class BoutSim {
       this.heatDiffMul = TUNING.titleDefense.heatMul;
     }
     this.rounds = cfg.opponent.rounds?.exitRangeGameMin.length ?? 1;
+    const b0 = cfg.bench ?? 'mid';
+    this.bench = { you: b0, him: 'mid', moveS: 0 };
     this.drawnExitGameS = this.drawExit(1);
     this.cdMax = {
       ladle: this.mod('ladle')?.cooldownS ?? T.moves.ladle.cooldownS,
@@ -248,7 +257,7 @@ export class BoutSim {
     this.gapT = this.rng.range(2.5, 4); // first move comes a little early so you meet him
     this.tauntT = 1.2;
     const hz = cfg.venue.hazards;
-    const first = (r?: [number, number]) => (r ? this.rng.range(r[0], r[1]) : Infinity);
+    const first = (r?: readonly [number, number]) => (r ? this.rng.range(r[0], r[1]) : Infinity);
     this.nextSpawn = {
       sweat: first(hz.sweatEveryS) * 0.6,
       fungus: first(hz.fungusEveryS) * 0.8,
@@ -352,8 +361,11 @@ export class BoutSim {
   step(dt: number) {
     this.t += dt;
     if (this.phase !== 'sauna') return this.stepPlunge(dt);
-    this.gameT += dt * this.cfg.venue.timeScale;
-    this.roundGameT += dt * this.cfg.venue.timeScale;
+    const ts = this.cfg.venue.timeScale;
+    this.gameT += dt * ts;
+    this.benchGameT += dt * ts * T.bench[this.bench.you].seMul;
+    this.roundGameT += dt * ts * T.bench[this.bench.him].oppMul;
+    this.bench.moveS = Math.max(0, this.bench.moveS - dt);
     this.wobbleS = Math.max(0, this.wobbleS - dt);
 
     for (const c of this.cmds.splice(0)) this.handle(c);
@@ -495,8 +507,10 @@ export class BoutSim {
     const offMul = 1 + (P.offCenterMaxMul - 1) * offK;
     let rate = this.cfg.venue.baseHeatRate * this.heatDiffMul * (1 + this.roomBoost * P.roomBoostHeatMul) * offMul;
     rate *= this.hotMul;
+    rate *= T.bench[this.bench.you].heatMul;
     if (this.lie.on) rate *= T.lie.heatMul;
-    rate *= 1 + this.bubbles.length * T.chatter.heatPerBubble;
+    // Earplugs: fewer bubbles (softenEffect) and the ones that get through bother you less.
+    rate *= 1 + this.bubbles.length * T.chatter.heatPerBubble * (this.has('earplugs') ? T.gear.counterMul : 1);
     if (this.yoga.on) rate *= this.yoga.inSync ? (this.mod('yoga')?.syncedMul ?? 0.3) : T.yoga.offSyncMul;
     this.heat = Math.min(100, this.heat + rate * dt);
   }
@@ -906,6 +920,18 @@ export class BoutSim {
     this.emit({ type: 'round', round: this.round });
   }
 
+  /** Move up or down a bench tier, if the venue has one there. */
+  private doBench(dir: 'up' | 'down') {
+    const tiers = this.cfg.venue.benches;
+    if (!tiers || this.bench.moveS > 0 || this.yoga.on || this.lie.on) return;
+    const order: BenchTier[] = ['low', 'mid', 'high'];
+    const to = order[order.indexOf(this.bench.you) + (dir === 'up' ? 1 : -1)];
+    if (!to || !tiers.includes(to)) return;
+    this.bench.you = to;
+    this.bench.moveS = T.bench.moveS;
+    this.emit({ type: 'bench', you: to, him: this.bench.him });
+  }
+
   // ------------------------------------------------------------- commands
   private handle(c: Command, late = false) {
     if (this.ended) return;
@@ -921,6 +947,8 @@ export class BoutSim {
     }
     if (this.stunS > 0) return;
     if (c.type === 'shush') return this.doShush(c.id);
+    if (c.type === 'bench') return this.doBench(c.dir);
+    if (this.bench.moveS > 0) return; // mid-climb
     // Incense haze: everything you do lands a beat late.
     if (!late && this.hazeS > 0 && c.type !== 'lie') {
       this.delayed.push({ cmd: c, at: this.t + this.hazeLagMs / 1000 });

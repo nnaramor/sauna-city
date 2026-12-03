@@ -1,3 +1,4 @@
+import { TUNING } from '../src/config/tuning';
 import { describe, expect, it } from 'vitest';
 import { BoutSim, type BoutConfig } from '../src/sim/BoutSim';
 import { BRODY } from '../src/data/opponents/brody';
@@ -138,7 +139,7 @@ describe('items', () => {
     expect(l.lizardHere).toBe(false);
     expect(l.talismanMul).toBe(1);
   });
-  it('a counter item halves the signature attack', () => {
+  it('a counter item softens the signature attack by TUNING.gear.counterMul', () => {
     const hit = (loadout: ItemId[]) => {
       const sim = new BoutSim({ opponent: DEVIN, venue: VENUES.biohack, difficulty: 0, seed: 3, loadout });
       const ir = DEVIN.moves.find((m) => m.id === 'infrared')!;
@@ -148,7 +149,7 @@ describe('items', () => {
     const bare = hit([]);
     const shades = hit(['sunglasses']);
     expect(bare).toBeGreaterThan(1);
-    expect(shades - 1).toBeCloseTo((bare - 1) / 2);
+    expect(shades - 1).toBeCloseTo((bare - 1) * TUNING.gear.counterMul);
   });
   it('title defense keeps him in longer', () => {
     let a = 0, b = 0;

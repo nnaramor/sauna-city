@@ -7,6 +7,7 @@ import type { Applied } from '../../save/store';
 import { save } from '../../save/store';
 import { ICONS } from '../icons';
 import { settings } from '../settings';
+import { playerPic } from './Creator';
 
 export interface AfterBout {
   result: BoutResult;
@@ -37,6 +38,7 @@ export function showResult(app: Application, oppId: OpponentId, a: AfterBout, re
     m.className = `modal result ${r.outcome}`;
     m.innerHTML = `
       <div class="card result-card scroll">
+        <div class="res-you"></div>
         <div class="res-badge">${r.outcome === 'win' ? (a.titleDefense ? 'TITLE DEFENDED' : 'WIN') : r.outcome === 'passout' ? 'PASSED OUT' : 'WALKED OUT'}</div>
         <h2>${title}</h2>
         <p class="res-sub">${sub}</p>
@@ -54,6 +56,8 @@ export function showResult(app: Application, oppId: OpponentId, a: AfterBout, re
         </div>
       </div>`;
     ui.append(m);
+    const face = r.outcome === 'win' ? 'open' : r.outcome === 'passout' ? 'ko' : 'squint';
+    void playerPic(save.player, 'full', face).then((pic) => m.querySelector('.res-you')?.append(pic));
     // Count the balance up.
     const c = m.querySelector('.count') as HTMLElement;
     const from = save.se - r.se;

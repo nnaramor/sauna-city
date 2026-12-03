@@ -1,4 +1,5 @@
 import type { OpponentDef } from '../types';
+import { TUNING } from '../../config/tuning';
 
 /**
  * Kumoyama — sumo wrestler and bathhouse regular.
@@ -7,11 +8,7 @@ import type { OpponentDef } from '../types';
 export const KUMOYAMA: OpponentDef = {
   id: 'kumoyama',
   venue: 'sento',
-  exitRangeGameMin: [18, 22],
-  concealment: 0.4,
-  gapS: [3.4, 5.6],
-  gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
-  tauntEveryS: [8, 13],
+  ...TUNING.opponents.kumoyama,
   moves: [
     {
       id: 'stomp',
@@ -25,9 +22,9 @@ export const KUMOYAMA: OpponentDef = {
       perfectFrac: 0.4,
       kicks: [
         { atMs: 120, dir: 'aim', force: 0.95 },
-        { atMs: 750, dir: 'away', force: 0.7 },
+        { atMs: 750, dir: 'away', force: 0.6 },
       ],
-      balanceHitAt: 0.8,
+      balanceHitAt: 0.85,
       onHit: { heat: 5 },
       weights: { cool: 3, warming: 3, cooking: 2, breaking: 2 },
       harder: [{}, { windupMs: 1200 }],

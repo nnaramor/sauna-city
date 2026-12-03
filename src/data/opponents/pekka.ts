@@ -1,4 +1,5 @@
 import type { OpponentDef } from '../types';
+import { TUNING } from '../../config/tuning';
 
 /**
  * Pekka — the Finnish final boss. Goofy and relentless. (Name is a placeholder: config/names.ts.)
@@ -7,13 +8,7 @@ import type { OpponentDef } from '../types';
 export const PEKKA: OpponentDef = {
   id: 'pekka',
   venue: 'smoke',
-  exitRangeGameMin: [25, 30],
-  // Three rounds of sauna → ice hole → rest. Each round has its own hidden exit; your Heat carries over.
-  rounds: { exitRangeGameMin: [[17, 20], [18, 22], [20, 24]], plungeS: [5, 13] },
-  concealment: 0.5,
-  gapS: [2.9, 4.8],
-  gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
-  tauntEveryS: [7, 12],
+  ...TUNING.opponents.pekka,
   moves: [
     {
       id: 'bigLoyly',

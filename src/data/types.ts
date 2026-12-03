@@ -1,4 +1,6 @@
 export type Side = 'L' | 'R';
+/** Bench tiers (a later venue): higher is hotter for both of you and pays more. */
+export type BenchTier = 'low' | 'mid' | 'high';
 export type HeatState = 'cool' | 'warming' | 'cooking' | 'breaking';
 export type OpponentId = 'brody' | 'devin' | 'sage' | 'ivan' | 'estelle' | 'kumoyama' | 'pekka' | 'rob';
 export type VenueId = 'gym' | 'biohack' | 'barrel' | 'banya' | 'schvitz' | 'sento' | 'smoke' | 'porch';
@@ -75,7 +77,7 @@ export interface MoveDef {
   callout?: string[];
   /** Sound cue id played at windup. */
   cue: string;
-  /** The counter item that roughly halves this move's effect. */
+  /** The counter item that softens this move's effect (by TUNING.gear.counterMul). */
   counteredBy?: ItemId;
   /** Signature move: a close-up cut-in panel pops in at windup. */
   cutIn?: { label: string; face?: Record<string, string>; show?: string[] };
@@ -84,15 +86,15 @@ export interface MoveDef {
 export interface OpponentDef {
   id: OpponentId;
   venue: VenueId;
-  exitRangeGameMin: [number, number];
+  exitRangeGameMin: readonly [number, number];
   /** 0..1, how late tells appear. */
   concealment: number;
   /** Real seconds between moves, before state scaling. */
-  gapS: [number, number];
+  gapS: readonly [number, number];
   gapMul: Record<HeatState, number>;
   moves: MoveDef[];
   taunts: Record<HeatState, string[]>;
-  tauntEveryS: [number, number];
+  tauntEveryS: readonly [number, number];
   lines: { win: string[]; passout: string[]; walkout: string[]; hourglass?: string[]; chatter?: string[] };
   /**
    * First-meeting staging (difficulty 0 only): introduce one thing at a time.
@@ -113,7 +115,7 @@ export interface OpponentDef {
    * Multi-round bout (Pekka only): one exit range per round, with a cold plunge and a rest between.
    * His plunge time is the tell: the longer he stays in the ice, the longer he'll last next round.
    */
-  rounds?: { exitRangeGameMin: Array<[number, number]>; plungeS: [number, number] };
+  rounds?: { readonly exitRangeGameMin: ReadonlyArray<readonly [number, number]>; readonly plungeS: readonly [number, number] };
 }
 
 export interface VenueDef {
@@ -127,13 +129,15 @@ export interface VenueDef {
   roomTemp: number;
   steamDensity: number;
   hazards: {
-    sweatEveryS: [number, number];
-    fungusEveryS: [number, number];
+    sweatEveryS: readonly [number, number];
+    fungusEveryS: readonly [number, number];
     /** Room hazards; leave out for none at this venue. */
-    fartEveryS?: [number, number];
-    lightsEveryS?: [number, number];
-    doorEveryS?: [number, number];
+    fartEveryS?: readonly [number, number];
+    lightsEveryS?: readonly [number, number];
+    doorEveryS?: readonly [number, number];
   };
   /** Tutorial venues never stack a hazard on top of an attack. */
   allowOverlap: boolean;
+  /** Bench tiers you can move between mid-bout. Absent = one bench ('mid'), as in every venue so far. */
+  benches?: readonly BenchTier[];
 }

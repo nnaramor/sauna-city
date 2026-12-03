@@ -161,7 +161,7 @@ export const TUNING = {
     /** The lizard bolts at this Heat (and takes his bonus with him). */
     lizardFleeHeat: 72,
     /** Counter items scale the countered move's effect by this. */
-    counterMul: 0.5,
+    counterMul: 0.65,
   },
 
   /** Rematch ("title defense") adjustments. */
@@ -187,6 +187,18 @@ export const TUNING = {
     restCoolPerS: 0.8,
   },
 
+  /**
+   * Bench tiers (data model only for now: no venue offers more than one bench yet).
+   * heatMul: your Heat rate. oppMul: how fast his exit clock runs. seMul: SE for time spent there.
+   */
+  bench: {
+    low: { heatMul: 0.8, oppMul: 0.85, seMul: 0.85 },
+    mid: { heatMul: 1, oppMul: 1, seMul: 1 },
+    high: { heatMul: 1.25, oppMul: 1.2, seMul: 1.35 },
+    /** Climbing or stepping down takes this long (no reactions meanwhile). */
+    moveS: 0.8,
+  },
+
   titleDefense: {
     exitMul: 1.15,
     concealAdd: 0.1,
@@ -202,6 +214,125 @@ export const TUNING = {
     earlyExitFrac: 0.15,
     /** Revealed-heat thresholds for taunt / behaviour states. */
     states: { warming: 0.35, cooking: 0.6, breaking: 0.85 },
+  },
+
+  /**
+   * Per-opponent balance: hidden exit time (game minutes), how late his tells show (0..1),
+   * real seconds between moves and how that shrinks as he heats up, and taunt spacing.
+   * Move timings (windup / strike / recover windows) are next to each move in data/opponents/.
+   */
+  opponents: {
+    brody: {
+      exitRangeGameMin: [10, 13],
+      concealment: 0,
+      gapS: [3.6, 6],
+      gapMul: { cool: 1, warming: 0.92, cooking: 0.82, breaking: 0.75 },
+      tauntEveryS: [6, 10],
+    },
+    devin: {
+      exitRangeGameMin: [13, 16.5],
+      concealment: 0.1,
+      gapS: [3.4, 5.6],
+      gapMul: { cool: 1, warming: 0.9, cooking: 0.8, breaking: 0.75 },
+      tauntEveryS: [6, 10],
+    },
+    estelle: {
+      exitRangeGameMin: [17, 21],
+      concealment: 0.35,
+      gapS: [3.0, 5.0],
+      gapMul: { cool: 1, warming: 0.9, cooking: 0.84, breaking: 0.78 },
+      tauntEveryS: [4.5, 7.5],
+    },
+    ivan: {
+      exitRangeGameMin: [15, 19],
+      concealment: 0.25,
+      gapS: [3.2, 5.2],
+      gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
+      tauntEveryS: [6, 10],
+    },
+    kumoyama: {
+      exitRangeGameMin: [20.5, 23.5],
+      concealment: 0.4,
+      gapS: [3.4, 5.6],
+      gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
+      tauntEveryS: [8, 13],
+    },
+    pekka: {
+      exitRangeGameMin: [25, 30], // not used while `rounds` is set
+      // Three rounds of sauna → ice hole → rest. Each round has its own hidden exit; your Heat carries over.
+      rounds: { exitRangeGameMin: [[17.5, 20.5], [18.5, 22.5], [20, 24]], plungeS: [5, 13] },
+      concealment: 0.5,
+      gapS: [2.9, 4.8],
+      gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
+      tauntEveryS: [7, 12],
+    },
+    sage: {
+      exitRangeGameMin: [14, 18],
+      concealment: 0.18,
+      gapS: [3.4, 5.6],
+      gapMul: { cool: 1, warming: 0.92, cooking: 0.85, breaking: 0.8 },
+      tauntEveryS: [6, 10],
+    },
+  },
+
+  /** Per-venue balance: your Heat %/real second at rest, game seconds per real second, SE multiplier, hazard timing. */
+  venues: {
+    gym: {
+      baseHeatRate: 0.45,
+      timeScale: 6,
+      seMul: 1.0,
+      hazards: { sweatEveryS: [8, 13], fungusEveryS: [15, 22], fartEveryS: [30, 45], lightsEveryS: [35, 55], doorEveryS: [40, 60] },
+      allowOverlap: false,
+    },
+    biohack: {
+      baseHeatRate: 0.43,
+      timeScale: 6,
+      seMul: 1.3,
+      hazards: { sweatEveryS: [6, 10], fungusEveryS: [11, 17], fartEveryS: [40, 60], lightsEveryS: [28, 42], doorEveryS: [45, 70] },
+      allowOverlap: false,
+    },
+    barrel: {
+      baseHeatRate: 0.4,
+      timeScale: 7,
+      seMul: 1.45,
+      hazards: { sweatEveryS: [6, 10], fungusEveryS: [10, 16], fartEveryS: [28, 42], lightsEveryS: [60, 90], doorEveryS: [35, 55] },
+      allowOverlap: true,
+    },
+    banya: {
+      baseHeatRate: 0.37,
+      timeScale: 7.5,
+      seMul: 1.6,
+      hazards: { sweatEveryS: [5, 9], fungusEveryS: [10, 15], fartEveryS: [30, 45], lightsEveryS: [50, 80], doorEveryS: [35, 55] },
+      allowOverlap: true,
+    },
+    schvitz: {
+      baseHeatRate: 0.45,
+      timeScale: 7.8,
+      seMul: 1.75,
+      hazards: { sweatEveryS: [5, 8], fungusEveryS: [9, 14], fartEveryS: [35, 50], lightsEveryS: [40, 60], doorEveryS: [30, 45] },
+      allowOverlap: true,
+    },
+    sento: {
+      baseHeatRate: 0.52,
+      timeScale: 8,
+      seMul: 1.9,
+      hazards: { sweatEveryS: [5, 8], fungusEveryS: [9, 14], fartEveryS: [35, 50], lightsEveryS: [45, 70], doorEveryS: [40, 60] },
+      allowOverlap: true,
+    },
+    smoke: {
+      baseHeatRate: 0.7,
+      timeScale: 9,
+      seMul: 2.5,
+      hazards: { sweatEveryS: [4, 7], fungusEveryS: [8, 12], fartEveryS: [30, 45], doorEveryS: [30, 50] },
+      allowOverlap: true,
+    },
+    porch: {
+      baseHeatRate: 0.3,
+      timeScale: 12,
+      seMul: 3.0,
+      hazards: { sweatEveryS: [5, 9], fungusEveryS: [9, 14] },
+      allowOverlap: true,
+    },
   },
 
   se: {

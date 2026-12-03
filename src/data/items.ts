@@ -133,28 +133,28 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     kind: 'counter',
     counters: 'devin',
     without: '',
-    tiers: [{ name: 'Sunglasses', cost: 150, blurb: 'Devin’s infrared blast only does about half as much.', mods: {} }],
+    tiers: [{ name: 'Sunglasses', cost: 150, blurb: 'Devin’s infrared blast does about a third less.', mods: {} }],
   },
   noseclip: {
     id: 'noseclip',
     kind: 'counter',
     counters: 'sage',
     without: '',
-    tiers: [{ name: 'Nose Clip', cost: 170, blurb: 'Sage’s incense haze lags you about half as much.', mods: {} }],
+    tiers: [{ name: 'Nose Clip', cost: 170, blurb: 'Sage’s incense haze lags you about a third less.', mods: {} }],
   },
   earplugs: {
     id: 'earplugs',
     kind: 'counter',
     counters: 'estelle',
     without: '',
-    tiers: [{ name: 'Earplugs', cost: 190, blurb: 'Estelle’s chatter piles up about half as fast.', mods: {} }],
+    tiers: [{ name: 'Earplugs', cost: 190, blurb: 'Estelle’s chatter piles up slower and bothers you less.', mods: {} }],
   },
   cushion: {
     id: 'cushion',
     kind: 'counter',
     counters: 'kumoyama',
     without: '',
-    tiers: [{ name: 'Bench Cushion', cost: 220, blurb: 'Kumoyama’s stomp shakes you about half as hard.', mods: {} }],
+    tiers: [{ name: 'Bench Cushion', cost: 220, blurb: 'Kumoyama’s stomp shakes you about a third less.', mods: {} }],
   },
 };
 
