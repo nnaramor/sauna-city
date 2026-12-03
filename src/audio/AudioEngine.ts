@@ -110,6 +110,53 @@ class AudioEngine {
     o.stop(at + (opts.a ?? 0.005) + opts.dur + 0.05);
   }
 
+  // ------------------------------------------------------------------ phase 4 cues
+  /** Low hum (Ivan when he's hurting). */
+  hum(dur = 1.2) {
+    if (!this.ok()) return;
+    for (const [f, g] of [[130, 0.12], [196, 0.06]] as const) this.tone({ type: 'triangle', f, f2: f * 0.97, dur, gain: g, a: 0.15 });
+  }
+  /** A long breath in (rising) or out (falling). */
+  breath(inhale: boolean, dur = 1.8) {
+    if (!this.ok()) return;
+    this.noiseHit({ type: 'bandpass', f: inhale ? 500 : 1400, f2: inhale ? 1400 : 400, dur, gain: 0.22, a: dur * 0.5, q: 0.8 });
+  }
+  /** Heavy stomp on the bench. */
+  stomp() {
+    if (!this.ok()) return;
+    this.tone({ type: 'sine', f: 90, f2: 38, dur: 0.4, gain: 0.7 });
+    this.noiseHit({ type: 'lowpass', f: 400, dur: 0.25, gain: 0.4, brown: true });
+    setTimeout(() => this.creak(0.8), 120);
+  }
+  /** Small temple bell (totonou). */
+  bell() {
+    if (!this.ok()) return;
+    this.tone({ type: 'sine', f: 880, dur: 2.2, gain: 0.18, a: 0.005 });
+    this.tone({ type: 'sine', f: 2210, dur: 1.2, gain: 0.06 });
+  }
+  /** Mister spray. */
+  spray() {
+    if (!this.ok()) return;
+    for (let i = 0; i < 3; i++) this.noiseHit({ at: this.t + i * 0.09, type: 'highpass', f: 4000, dur: 0.07, gain: 0.3 });
+  }
+  /** Phone taps / ring chime. */
+  chime() {
+    if (!this.ok()) return;
+    this.tone({ type: 'sine', f: 1320, dur: 0.25, gain: 0.12 });
+    this.tone({ at: this.t + 0.12, type: 'sine', f: 1760, dur: 0.35, gain: 0.1 });
+  }
+  /** Stove door, log, crackle. */
+  stoke() {
+    if (!this.ok()) return;
+    this.thud();
+    for (let i = 0; i < 14; i++) this.noiseHit({ at: this.t + 0.1 + Math.random() * 1.2, type: 'bandpass', f: 1500 + Math.random() * 2500, dur: 0.02, gain: 0.3, q: 5 });
+  }
+  /** Leafy swish (venik) or palm slap. */
+  swat(leafy = true) {
+    if (!this.ok()) return;
+    this.noiseHit({ type: 'bandpass', f: leafy ? 2200 : 900, f2: leafy ? 900 : 400, dur: leafy ? 0.18 : 0.1, gain: 0.45, q: leafy ? 0.8 : 2 });
+  }
+
   // ------------------------------------------------------------------ cues
   /** Water on the stones. */
   hiss(big = false) {

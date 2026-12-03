@@ -9,7 +9,9 @@ import { Book } from './lib.mjs';
 import { brody } from './brody.mjs';
 import { player } from './player.mjs';
 import { gym } from './gym.mjs';
-import { fx } from './fx.mjs';
+import { fx, fx4 } from './fx.mjs';
+import { devin, ivan, kumoyama, pekka } from './opponents.mjs';
+import { biohack, banya, sento, smoke } from './venues.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../../public/assets');
 const book = new Book();
@@ -17,6 +19,15 @@ brody(book);
 player(book);
 gym(book);
 fx(book);
+fx4(book);
+devin(book);
+ivan(book);
+kumoyama(book);
+pekka(book);
+biohack(book);
+banya(book);
+sento(book);
+smoke(book);
 
 for (const [rel, svg] of book.files) {
   const p = join(root, rel);

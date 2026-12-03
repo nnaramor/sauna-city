@@ -15,7 +15,7 @@ export const KITS: Record<Exclude<OpponentId, 'brody' | 'rob'>, { loadout: ItemI
   pekka: { loadout: ['towel', 'ladle', 'frond', 'flipflops'], tiers: { towel: 2, ladle: 2, frond: 1, flipflops: 1 } },
 };
 
-const N = Number(process.env.BOT_N ?? 160);
+const N = Number((globalThis as any).process.env.BOT_N ?? 160);
 const report: string[] = [];
 
 function run(id: keyof typeof KITS, skill: keyof typeof SKILLS) {
@@ -30,7 +30,7 @@ function run(id: keyof typeof KITS, skill: keyof typeof SKILLS) {
   }
   const line = (`${id.padEnd(9)} ${skill.padEnd(8)} win ${((wins / N) * 100).toFixed(0).padStart(3)}%  avg ${(t / N).toFixed(0)}s  SE/try ${(se / N).toFixed(0)}  SE/win ${(sew / Math.max(1, wins)).toFixed(0)}`);
   report.push(line);
-  if (process.env.BOT_LOG) console.log(line);
+  if ((globalThis as any).process.env.BOT_LOG) console.log(line);
   return wins / N;
 }
 

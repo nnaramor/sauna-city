@@ -53,3 +53,10 @@ export function fx(book) {
     `<path d="M20 54 L 20 10 L 52 4 L 52 46" stroke="${INK}" stroke-width="6" fill="none" stroke-linejoin="round"/><ellipse cx="14" cy="56" rx="12" ry="9" fill="#5fb0ff" stroke="${INK}" stroke-width="4"/><ellipse cx="46" cy="48" rx="12" ry="9" fill="#5fb0ff" stroke="${INK}" stroke-width="4"/>`,
   );
 }
+
+// Phase 4 projectiles
+export function fx4(book) {
+  book.fx('leaf', [-60, -40, 120, 80], `<ellipse cx="0" cy="0" rx="46" ry="24" fill="#79c25a" stroke="#2b1a14" stroke-width="5"/><path d="M-40 0 L 40 0" stroke="#2f7a2c" stroke-width="4"/><path d="M-10 0 L 0 -16 M10 0 L 20 -14 M-10 0 L 0 16 M10 0 L 20 14" stroke="#2f7a2c" stroke-width="3"/>`);
+  book.fx('palm', [-70, -80, 140, 160], `<path d="M-40 60 L -44 -10 C -46 -40, -30 -46, -24 -20 L -22 -50 C -20 -74, 0 -74, 0 -50 L 2 -56 C 4 -78, 24 -76, 24 -52 L 26 -40 C 30 -62, 48 -58, 46 -34 L 44 20 C 50 6, 66 10, 60 28 L 40 64 Z" fill="#f3c39a" stroke="#2b1a14" stroke-width="6" stroke-linejoin="round"/>`);
+  book.fx('spray', [-50, -50, 100, 100], Array.from({ length: 14 }, (_, i) => { const a = i * 2.4, r = 10 + (i * 7) % 36; return `<circle cx="${(Math.cos(a) * r).toFixed(0)}" cy="${(Math.sin(a) * r).toFixed(0)}" r="${4 + (i % 3) * 2}" fill="#9fe7ff" stroke="#2b1a14" stroke-width="2"/>`; }).join(''));
+}

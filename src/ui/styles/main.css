@@ -1609,3 +1609,116 @@ button {
 .hud.hidden {
   opacity: 0;
 }
+
+/* ---- Phase 4: sit-still meter, hot tint, lake ending ---- */
+.still-meter {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  width: 220px;
+  text-align: center;
+  pointer-events: none;
+  font: 800 15px/1 var(--font);
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-shadow: 0 2px 0 #0008;
+  animation: still-in 0.25s ease-out;
+}
+.still-meter i {
+  display: block;
+  margin-top: 8px;
+  height: 10px;
+  border-radius: 6px;
+  background: #0007;
+  border: 2px solid #fff9;
+  overflow: hidden;
+}
+.still-meter b {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #7fe0a8;
+  transition: width 0.08s linear, background 0.15s;
+}
+.still-meter.danger b { background: #ffb347; }
+.still-meter.broke b { background: #ff5a4a; width: 100% !important; }
+.still-meter.broke span { color: #ff8a7a; }
+.still-meter.gone { opacity: 0; transition: opacity 0.3s; }
+@keyframes still-in { from { opacity: 0; transform: translateX(-50%) scale(0.8); } }
+
+.hud::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(255, 70, 30, 0.38) 100%);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.hud.hot::after { opacity: 1; animation: hot-pulse 1.4s ease-in-out infinite; }
+@keyframes hot-pulse { 50% { opacity: 0.6; } }
+
+.lake-cut {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  animation: lk-in 0.4s ease-out;
+}
+.lake-cut.gone { opacity: 0; transition: opacity 0.6s; }
+@keyframes lk-in { from { opacity: 0; } }
+.lk-sky { position: absolute; inset: 0 0 45% 0; background: linear-gradient(#f6b98a, #c9d6ea 70%); }
+.lk-trees {
+  position: absolute; left: 0; right: 0; top: 40%; height: 15%;
+  background: repeating-linear-gradient(90deg, #2f4a3a 0 18px, #3b5a46 18px 30px);
+  clip-path: polygon(0 100%, 0 40%, 4% 0, 8% 40%, 12% 10%, 17% 45%, 22% 5%, 27% 40%, 33% 15%, 38% 45%, 44% 0, 50% 40%, 56% 12%, 61% 45%, 67% 5%, 72% 40%, 78% 15%, 84% 45%, 90% 0, 95% 40%, 100% 20%, 100% 100%);
+}
+.lk-ice { position: absolute; left: 0; right: 0; bottom: 0; top: 55%; background: linear-gradient(#e9f2fa, #cfe0ee); }
+.lk-hole {
+  position: absolute; left: 62%; top: 30%; width: 34%; height: 18%;
+  border-radius: 50%; background: radial-gradient(#1c4a6e, #2d6a92 70%, #9cc3dd 72%);
+}
+.lk-sauna {
+  position: absolute; left: -4%; top: 38%; width: 38%; height: 26%;
+  background: #4a2e1e; border-top: 10px solid #2b1a10;
+  clip-path: polygon(0 25%, 50% 0, 100% 25%, 100% 100%, 0 100%);
+}
+.lk-sauna i { position: absolute; right: 16%; bottom: 0; width: 22%; height: 55%; background: #1a0f08; }
+.lk-dock { position: absolute; left: 20%; right: 34%; top: 64%; height: 3%; background: #8a6a48; border-bottom: 4px solid #5e4630; }
+.lk-runner {
+  position: absolute; left: 22%; top: 50%; width: 52px; height: 90px;
+  animation: lk-run 2s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+.lk-runner b {
+  position: absolute; inset: 0; border-radius: 26px 26px 12px 12px;
+  background: radial-gradient(circle at 50% 18%, #f2c7a5 0 22%, transparent 23%), linear-gradient(transparent 52%, #fff 52% 70%, #f2b48f 70%);
+  animation: lk-bob 0.22s ease-in-out infinite alternate;
+}
+.lk-pekka b {
+  background: radial-gradient(circle at 50% 10%, #c9a26a 0 16%, transparent 17%), radial-gradient(circle at 50% 22%, #f0c09a 0 22%, transparent 23%), linear-gradient(transparent 52%, #fff 52% 70%, #f0b28a 70%);
+}
+.lk-you { animation-delay: 0.35s; left: 16%; }
+@keyframes lk-run {
+  0% { transform: translate(0, 0) rotate(0); }
+  62% { transform: translate(40vw, 0) rotate(4deg); }
+  80% { transform: translate(56vw, -18vh) rotate(90deg); }
+  100% { transform: translate(62vw, 6vh) rotate(170deg) scale(0.6); opacity: 0; }
+}
+@keyframes lk-bob { to { transform: translateY(-8px); } }
+.lk-splash {
+  position: absolute; left: 70%; top: 58%; width: 80px; height: 40px; margin-left: -40px;
+  border-radius: 50%; border: 6px solid #fff; opacity: 0;
+  animation: lk-splash 0.9s ease-out forwards 2.05s;
+}
+.lk-splash.s2 { animation-delay: 2.35s; left: 76%; }
+@keyframes lk-splash { 0% { opacity: 1; transform: scale(0.2); } 100% { opacity: 0; transform: scale(2.6); } }
+.lk-word {
+  position: absolute; left: 0; right: 0; top: 22%; text-align: center;
+  font: 900 54px/1 var(--font); color: #fff; letter-spacing: 0.06em;
+  text-shadow: 0 4px 0 #1c4a6e; opacity: 0;
+  animation: lk-word 1.6s ease-out forwards 2.2s;
+}
+@keyframes lk-word { 0% { opacity: 0; transform: scale(0.5); } 25% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+.lake-cut.rm .lk-runner, .lake-cut.rm .lk-runner b { animation-duration: 0.01s; }

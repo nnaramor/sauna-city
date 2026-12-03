@@ -4,7 +4,8 @@ import { scoreBout, type BoutResult } from '../sim/score';
 import { getManifest, tex } from './AssetLoader';
 import { Rig } from './rig/Rig';
 import { Animator, mirrorClip } from './rig/Animator';
-import { BRODY_CLIPS } from './clips/brody';
+import { clipsFor, MIRROR_ON_R } from './clips/moves';
+import type { Clip } from './rig/Animator';
 import { PLAYER_CLIPS } from './clips/player';
 import { Steam, makeNoiseTexture } from './fx/Steam';
 import { Hud } from '../ui/hud/Hud';
@@ -55,6 +56,14 @@ export class BoutScene {
   private projFx = new Container();
   private props = new Map<string, Sprite>();
   private brody: Rig;
+  private clips: Record<string, Clip>;
+  private hiddenParts: string[] = [];
+  private aura!: Sprite;
+  private stillEl: HTMLElement | null = null;
+  private stillFill: HTMLElement | null = null;
+  private stoveFlare = 0;
+  private sgW = 0;
+  private sgH = 0;
   private brodyAnim = new Animator();
   private player: Rig;
   private playerAnim = new Animator();
@@ -114,13 +123,20 @@ export class BoutScene {
       ({ back: this.back, mid: this.mid, front: this.front })[p.layer].addChild(s);
       this.props.set(id, s);
     }
-    const sl = this.props.get('speakerLight');
-    if (sl) sl.alpha = 0;
+    const sg0 = this.props.get('stoveGlow');
+    if (sg0) [this.sgW, this.sgH] = [sg0.width, sg0.height];
+    for (const id of ['speakerLight', 'irGlow']) {
+      const s = this.props.get(id);
+      if (s) s.alpha = 0;
+    }
 
     // ---- characters
-    this.brody = new Rig(m.characters[cfg.opponent.id]);
+    const ce = m.characters[cfg.opponent.id];
+    this.clips = clipsFor(cfg.opponent.id);
+    this.hiddenParts = Object.entries(ce.parts).filter(([, p]) => p.hidden).map(([id]) => id);
+    this.brody = new Rig(ce);
     this.brody.root.position.set(SEAT.x, SEAT.y);
-    this.brodyAnim.play('base', BRODY_CLIPS.idle);
+    this.brodyAnim.play('base', this.clips.idle);
     this.player = new Rig(m.characters.player);
     this.player.root.position.set(0, PLAYER_Y);
     this.playerAnim.play('base', PLAYER_CLIPS.idle);
@@ -134,7 +150,16 @@ export class BoutScene {
     this.shimmer.resolution = 1;
     this.blur.resolution = 0.5;
 
-    this.world.addChild(this.back, this.brody.root, this.mid, this.floorFx, this.front, this.steam.view, this.projFx, this.shimmerSprite);
+    // calm aura (totonou): a soft gold glow behind him
+    this.aura = new Sprite(tex(m.fx.puff));
+    this.aura.anchor.set(0.5);
+    this.aura.tint = 0xffd27a;
+    this.aura.blendMode = 'add';
+    this.aura.position.set(SEAT.x, SEAT.y - 240);
+    this.aura.scale.set(7);
+    this.aura.alpha = 0;
+
+    this.world.addChild(this.back, this.aura, this.brody.root, this.mid, this.floorFx, this.front, this.steam.view, this.projFx, this.shimmerSprite);
     this.world.y = WORLD_DY;
     this.camera.addChild(this.world, this.player.root);
     app.stage.addChild(this.camera, this.lens);
@@ -274,7 +299,7 @@ export class BoutScene {
   }
 
   private once(id: string, text: string, s = 3.4) {
-    if (this.sim.cfg.opponent.id !== 'brody' || this.hintShown.has(id)) return;
+    if (this.hintShown.has(id)) return;
     const n = memGet('hint.' + id);
     if (n >= 2) return;
     this.hintShown.add(id);
@@ -330,15 +355,17 @@ export class BoutScene {
     const sim = this.sim;
     switch (e.type) {
       case 'moveWindup': {
-        const id = e.move.def.id;
-        this.playBrodyAction('windup_' + id, e.move.aim, true);
-        if (id === 'curls') {
-          audio.grunt();
-          this.once('curls', 'Bench shake coming — <b>hold your balance</b>!');
-        } else if (id === 'snap') {
-          audio.twist(e.move.windupMs);
-          this.once('dodge', 'He’s twisting his towel! <b>Swipe ← or →</b> to dodge the snap', 3.2);
-        } else if (id === 'aux') audio.auxTap();
+        const def = e.move.def;
+        this.playBrodyAction('windup_' + def.id, e.move.aim, true);
+        this.playCue(def.cue, e.move.windupMs);
+        if (def.id === 'curls') this.once('curls', 'Bench shake coming — <b>hold your balance</b>!');
+        else if (def.id === 'snap') this.once('dodge', 'He’s twisting his towel! <b>Swipe ← or →</b> to dodge the snap', 3.2);
+        else if (def.kind === 'balance') this.once('balanceMove', 'He’s rocking the bench — <b>hold your balance</b>!');
+        else if (def.hits) this.once('flurry', 'A flurry! <b>Swipe away</b> from every swing', 3.2);
+        else if (def.kind === 'still') this.once('still', '<b>Don’t flinch.</b> Keep centered and touch nothing until it passes.', 3.6);
+        else if (def.kind === 'dodge' && def.aimFixed) this.once('fixedDodge', 'Watch where it’s aimed — <b>swipe</b> to the other side', 3);
+        if (def.fx === 'calm') this.once('calm', 'Total calm: his tells are hidden. <b>Survive it.</b>', 3.2);
+        if (def.fx === 'infrared' || def.fx === 'stoke' || def.fx === 'inhale') this.once('hot', 'He’s heating the room — <b>LADLE</b> him while he’s busy!', 3.2);
         if (e.callout) this.say(e.callout, 'shout');
         break;
       }
@@ -349,6 +376,29 @@ export class BoutScene {
         if (id === 'aux') {
           this.once('aux', 'Music speeds up hazards. He’s vibing — <b>LADLE</b> him!', 3.5);
         }
+        this.strikeFx(e.move);
+        break;
+      }
+      case 'subStrike': {
+        const id = e.move.def.id;
+        const clip = this.clips[(e.aim === 'L' ? 'swingL_' : 'swingR_') + id];
+        if (clip) this.brodyAnim.play('action', clip, { hold: true });
+        audio.swat(id !== 'tsuppari');
+        this.launchLeaf(e.aim, e.move.strikeMs / Math.max(1, e.move.def.hits ?? 1), id === 'tsuppari');
+        break;
+      }
+      case 'subResolved': {
+        if (e.result === 'hit') {
+          this.shake = Math.max(this.shake, 9);
+          haptic('hit');
+          audio.oof();
+        } else if (e.result === 'perfect') audio.perfect();
+        break;
+      }
+      case 'fidget': {
+        audio.fail();
+        this.hud.callout('FLINCHED!', 'bad');
+        this.stillEl?.classList.add('broke');
         break;
       }
       case 'balanceKick':
@@ -358,12 +408,17 @@ export class BoutScene {
         break;
       case 'moveResolved': {
         const scr = this.toScreen(this.brody.node('head')!, 0, 80);
+        const k = e.move.def.kind;
         if (e.result === 'perfect') {
           audio.perfect();
-          this.hud.callout('PERFECT!', 'good', scr.x, scr.y + 120);
+          this.hud.callout(k === 'still' ? 'UNBOTHERED' : 'PERFECT!', 'good', scr.x, scr.y + 120);
         } else if (e.result === 'beaten') {
-          this.hud.callout(e.move.def.kind === 'dodge' ? 'DODGED' : 'STEADY', 'info', scr.x, scr.y + 120);
+          this.hud.callout(k === 'dodge' ? 'DODGED' : k === 'still' ? 'UNFAZED' : 'STEADY', 'info', scr.x, scr.y + 120);
+        } else if (k === 'still' && !e.move.fidgeted) {
+          audio.fail();
+          this.hud.callout('RATTLED', 'bad');
         }
+        if (k === 'still') this.hideStill();
         if (e.move.def.id === 'snap') this.resolveSnap(e.result !== 'hit');
         break;
       }
@@ -374,6 +429,7 @@ export class BoutScene {
       }
       case 'moveEnd':
         this.brodyAnim.stop('action');
+        this.hideStill();
         break;
       case 'hazardSpawn':
         if (e.hazard.kind === 'sweat') {
@@ -457,7 +513,7 @@ export class BoutScene {
           this.steam.wave(1400, 420, 18, 0.8);
           setTimeout(() => {
             if (this.ended || this.destroyed) return;
-            this.brodyAnim.play('overlay', BRODY_CLIPS.hit);
+            this.brodyAnim.play('overlay', this.clips.hit);
             this.flushBoost = Math.min(0.8, this.flushBoost + 0.3);
           }, 350);
           this.once('frondHim', 'Fanning hot air at him wears him down. Best when he’s <b>open</b>.', 3);
@@ -479,7 +535,7 @@ export class BoutScene {
         setTimeout(() => f.remove(), 1300);
         const lines = sim.cfg.opponent.lines.hourglass;
         if (lines?.length) setTimeout(() => !this.ended && !this.destroyed && this.say(pick(lines), 'talk'), 900);
-        this.brodyAnim.play('overlay', BRODY_CLIPS.glance);
+        this.brodyAnim.play('overlay', this.clips.glance);
         break;
       }
       case 'stateChange':
@@ -496,10 +552,93 @@ export class BoutScene {
     this.talkT = 0;
   }
 
+  private playCue(cue: string, ms: number) {
+    switch (cue) {
+      case 'grunt': return audio.grunt();
+      case 'twist': return audio.twist(ms);
+      case 'aux': return audio.auxTap();
+      case 'tap': return audio.auxTap();
+      case 'ring': return audio.chime();
+      case 'shake': return audio.rattle(ms);
+      case 'swish': return audio.swish();
+      case 'hiss': return audio.hiss(false);
+      case 'stomp': return audio.grunt();
+      case 'inhale': return audio.breath(true, ms / 1000);
+      case 'bell': return audio.bell();
+      case 'stoke': return audio.creak(0.7);
+      case 'silence': return;
+      default: return;
+    }
+  }
+
+  /** Visuals at the moment a move lands. */
+  private strikeFx(m: { def: import('../data/types').MoveDef; aim: 'L' | 'R'; strikeMs: number }) {
+    const fx = m.def.fx;
+    if (m.def.kind === 'balance' && m.def.id === 'stomp') {
+      audio.stomp();
+      this.shake = Math.max(this.shake, 14);
+      this.steam.burst(SEAT.x, SEAT.y + 120, 14, 0.8);
+    }
+    if (m.def.kind === 'still') this.showStill(m.strikeMs);
+    switch (fx) {
+      case 'mist':
+        audio.spray();
+        this.launchMist(m.aim, m.strikeMs);
+        break;
+      case 'wave': {
+        const big = m.def.id === 'bigLoyly';
+        audio.hiss(big);
+        this.steam.burst(STOVE.x, STOVE.y, big ? 46 : 26, big ? 1.5 : 1);
+        const s = new Sprite(tex(getManifest().fx.wave));
+        s.anchor.set(0.5);
+        s.x = big ? (m.aim === 'L' ? 220 : 500) : 360;
+        s.tint = 0xffb48a;
+        this.projFx.addChild(s);
+        this.waves.push({ s, t: 0, dur: big ? 0.9 : 1.3, y0: 520, y1: 1700, up: false });
+        this.steam.wave(520, 1600, big ? 26 : 16, big ? 1 : 1.4);
+        break;
+      }
+      case 'stoke':
+        audio.stoke();
+        this.stoveFlare = 1;
+        this.steam.burst(STOVE.x, STOVE.y - 40, 20, 1.2);
+        break;
+      case 'inhale':
+        audio.breath(false, m.strikeMs / 1000);
+        this.steam.wave(SEAT.y - 200, 1500, 20, m.strikeMs / 1000);
+        break;
+      case 'calm':
+        audio.chime();
+        break;
+      case 'infrared':
+        audio.hum(0.8);
+        break;
+    }
+  }
+
+  private showStill(ms: number) {
+    this.hideStill();
+    const el = document.createElement('div');
+    el.className = 'still-meter';
+    el.innerHTML = '<span>HOLD STILL</span><i><b></b></i>';
+    el.style.setProperty('--dur', ms + 'ms');
+    this.hud.el.append(el);
+    this.stillEl = el;
+    this.stillFill = el.querySelector('b');
+  }
+
+  private hideStill() {
+    const el = this.stillEl;
+    if (!el) return;
+    this.stillEl = this.stillFill = null;
+    el.classList.add('gone');
+    setTimeout(() => el.remove(), 350);
+  }
+
   private playBrodyAction(name: string, aim: 'L' | 'R', hold: boolean) {
-    const clip = BRODY_CLIPS[name];
+    const clip = this.clips[name];
     if (!clip) return;
-    const mirror = aim === 'R' && name.endsWith('curls');
+    const mirror = aim === 'R' && [...MIRROR_ON_R].some((id) => name.endsWith('_' + id));
     this.brodyAnim.play('action', mirror ? mirrorClip(clip) : clip, { hold });
   }
 
@@ -518,14 +657,14 @@ export class BoutScene {
       if (sim.oppRevealed > 0.3) {
         this.glanceT -= dt;
         if (this.glanceT <= 0 && !busy) {
-          this.brodyAnim.play('overlay', BRODY_CLIPS.glance);
+          this.brodyAnim.play('overlay', this.clips.glance);
           this.glanceT = lerp(11, 2.6, (sim.oppRevealed - 0.3) / 0.7) * (0.8 + Math.random() * 0.4);
         }
       }
       if (sim.oppRevealed > 0.5) {
         this.fidgetT -= dt;
         if (this.fidgetT <= 0 && !busy) {
-          this.brodyAnim.play('overlay', BRODY_CLIPS.fidget);
+          this.brodyAnim.play('overlay', this.clips.fidget);
           audio.creak(1.2);
           this.fidgetT = lerp(9, 3, (sim.oppRevealed - 0.5) / 0.5) * (0.8 + Math.random() * 0.4);
         }
@@ -554,8 +693,26 @@ export class BoutScene {
     this.brody.setFrame('eyes', A.get('eyes') ?? (r < 0.6 ? 'open' : 'squint'));
     this.brody.setFrame('brows', A.get('brows') ?? (r < 0.85 ? 'neutral' : 'worried'));
     for (const [id, v] of this.brodyAnim.show) this.brody.setVisible(id, v);
-    if (!this.brodyAnim.show.has('ratTail')) this.brody.setVisible('ratTail', false);
-    if (!this.brodyAnim.show.has('phone')) this.brody.setVisible('phone', false);
+    for (const id of this.hiddenParts) if (!this.brodyAnim.show.has(id)) this.brody.setVisible(id, false);
+    if (sim.calmS > 0 && !A.get('eyes')) this.brody.setFrame('eyes', 'calm');
+    this.aura.alpha += ((sim.calmS > 0 ? 0.35 + 0.08 * Math.sin(this.time * 2) : 0) - this.aura.alpha) * Math.min(1, dt * 3);
+    const ir = this.props.get('irGlow');
+    if (ir) ir.alpha += ((sim.hotS > 0 ? 0.75 + 0.2 * Math.sin(this.time * 5) : 0.1) - ir.alpha) * Math.min(1, dt * 4);
+    this.stoveFlare = Math.max(0, this.stoveFlare - dt * 0.25);
+    const sg = this.props.get('stoveGlow');
+    if (sg) {
+      sg.scale.x = sg.scale.y = 1;
+      sg.width = this.sgW * (1 + 0.25 * this.stoveFlare);
+      sg.height = this.sgH * (1 + 0.6 * this.stoveFlare + (sim.hotS > 0 ? 0.15 : 0));
+    }
+    this.hud.el.classList.toggle('hot', sim.hotS > 0);
+    if (this.stillFill && sim.move) {
+      const m = sim.move;
+      const hitAt = m.def.balanceHitAt ?? 0.7;
+      const off = Math.min(1, Math.hypot(sim.head.x, sim.head.y) / hitAt);
+      this.stillFill.style.width = `${Math.round(off * 100)}%`;
+      this.stillEl!.classList.toggle('danger', off > 0.7);
+    }
 
     this.brody.setAlpha('sweatHead', smooth(0.12, 0.6, r));
     this.brody.setFrame('sweatHead', r > 0.62 ? 'heavy' : 'light');
@@ -739,6 +896,52 @@ export class BoutScene {
     });
   }
 
+  /** A venik/palm swing: leaves fly at one side of you. */
+  private launchLeaf(aim: 'L' | 'R', ms: number, palm: boolean) {
+    const m = getManifest();
+    const hand = this.brody.node(palm ? (aim === 'L' ? 'forearmL' : 'forearmR') : 'forearmR')!;
+    const from = this.world.toLocal(hand.toGlobal({ x: 0, y: 110 }));
+    const to = { x: aim === 'L' ? 170 : 550, y: 1120 };
+    const n = palm ? 1 : 4;
+    for (let i = 0; i < n; i++) {
+      const s = new Sprite(tex(palm ? m.fx.palm : m.fx.leaf));
+      s.anchor.set(0.5);
+      s.position.copyFrom(from);
+      this.projFx.addChild(s);
+      const jx = (Math.random() - 0.5) * 120;
+      const jy = (Math.random() - 0.5) * 80;
+      const spin = (Math.random() - 0.5) * 8;
+      const dur = (ms / 1000) * (0.75 + i * 0.06);
+      this.tween(dur, (u) => {
+        const e = u * u;
+        s.x = lerp(from.x, to.x + jx, e);
+        s.y = lerp(from.y, to.y + jy, e) - Math.sin(u * Math.PI) * 60;
+        s.scale.set(lerp(0.5, palm ? 2.2 : 1.4, e));
+        s.rotation = spin * u;
+        s.alpha = u > 0.85 ? (1 - u) / 0.15 : 1;
+      }, () => s.destroy());
+    }
+  }
+
+  /** Electrolyte mist sprays across one side of your view. */
+  private launchMist(aim: 'L' | 'R', ms: number) {
+    const m = getManifest();
+    const hand = this.brody.node('forearmR')!;
+    const from = this.world.toLocal(hand.toGlobal({ x: -20, y: 120 }));
+    const s = new Sprite(tex(m.fx.spray));
+    s.anchor.set(0, 0.5);
+    s.position.copyFrom(from);
+    const to = { x: aim === 'L' ? 170 : 550, y: 1060 };
+    s.rotation = Math.atan2(to.y - from.y, to.x - from.x);
+    s.alpha = 0.9;
+    this.projFx.addChild(s);
+    const len = Math.hypot(to.x - from.x, to.y - from.y) / 400;
+    this.tween(ms / 1000, (u) => {
+      s.scale.set(0.1 + (len - 0.1) * Math.sqrt(u), 0.6 + 1.6 * u);
+      s.alpha = 0.9 * (1 - u * u);
+    }, () => s.destroy());
+  }
+
   private resolveSnap(dodged: boolean) {
     const snap = this.snap;
     if (!snap) return;
@@ -793,7 +996,7 @@ export class BoutScene {
     // his reaction
     setTimeout(() => {
       if (this.ended || this.destroyed) return;
-      this.brodyAnim.play('overlay', BRODY_CLIPS.hit);
+      this.brodyAnim.play('overlay', this.clips.hit);
       this.sweatBoost = Math.min(1, this.sweatBoost + (loyly ? 1 : punish ? 0.7 : 0.4));
       this.flushBoost = Math.min(0.8, this.flushBoost + (loyly ? 0.8 : punish ? 0.5 : 0.25));
       for (let i = 0; i < (loyly ? 8 : punish ? 5 : 2); i++) this.spawnDrop();
@@ -908,9 +1111,16 @@ export class BoutScene {
     this.snap?.s.destroy();
     this.snap = null;
 
-    if (outcome === 'win') {
+    if (outcome === 'win' && opp.id === 'pekka') {
       this.brodyAnim.stop('action');
-      this.brodyAnim.play('overlay', BRODY_CLIPS.glance);
+      this.say(pick(opp.lines.win), 'talk', 1);
+      audio.stopAmbient();
+      setTimeout(() => !this.destroyed && this.lakeJump(), 1600);
+      setTimeout(() => audio.win(), 5200);
+      done(6400);
+    } else if (outcome === 'win') {
+      this.brodyAnim.stop('action');
+      this.brodyAnim.play('overlay', this.clips.glance);
       this.say(pick(opp.lines.win), 'talk', 1);
       const root = this.brody.root;
       const x0 = root.x,
@@ -931,7 +1141,7 @@ export class BoutScene {
     } else if (outcome === 'passout') {
       audio.passOut();
       this.brodyAnim.stop('action');
-      this.brodyAnim.play('action', BRODY_CLIPS.flex, { hold: true });
+      this.brodyAnim.play('action', this.clips.flex, { hold: true });
       this.say(pick(opp.lines.passout), 'talk');
       this.hud.whiteout.classList.add('on');
       audio.stopAmbient();
@@ -942,6 +1152,23 @@ export class BoutScene {
       audio.stopAmbient();
       done(1300);
     }
+  }
+
+  /** Pekka's ending: you both run out of the smoke sauna and jump through the ice hole. */
+  private lakeJump() {
+    const el = document.createElement('div');
+    el.className = `lake-cut${settings.reducedMotion ? ' rm' : ''}`;
+    el.innerHTML = `<div class="lk-sky"></div><div class="lk-trees"></div><div class="lk-sauna"><i></i></div>
+      <div class="lk-ice"><div class="lk-hole"></div></div><div class="lk-dock"></div>
+      <div class="lk-runner lk-pekka"><b></b></div><div class="lk-runner lk-you"><b></b></div>
+      <div class="lk-splash s1"></div><div class="lk-splash s2"></div><div class="lk-word">AVANTO!</div>`;
+    this.hud.el.parentElement?.append(el);
+    audio.door();
+    setTimeout(() => audio.whoosh(), 1400);
+    setTimeout(() => audio.splat(), 2050);
+    setTimeout(() => audio.splat(), 2350);
+    setTimeout(() => el.classList.add('gone'), 4400);
+    setTimeout(() => el.remove(), 5000);
   }
 
   destroy() {

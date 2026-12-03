@@ -521,6 +521,1848 @@
           }
         }
       }
+    },
+    "devin": {
+      "origin": [
+        300,
+        600
+      ],
+      "scale": 1,
+      "parts": {
+        "legs": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 0,
+          "frames": {
+            "default": {
+              "src": "characters/devin/legs.svg",
+              "w": 282,
+              "h": 248,
+              "anchor": [
+                0.5,
+                0.065
+              ]
+            }
+          }
+        },
+        "torso": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 2,
+          "frames": {
+            "default": {
+              "src": "characters/devin/torso.svg",
+              "w": 340,
+              "h": 482,
+              "anchor": [
+                0.5,
+                0.83
+              ]
+            }
+          }
+        },
+        "sweatBody": {
+          "parent": "torso",
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 3,
+          "alpha": 0,
+          "frames": {
+            "light": {
+              "src": "characters/devin/sweatBody_light.svg",
+              "w": 336,
+              "h": 432,
+              "anchor": [
+                0.5,
+                0.847
+              ]
+            },
+            "heavy": {
+              "src": "characters/devin/sweatBody_heavy.svg",
+              "w": 336,
+              "h": 432,
+              "anchor": [
+                0.5,
+                0.847
+              ]
+            }
+          }
+        },
+        "upperArmL": {
+          "parent": "torso",
+          "pivot": [
+            188.39999999999998,
+            302
+          ],
+          "z": 4,
+          "frames": {
+            "default": {
+              "src": "characters/devin/upperArmL.svg",
+              "w": 134,
+              "h": 212,
+              "anchor": [
+                0.645,
+                0.184
+              ]
+            }
+          }
+        },
+        "forearmL": {
+          "parent": "upperArmL",
+          "pivot": [
+            142.79999999999998,
+            438.79999999999995
+          ],
+          "z": 5,
+          "frames": {
+            "default": {
+              "src": "characters/devin/forearmL.svg",
+              "w": 144,
+              "h": 199,
+              "anchor": [
+                0.283,
+                0.185
+              ]
+            }
+          }
+        },
+        "upperArmR": {
+          "parent": "torso",
+          "pivot": [
+            411.6,
+            302
+          ],
+          "z": 4,
+          "frames": {
+            "default": {
+              "src": "characters/devin/upperArmR.svg",
+              "w": 134,
+              "h": 212,
+              "anchor": [
+                0.355,
+                0.184
+              ]
+            }
+          }
+        },
+        "forearmR": {
+          "parent": "upperArmR",
+          "pivot": [
+            457.20000000000005,
+            438.79999999999995
+          ],
+          "z": 5,
+          "frames": {
+            "default": {
+              "src": "characters/devin/forearmR.svg",
+              "w": 144,
+              "h": 199,
+              "anchor": [
+                0.717,
+                0.185
+              ]
+            }
+          }
+        },
+        "head": {
+          "parent": "torso",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 7,
+          "frames": {
+            "default": {
+              "src": "characters/devin/head.svg",
+              "w": 312,
+              "h": 352,
+              "anchor": [
+                0.5,
+                0.813
+              ]
+            }
+          }
+        },
+        "flush": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 8,
+          "alpha": 0,
+          "frames": {
+            "default": {
+              "src": "characters/devin/flush.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            }
+          }
+        },
+        "eyes": {
+          "parent": "head",
+          "pivot": [
+            300,
+            176
+          ],
+          "z": 9,
+          "frames": {
+            "open": {
+              "src": "characters/devin/eyes_open.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "side": {
+              "src": "characters/devin/eyes_side.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "down": {
+              "src": "characters/devin/eyes_down.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "closed": {
+              "src": "characters/devin/eyes_closed.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "calm": {
+              "src": "characters/devin/eyes_calm.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "squint": {
+              "src": "characters/devin/eyes_squint.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "wide": {
+              "src": "characters/devin/eyes_wide.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        },
+        "brows": {
+          "parent": "head",
+          "pivot": [
+            300,
+            146
+          ],
+          "z": 10,
+          "frames": {
+            "neutral": {
+              "src": "characters/devin/brows_neutral.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "angry": {
+              "src": "characters/devin/brows_angry.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "worried": {
+              "src": "characters/devin/brows_worried.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "raised": {
+              "src": "characters/devin/brows_raised.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            }
+          }
+        },
+        "mouth": {
+          "parent": "head",
+          "pivot": [
+            300,
+            236
+          ],
+          "z": 10,
+          "frames": {
+            "smirk": {
+              "src": "characters/devin/mouth_smirk.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "talk": {
+              "src": "characters/devin/mouth_talk.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "grunt": {
+              "src": "characters/devin/mouth_grunt.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "o": {
+              "src": "characters/devin/mouth_o.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "hum": {
+              "src": "characters/devin/mouth_hum.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "flat": {
+              "src": "characters/devin/mouth_flat.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "grin": {
+              "src": "characters/devin/mouth_grin.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "blow": {
+              "src": "characters/devin/mouth_blow.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        },
+        "sweatHead": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 12,
+          "alpha": 0,
+          "frames": {
+            "light": {
+              "src": "characters/devin/sweatHead_light.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            },
+            "heavy": {
+              "src": "characters/devin/sweatHead_heavy.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            }
+          }
+        },
+        "overFace": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 11,
+          "frames": {
+            "default": {
+              "src": "characters/devin/overFace.svg",
+              "w": 210,
+              "h": 60,
+              "anchor": [
+                0.495,
+                2
+              ]
+            }
+          }
+        },
+        "phone": {
+          "parent": "forearmL",
+          "pivot": [
+            142.79999999999998,
+            438.79999999999995
+          ],
+          "z": 6,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/devin/phone.svg",
+              "w": 77,
+              "h": 98,
+              "anchor": [
+                0.036,
+                -0.635
+              ]
+            }
+          }
+        },
+        "mister": {
+          "parent": "forearmR",
+          "pivot": [
+            457.20000000000005,
+            438.79999999999995
+          ],
+          "z": 6,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/devin/mister.svg",
+              "w": 69,
+              "h": 136,
+              "anchor": [
+                1.09,
+                -0.134
+              ]
+            }
+          }
+        }
+      }
+    },
+    "ivan": {
+      "origin": [
+        300,
+        600
+      ],
+      "scale": 1,
+      "parts": {
+        "legs": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 0,
+          "frames": {
+            "default": {
+              "src": "characters/ivan/legs.svg",
+              "w": 349,
+              "h": 248,
+              "anchor": [
+                0.501,
+                0.065
+              ]
+            }
+          }
+        },
+        "torso": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 2,
+          "frames": {
+            "default": {
+              "src": "characters/ivan/torso.svg",
+              "w": 420,
+              "h": 482,
+              "anchor": [
+                0.5,
+                0.83
+              ]
+            }
+          }
+        },
+        "sweatBody": {
+          "parent": "torso",
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 3,
+          "alpha": 0,
+          "frames": {
+            "light": {
+              "src": "characters/ivan/sweatBody_light.svg",
+              "w": 416,
+              "h": 432,
+              "anchor": [
+                0.5,
+                0.847
+              ]
+            },
+            "heavy": {
+              "src": "characters/ivan/sweatBody_heavy.svg",
+              "w": 416,
+              "h": 432,
+              "anchor": [
+                0.5,
+                0.847
+              ]
+            }
+          }
+        },
+        "upperArmL": {
+          "parent": "torso",
+          "pivot": [
+            161.11999999999998,
+            302
+          ],
+          "z": 4,
+          "frames": {
+            "default": {
+              "src": "characters/ivan/upperArmL.svg",
+              "w": 147,
+              "h": 233,
+              "anchor": [
+                0.647,
+                0.18
+              ]
+            }
+          }
+        },
+        "forearmL": {
+          "parent": "upperArmL",
+          "pivot": [
+            110.71999999999997,
+            453.20000000000005
+          ],
+          "z": 5,
+          "frames": {
+            "default": {
+              "src": "characters/ivan/forearmL.svg",
+              "w": 157,
+              "h": 218,
+              "anchor": [
+                0.285,
+                0.184
+              ]
+            }
+          }
+        },
+        "upperArmR": {
+          "parent": "torso",
+          "pivot": [
+            438.88,
+            302
+          ],
+          "z": 4,
+          "frames": {
+            "default": {
+              "src": "characters/ivan/upperArmR.svg",
+              "w": 147,
+              "h": 233,
+              "anchor": [
+                0.353,
+                0.18
+              ]
+            }
+          }
+        },
+        "forearmR": {
+          "parent": "upperArmR",
+          "pivot": [
+            489.28000000000003,
+            453.20000000000005
+          ],
+          "z": 5,
+          "frames": {
+            "default": {
+              "src": "characters/ivan/forearmR.svg",
+              "w": 157,
+              "h": 218,
+              "anchor": [
+                0.715,
+                0.184
+              ]
+            }
+          }
+        },
+        "head": {
+          "parent": "torso",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 7,
+          "frames": {
+            "default": {
+              "src": "characters/ivan/head.svg",
+              "w": 312,
+              "h": 352,
+              "anchor": [
+                0.5,
+                0.813
+              ]
+            }
+          }
+        },
+        "flush": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 8,
+          "alpha": 0,
+          "frames": {
+            "default": {
+              "src": "characters/ivan/flush.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            }
+          }
+        },
+        "eyes": {
+          "parent": "head",
+          "pivot": [
+            300,
+            176
+          ],
+          "z": 9,
+          "frames": {
+            "open": {
+              "src": "characters/ivan/eyes_open.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "side": {
+              "src": "characters/ivan/eyes_side.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "down": {
+              "src": "characters/ivan/eyes_down.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "closed": {
+              "src": "characters/ivan/eyes_closed.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "calm": {
+              "src": "characters/ivan/eyes_calm.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "squint": {
+              "src": "characters/ivan/eyes_squint.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "wide": {
+              "src": "characters/ivan/eyes_wide.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        },
+        "brows": {
+          "parent": "head",
+          "pivot": [
+            300,
+            146
+          ],
+          "z": 10,
+          "frames": {
+            "neutral": {
+              "src": "characters/ivan/brows_neutral.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "angry": {
+              "src": "characters/ivan/brows_angry.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "worried": {
+              "src": "characters/ivan/brows_worried.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "raised": {
+              "src": "characters/ivan/brows_raised.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            }
+          }
+        },
+        "mouth": {
+          "parent": "head",
+          "pivot": [
+            300,
+            236
+          ],
+          "z": 10,
+          "frames": {
+            "smirk": {
+              "src": "characters/ivan/mouth_smirk.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "talk": {
+              "src": "characters/ivan/mouth_talk.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "grunt": {
+              "src": "characters/ivan/mouth_grunt.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "o": {
+              "src": "characters/ivan/mouth_o.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "hum": {
+              "src": "characters/ivan/mouth_hum.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "flat": {
+              "src": "characters/ivan/mouth_flat.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "grin": {
+              "src": "characters/ivan/mouth_grin.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "blow": {
+              "src": "characters/ivan/mouth_blow.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        },
+        "sweatHead": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 12,
+          "alpha": 0,
+          "frames": {
+            "light": {
+              "src": "characters/ivan/sweatHead_light.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            },
+            "heavy": {
+              "src": "characters/ivan/sweatHead_heavy.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            }
+          }
+        },
+        "venik": {
+          "parent": "forearmR",
+          "pivot": [
+            489.28000000000003,
+            453.20000000000005
+          ],
+          "z": 6,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/ivan/venik.svg",
+              "w": 159,
+              "h": 275,
+              "anchor": [
+                0.756,
+                -0.367
+              ]
+            }
+          }
+        }
+      }
+    },
+    "kumoyama": {
+      "origin": [
+        300,
+        600
+      ],
+      "scale": 1,
+      "parts": {
+        "legs": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 0,
+          "frames": {
+            "default": {
+              "src": "characters/kumoyama/legs.svg",
+              "w": 438,
+              "h": 248,
+              "anchor": [
+                0.5,
+                0.065
+              ]
+            }
+          }
+        },
+        "torso": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 2,
+          "frames": {
+            "default": {
+              "src": "characters/kumoyama/torso.svg",
+              "w": 529,
+              "h": 482,
+              "anchor": [
+                0.501,
+                0.83
+              ]
+            }
+          }
+        },
+        "sweatBody": {
+          "parent": "torso",
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 3,
+          "alpha": 0,
+          "frames": {
+            "light": {
+              "src": "characters/kumoyama/sweatBody_light.svg",
+              "w": 524,
+              "h": 432,
+              "anchor": [
+                0.5,
+                0.847
+              ]
+            },
+            "heavy": {
+              "src": "characters/kumoyama/sweatBody_heavy.svg",
+              "w": 524,
+              "h": 432,
+              "anchor": [
+                0.5,
+                0.847
+              ]
+            }
+          }
+        },
+        "upperArmL": {
+          "parent": "torso",
+          "pivot": [
+            123.92000000000002,
+            302
+          ],
+          "z": 4,
+          "frames": {
+            "default": {
+              "src": "characters/kumoyama/upperArmL.svg",
+              "w": 172,
+              "h": 275,
+              "anchor": [
+                0.651,
+                0.178
+              ]
+            }
+          }
+        },
+        "forearmL": {
+          "parent": "upperArmL",
+          "pivot": [
+            63.920000000000016,
+            482
+          ],
+          "z": 5,
+          "frames": {
+            "default": {
+              "src": "characters/kumoyama/forearmL.svg",
+              "w": 185,
+              "h": 257,
+              "anchor": [
+                0.281,
+                0.179
+              ]
+            }
+          }
+        },
+        "upperArmR": {
+          "parent": "torso",
+          "pivot": [
+            476.08,
+            302
+          ],
+          "z": 4,
+          "frames": {
+            "default": {
+              "src": "characters/kumoyama/upperArmR.svg",
+              "w": 172,
+              "h": 275,
+              "anchor": [
+                0.349,
+                0.178
+              ]
+            }
+          }
+        },
+        "forearmR": {
+          "parent": "upperArmR",
+          "pivot": [
+            536.0799999999999,
+            482
+          ],
+          "z": 5,
+          "frames": {
+            "default": {
+              "src": "characters/kumoyama/forearmR.svg",
+              "w": 185,
+              "h": 257,
+              "anchor": [
+                0.719,
+                0.179
+              ]
+            }
+          }
+        },
+        "head": {
+          "parent": "torso",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 7,
+          "frames": {
+            "default": {
+              "src": "characters/kumoyama/head.svg",
+              "w": 349,
+              "h": 352,
+              "anchor": [
+                0.501,
+                0.813
+              ]
+            }
+          }
+        },
+        "flush": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 8,
+          "alpha": 0,
+          "frames": {
+            "default": {
+              "src": "characters/kumoyama/flush.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            }
+          }
+        },
+        "eyes": {
+          "parent": "head",
+          "pivot": [
+            300,
+            176
+          ],
+          "z": 9,
+          "frames": {
+            "open": {
+              "src": "characters/kumoyama/eyes_open.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "side": {
+              "src": "characters/kumoyama/eyes_side.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "down": {
+              "src": "characters/kumoyama/eyes_down.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "closed": {
+              "src": "characters/kumoyama/eyes_closed.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "calm": {
+              "src": "characters/kumoyama/eyes_calm.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "squint": {
+              "src": "characters/kumoyama/eyes_squint.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "wide": {
+              "src": "characters/kumoyama/eyes_wide.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        },
+        "brows": {
+          "parent": "head",
+          "pivot": [
+            300,
+            146
+          ],
+          "z": 10,
+          "frames": {
+            "neutral": {
+              "src": "characters/kumoyama/brows_neutral.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "angry": {
+              "src": "characters/kumoyama/brows_angry.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "worried": {
+              "src": "characters/kumoyama/brows_worried.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "raised": {
+              "src": "characters/kumoyama/brows_raised.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            }
+          }
+        },
+        "mouth": {
+          "parent": "head",
+          "pivot": [
+            300,
+            236
+          ],
+          "z": 10,
+          "frames": {
+            "smirk": {
+              "src": "characters/kumoyama/mouth_smirk.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "talk": {
+              "src": "characters/kumoyama/mouth_talk.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "grunt": {
+              "src": "characters/kumoyama/mouth_grunt.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "o": {
+              "src": "characters/kumoyama/mouth_o.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "hum": {
+              "src": "characters/kumoyama/mouth_hum.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "flat": {
+              "src": "characters/kumoyama/mouth_flat.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "grin": {
+              "src": "characters/kumoyama/mouth_grin.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "blow": {
+              "src": "characters/kumoyama/mouth_blow.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        },
+        "sweatHead": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 12,
+          "alpha": 0,
+          "frames": {
+            "light": {
+              "src": "characters/kumoyama/sweatHead_light.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            },
+            "heavy": {
+              "src": "characters/kumoyama/sweatHead_heavy.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            }
+          }
+        }
+      }
+    },
+    "pekka": {
+      "origin": [
+        300,
+        600
+      ],
+      "scale": 1,
+      "parts": {
+        "legs": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 0,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/legs.svg",
+              "w": 336,
+              "h": 248,
+              "anchor": [
+                0.5,
+                0.065
+              ]
+            }
+          }
+        },
+        "torso": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 2,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/torso.svg",
+              "w": 406,
+              "h": 482,
+              "anchor": [
+                0.5,
+                0.83
+              ]
+            }
+          }
+        },
+        "sweatBody": {
+          "parent": "torso",
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 3,
+          "alpha": 0,
+          "frames": {
+            "light": {
+              "src": "characters/pekka/sweatBody_light.svg",
+              "w": 401,
+              "h": 432,
+              "anchor": [
+                0.501,
+                0.847
+              ]
+            },
+            "heavy": {
+              "src": "characters/pekka/sweatBody_heavy.svg",
+              "w": 401,
+              "h": 432,
+              "anchor": [
+                0.501,
+                0.847
+              ]
+            }
+          }
+        },
+        "upperArmL": {
+          "parent": "torso",
+          "pivot": [
+            166.07999999999998,
+            302
+          ],
+          "z": 4,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/upperArmL.svg",
+              "w": 147,
+              "h": 233,
+              "anchor": [
+                0.647,
+                0.18
+              ]
+            }
+          }
+        },
+        "forearmL": {
+          "parent": "upperArmL",
+          "pivot": [
+            115.67999999999998,
+            453.20000000000005
+          ],
+          "z": 5,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/forearmL.svg",
+              "w": 157,
+              "h": 218,
+              "anchor": [
+                0.285,
+                0.184
+              ]
+            }
+          }
+        },
+        "upperArmR": {
+          "parent": "torso",
+          "pivot": [
+            433.92,
+            302
+          ],
+          "z": 4,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/upperArmR.svg",
+              "w": 147,
+              "h": 233,
+              "anchor": [
+                0.353,
+                0.18
+              ]
+            }
+          }
+        },
+        "forearmR": {
+          "parent": "upperArmR",
+          "pivot": [
+            484.32000000000005,
+            453.20000000000005
+          ],
+          "z": 5,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/forearmR.svg",
+              "w": 157,
+              "h": 218,
+              "anchor": [
+                0.715,
+                0.184
+              ]
+            }
+          }
+        },
+        "head": {
+          "parent": "torso",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 7,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/head.svg",
+              "w": 312,
+              "h": 352,
+              "anchor": [
+                0.5,
+                0.813
+              ]
+            }
+          }
+        },
+        "flush": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 8,
+          "alpha": 0,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/flush.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            }
+          }
+        },
+        "eyes": {
+          "parent": "head",
+          "pivot": [
+            300,
+            176
+          ],
+          "z": 9,
+          "frames": {
+            "open": {
+              "src": "characters/pekka/eyes_open.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "side": {
+              "src": "characters/pekka/eyes_side.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "down": {
+              "src": "characters/pekka/eyes_down.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "closed": {
+              "src": "characters/pekka/eyes_closed.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "calm": {
+              "src": "characters/pekka/eyes_calm.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "squint": {
+              "src": "characters/pekka/eyes_squint.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "wide": {
+              "src": "characters/pekka/eyes_wide.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        },
+        "brows": {
+          "parent": "head",
+          "pivot": [
+            300,
+            146
+          ],
+          "z": 10,
+          "frames": {
+            "neutral": {
+              "src": "characters/pekka/brows_neutral.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "angry": {
+              "src": "characters/pekka/brows_angry.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "worried": {
+              "src": "characters/pekka/brows_worried.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "raised": {
+              "src": "characters/pekka/brows_raised.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            }
+          }
+        },
+        "mouth": {
+          "parent": "head",
+          "pivot": [
+            300,
+            236
+          ],
+          "z": 10,
+          "frames": {
+            "smirk": {
+              "src": "characters/pekka/mouth_smirk.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "talk": {
+              "src": "characters/pekka/mouth_talk.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "grunt": {
+              "src": "characters/pekka/mouth_grunt.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "o": {
+              "src": "characters/pekka/mouth_o.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "hum": {
+              "src": "characters/pekka/mouth_hum.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "flat": {
+              "src": "characters/pekka/mouth_flat.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "grin": {
+              "src": "characters/pekka/mouth_grin.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "blow": {
+              "src": "characters/pekka/mouth_blow.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        },
+        "sweatHead": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 12,
+          "alpha": 0,
+          "frames": {
+            "light": {
+              "src": "characters/pekka/sweatHead_light.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            },
+            "heavy": {
+              "src": "characters/pekka/sweatHead_heavy.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            }
+          }
+        },
+        "overFace": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 11,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/overFace.svg",
+              "w": 148,
+              "h": 54,
+              "anchor": [
+                0.5,
+                1.407
+              ]
+            }
+          }
+        },
+        "venik": {
+          "parent": "forearmR",
+          "pivot": [
+            484.32000000000005,
+            453.20000000000005
+          ],
+          "z": 6,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/venik.svg",
+              "w": 159,
+              "h": 275,
+              "anchor": [
+                0.757,
+                -0.367
+              ]
+            }
+          }
+        },
+        "bucket": {
+          "parent": "forearmR",
+          "pivot": [
+            484.32000000000005,
+            453.20000000000005
+          ],
+          "z": 6,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/bucket.svg",
+              "w": 159,
+              "h": 191,
+              "anchor": [
+                0.757,
+                -0.528
+              ]
+            }
+          }
+        },
+        "log": {
+          "parent": "forearmR",
+          "pivot": [
+            484.32000000000005,
+            453.20000000000005
+          ],
+          "z": 6,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/pekka/log.svg",
+              "w": 180,
+              "h": 96,
+              "anchor": [
+                0.724,
+                -0.831
+              ]
+            }
+          }
+        }
+      }
     }
   },
   "venues": {
@@ -722,6 +2564,652 @@
           "z": 2
         }
       }
+    },
+    "biohack": {
+      "props": {
+        "bg": {
+          "src": "venues/biohack/bg.svg",
+          "w": 920,
+          "h": 1720,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -100,
+            -160
+          ],
+          "layer": "back",
+          "z": 0
+        },
+        "irPanels": {
+          "src": "venues/biohack/irPanels.svg",
+          "w": 480,
+          "h": 320,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -60,
+            180
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "irGlow": {
+          "src": "venues/biohack/irGlow.svg",
+          "w": 520,
+          "h": 420,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -100,
+            140
+          ],
+          "layer": "back",
+          "z": 2
+        },
+        "neon": {
+          "src": "venues/biohack/neon.svg",
+          "w": 180,
+          "h": 76,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            420,
+            180
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "tablet": {
+          "src": "venues/biohack/tablet.svg",
+          "w": 130,
+          "h": 100,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            420,
+            290
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "pod": {
+          "src": "venues/biohack/pod.svg",
+          "w": 280,
+          "h": 420,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            520,
+            310
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "benchUpper": {
+          "src": "venues/biohack/benchUpper.svg",
+          "w": 932,
+          "h": 142,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -106,
+            722
+          ],
+          "layer": "back",
+          "z": 3
+        },
+        "benchLower": {
+          "src": "venues/biohack/benchLower.svg",
+          "w": 932,
+          "h": 182,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -106,
+            924
+          ],
+          "layer": "mid",
+          "z": 2
+        },
+        "stoveGlow": {
+          "src": "venues/biohack/stoveGlow.svg",
+          "w": 260,
+          "h": 100,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            510,
+            950
+          ],
+          "layer": "front",
+          "z": 0
+        },
+        "stove": {
+          "src": "venues/biohack/stove.svg",
+          "w": 300,
+          "h": 360,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            490,
+            940
+          ],
+          "layer": "front",
+          "z": 1
+        },
+        "bucket": {
+          "src": "venues/biohack/bucket.svg",
+          "w": 100,
+          "h": 116,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            420,
+            1104
+          ],
+          "layer": "front",
+          "z": 2
+        }
+      }
+    },
+    "banya": {
+      "props": {
+        "bg": {
+          "src": "venues/banya/bg.svg",
+          "w": 920,
+          "h": 1720,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -100,
+            -160
+          ],
+          "layer": "back",
+          "z": 0
+        },
+        "hats": {
+          "src": "venues/banya/hats.svg",
+          "w": 300,
+          "h": 120,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            170
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "window": {
+          "src": "venues/banya/window.svg",
+          "w": 180,
+          "h": 140,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            320,
+            240
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "veniks": {
+          "src": "venues/banya/veniks.svg",
+          "w": 260,
+          "h": 190,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            470,
+            190
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "thermo": {
+          "src": "venues/banya/thermo.svg",
+          "w": 170,
+          "h": 100,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            20,
+            280
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "benchUpper": {
+          "src": "venues/banya/benchUpper.svg",
+          "w": 932,
+          "h": 142,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -106,
+            722
+          ],
+          "layer": "back",
+          "z": 3
+        },
+        "benchLower": {
+          "src": "venues/banya/benchLower.svg",
+          "w": 932,
+          "h": 182,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -106,
+            924
+          ],
+          "layer": "mid",
+          "z": 2
+        },
+        "stoveGlow": {
+          "src": "venues/banya/stoveGlow.svg",
+          "w": 260,
+          "h": 100,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            510,
+            950
+          ],
+          "layer": "front",
+          "z": 0
+        },
+        "stove": {
+          "src": "venues/banya/stove.svg",
+          "w": 300,
+          "h": 360,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            490,
+            940
+          ],
+          "layer": "front",
+          "z": 1
+        },
+        "bucket": {
+          "src": "venues/banya/bucket.svg",
+          "w": 120,
+          "h": 180,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            420,
+            1040
+          ],
+          "layer": "front",
+          "z": 2
+        }
+      }
+    },
+    "sento": {
+      "props": {
+        "bg": {
+          "src": "venues/sento/bg.svg",
+          "w": 920,
+          "h": 1720,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -100,
+            -160
+          ],
+          "layer": "back",
+          "z": 0
+        },
+        "mural": {
+          "src": "venues/sento/mural.svg",
+          "w": 460,
+          "h": 320,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            130,
+            160
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "coldBath": {
+          "src": "venues/sento/coldBath.svg",
+          "w": 460,
+          "h": 100,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            130,
+            470
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "lantern": {
+          "src": "venues/sento/lantern.svg",
+          "w": 100,
+          "h": 170,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            10,
+            150
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "thermo": {
+          "src": "venues/sento/thermo.svg",
+          "w": 170,
+          "h": 100,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            620,
+            280
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "buckets": {
+          "src": "venues/sento/buckets.svg",
+          "w": 140,
+          "h": 114,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            590,
+            636
+          ],
+          "layer": "back",
+          "z": 2
+        },
+        "benchUpper": {
+          "src": "venues/sento/benchUpper.svg",
+          "w": 932,
+          "h": 142,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -106,
+            722
+          ],
+          "layer": "back",
+          "z": 3
+        },
+        "benchLower": {
+          "src": "venues/sento/benchLower.svg",
+          "w": 932,
+          "h": 182,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -106,
+            924
+          ],
+          "layer": "mid",
+          "z": 2
+        },
+        "stoveGlow": {
+          "src": "venues/sento/stoveGlow.svg",
+          "w": 260,
+          "h": 100,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            510,
+            950
+          ],
+          "layer": "front",
+          "z": 0
+        },
+        "stove": {
+          "src": "venues/sento/stove.svg",
+          "w": 300,
+          "h": 360,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            490,
+            940
+          ],
+          "layer": "front",
+          "z": 1
+        },
+        "bucket": {
+          "src": "venues/sento/bucket.svg",
+          "w": 100,
+          "h": 116,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            420,
+            1104
+          ],
+          "layer": "front",
+          "z": 2
+        }
+      }
+    },
+    "smoke": {
+      "props": {
+        "bg": {
+          "src": "venues/smoke/bg.svg",
+          "w": 920,
+          "h": 1720,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -100,
+            -160
+          ],
+          "layer": "back",
+          "z": 0
+        },
+        "window": {
+          "src": "venues/smoke/window.svg",
+          "w": 320,
+          "h": 220,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            190,
+            240
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "hat": {
+          "src": "venues/smoke/hat.svg",
+          "w": 160,
+          "h": 90,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            20,
+            250
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "lantern": {
+          "src": "venues/smoke/lantern.svg",
+          "w": 80,
+          "h": 180,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            560,
+            140
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "haze": {
+          "src": "venues/smoke/haze.svg",
+          "w": 920,
+          "h": 460,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -100,
+            -160
+          ],
+          "layer": "back",
+          "z": 2
+        },
+        "benchUpper": {
+          "src": "venues/smoke/benchUpper.svg",
+          "w": 932,
+          "h": 142,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -106,
+            722
+          ],
+          "layer": "back",
+          "z": 3
+        },
+        "benchLower": {
+          "src": "venues/smoke/benchLower.svg",
+          "w": 932,
+          "h": 182,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -106,
+            924
+          ],
+          "layer": "mid",
+          "z": 2
+        },
+        "stoveGlow": {
+          "src": "venues/smoke/stoveGlow.svg",
+          "w": 260,
+          "h": 100,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            510,
+            950
+          ],
+          "layer": "front",
+          "z": 0
+        },
+        "stove": {
+          "src": "venues/smoke/stove.svg",
+          "w": 320,
+          "h": 360,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            480,
+            940
+          ],
+          "layer": "front",
+          "z": 1
+        },
+        "bucket": {
+          "src": "venues/smoke/bucket.svg",
+          "w": 100,
+          "h": 116,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            420,
+            1104
+          ],
+          "layer": "front",
+          "z": 2
+        }
+      }
     }
   },
   "fx": {
@@ -792,6 +3280,33 @@
       "src": "fx/note.svg",
       "w": 60,
       "h": 70,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "leaf": {
+      "src": "fx/leaf.svg",
+      "w": 120,
+      "h": 80,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "palm": {
+      "src": "fx/palm.svg",
+      "w": 140,
+      "h": 160,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "spray": {
+      "src": "fx/spray.svg",
+      "w": 100,
+      "h": 100,
       "anchor": [
         0.5,
         0.5
