@@ -299,10 +299,44 @@ const ESTELLE: Record<string, Clip> = {
   glance: { dur: 1300, tracks: { head: [{ t: 0 }, { t: 200, rot: 0.06, y: 4, e: 'out' }, { t: 1100, rot: 0.06, y: 4 }, { t: 1300, e: 'inOut' }] }, frames: { mouth: [[0, 'o'], [200, 'flat']], eyes: [[0, 'side'], [600, 'down']], brows: [[0, 'worried']] } },
 };
 
+// ---------------------------------------------------------- Rob: zipped in the tent, an arm pokes out when he does anything
+const armOut = { upperArmR: [[0, true]] as [number, boolean][], forearmR: [[0, true]] as [number, boolean][] };
+const ROB: Record<string, Clip> = {
+  idle: {
+    dur: 3200,
+    loop: true,
+    tracks: { torso: [{ t: 0 }, { t: 1600, sy: 1.012, e: 'inOut' }, { t: 3200, e: 'inOut' }], head: [{ t: 0 }, { t: 1600, rot: 0.03, y: -3, e: 'inOut' }, { t: 3200, e: 'inOut' }] },
+    frames: { mouth: [[0, 'smirk']], eyes: [[0, 'calm']], brows: [[0, 'raised']] },
+  },
+  // the fan's pull chain: the arm snakes up out of the tent
+  windup_fanOff: { dur: 1300, tracks: { upperArmR: [{ t: 0, rot: -0.3 }, { t: 700, rot: -2.7, e: 'out' }], forearmR: [{ t: 0 }, { t: 700, rot: -0.2, e: 'out' }], head: [{ t: 0 }, { t: 600, rot: -0.12, y: -6, e: 'out' }] }, show: armOut, frames: { eyes: [[0, 'open']], mouth: [[0, 'smirk']] } },
+  strike_fanOff: { dur: 300, tracks: { upperArmR: [{ t: 0, rot: -2.7 }, { t: 120, rot: -2.55, y: 14, e: 'out' }], forearmR: [{ t: 0, rot: -0.2 }] }, show: armOut, frames: { mouth: [[0, 'grin']], eyes: [[0, 'squint']] } },
+  recover_fanOff: { dur: 1800, tracks: { upperArmR: [{ t: 0, rot: -2.55 }, ...wiggle(200, 1300, 220, 0.08, -2.55), { t: 1800, rot: -0.3, e: 'inOut' }], forearmR: [{ t: 0, rot: -0.2 }, { t: 1800, e: 'inOut' }], head: [{ t: 0, rot: -0.12 }, { t: 1800, e: 'inOut' }] }, show: { upperArmR: [[0, true], [1700, false]], forearmR: [[0, true], [1700, false]] }, frames: { mouth: [[0, 'grin']], eyes: [[0, 'calm']] } },
+  // "SAUNA CITY, BABY!"
+  windup_hype: { dur: 900, tracks: { torso: [{ t: 0 }, { t: 700, sy: 1.05, sx: 1.03, e: 'out' }], head: [{ t: 0 }, { t: 700, y: -14, rot: -0.05, e: 'out' }] }, frames: { mouth: [[0, 'smirk']], eyes: [[0, 'wide']], brows: [[0, 'raised']] } },
+  strike_hype: { dur: 600, tracks: { torso: [{ t: 0, sy: 1.05 }, { t: 100, sy: 0.97, sx: 1.04, e: 'out' }], head: [{ t: 0, y: -14 }, ...wiggle(80, 600, 90, 0.08, 0)] }, frames: { mouth: [[0, 'talk']], eyes: [[0, 'squint']], brows: [[0, 'raised']] } },
+  recover_hype: { dur: 1400, tracks: { torso: wiggle(0, 1400, 220, 0.02, 1, 'sy'), head: [{ t: 0 }, ...wiggle(0, 1000, 250, 0.05), { t: 1400, e: 'inOut' }] }, frames: { mouth: [[0, 'grin']], eyes: [[0, 'closed']] } },
+  // water break: the jug comes up to his mouth
+  windup_jug: { dur: 1100, tracks: { upperArmR: [{ t: 0, rot: -0.3 }, { t: 600, rot: -0.55, e: 'out' }], forearmR: [{ t: 0 }, { t: 900, rot: 2.0, e: 'inOut' }], head: [{ t: 0 }, { t: 600, rot: 0.06, e: 'out' }] }, show: { ...armOut, jug: [[0, true]] }, frames: { eyes: [[0, 'side']], mouth: [[0, 'smirk']] } },
+  strike_jug: { dur: 1400, tracks: { upperArmR: [{ t: 0, rot: -0.55 }, { t: 300, rot: -1.25, e: 'out' }], forearmR: [{ t: 0, rot: 2.0 }, { t: 300, rot: 2.6, e: 'out' }], head: [{ t: 0, rot: 0.06 }, { t: 300, rot: -0.2, y: -6, e: 'out' }, ...wiggle(400, 1400, 260, 0.03, -0.2, 'rot')] }, show: { ...armOut, jug: [[0, true]] }, frames: { eyes: [[0, 'closed']], mouth: [[0, 'o']] } },
+  recover_jug: { dur: 1500, tracks: { upperArmR: [{ t: 0, rot: -1.25 }, { t: 1200, rot: -0.3, e: 'inOut' }], forearmR: [{ t: 0, rot: 2.6 }, { t: 1200, e: 'inOut' }], head: [{ t: 0, rot: -0.2 }, { t: 900, e: 'inOut' }] }, show: { upperArmR: [[0, true], [1300, false]], forearmR: [[0, true], [1300, false]], jug: [[0, true], [1300, false]] }, frames: { eyes: [[0, 'calm']], mouth: [[0, 'grin']] } },
+  // the steamer hose works loose and sprays
+  windup_hose: { dur: 1100, tracks: { torso: [{ t: 0 }, ...wiggle(100, 1100, 120, 0.025)], head: [{ t: 0 }, { t: 400, rot: 0.1, e: 'out' }] }, frames: { eyes: [[0, 'down']], mouth: [[0, 'o']], brows: [[0, 'worried']] } },
+  strike_hose: { dur: 700, tracks: { torso: wiggle(0, 700, 80, 0.04), head: [{ t: 0, rot: 0.1 }, { t: 100, rot: -0.08, y: -8, e: 'out' }] }, frames: { eyes: [[0, 'wide']], mouth: [[0, 'grin']] } },
+  recover_hose: { dur: 1300, tracks: { torso: [{ t: 0 }, { t: 600, e: 'inOut' }], head: [{ t: 0, rot: -0.08 }, { t: 600, e: 'inOut' }] }, frames: { eyes: [[0, 'closed']], mouth: [[0, 'grin']] } },
+  // a porch story: settles in, talks forever
+  windup_porchStory: { dur: 900, tracks: { head: [{ t: 0 }, { t: 600, rot: -0.08, y: 4, e: 'inOut' }] }, frames: { eyes: [[0, 'calm']], mouth: [[0, 'smirk']], brows: [[0, 'raised']] } },
+  strike_porchStory: { dur: 4200, tracks: { head: talkHead(4200, 0.04) }, frames: { mouth: [[0, 'talk'], [500, 'smirk'], [800, 'talk'], [1900, 'grin'], [2300, 'talk'], [3400, 'smirk'], [3700, 'talk']], eyes: [[0, 'calm'], [2000, 'open'], [2600, 'calm']] } },
+  recover_porchStory: { dur: 1200, tracks: { head: [{ t: 0 }, { t: 400, y: 6, e: 'out' }, { t: 1200, e: 'inOut' }] }, frames: { mouth: [[0, 'grin']], eyes: [[0, 'closed']] } },
+  // His tell barely moves: the grin flickers and his eyes slide to the fan.
+  glance: { dur: 700, tracks: { head: [{ t: 0 }, { t: 150, rot: -0.03, e: 'out' }, { t: 550, rot: -0.03 }, { t: 700, e: 'inOut' }] }, frames: { eyes: [[0, 'side'], [520, 'calm']], mouth: [[0, 'flat'], [520, 'smirk']] } },
+};
+
 const OVERRIDES: Partial<Record<OpponentId, Record<string, Clip>>> = {
   devin: { glance: RING_CHECK },
   sage: SAGE,
   estelle: ESTELLE,
+  rob: ROB,
 };
 
 /** Moves whose clips are authored for aim L and mirrored for aim R. */

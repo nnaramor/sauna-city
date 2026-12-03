@@ -116,6 +116,17 @@ class AudioEngine {
     if (!this.ok()) return;
     for (const [f, g] of [[130, 0.12], [196, 0.06]] as const) this.tone({ type: 'triangle', f, f2: f * 0.97, dur, gain: g, a: 0.15 });
   }
+  /** A mosquito whine past your ear. */
+  buzz(dur = 0.8) {
+    if (!this.ok()) return;
+    this.tone({ type: 'sawtooth', f: 620, f2: 700, dur, gain: 0.035, a: 0.1 });
+    this.tone({ type: 'square', f: 1240, f2: 1180, dur: dur * 0.8, gain: 0.012, a: 0.1 });
+  }
+  /** Glug glug: a big drink from the jug. */
+  glug(n = 3) {
+    if (!this.ok()) return;
+    for (let i = 0; i < n; i++) setTimeout(() => this.tone({ type: 'sine', f: 180, f2: 90, dur: 0.16, gain: 0.35 }), i * 280);
+  }
   /** A long breath in (rising) or out (falling). */
   breath(inhale: boolean, dur = 1.8) {
     if (!this.ok()) return;

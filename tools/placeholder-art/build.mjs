@@ -14,6 +14,7 @@ import { fx, fx4, fxRoom, fxLizard } from './fx.mjs';
 import { devin, ivan, kumoyama, pekka } from './opponents.mjs';
 import { biohack, banya, sento, smoke } from './venues.mjs';
 import { sage, estelle, barrel, schvitz } from './cast6.mjs';
+import { rob, porch, fxRob } from './rob.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../../public/assets');
 const book = new Book();
@@ -37,6 +38,9 @@ sage(book);
 estelle(book);
 barrel(book);
 schvitz(book);
+rob(book);
+porch(book);
+fxRob(book);
 
 for (const [rel, svg] of book.files) {
   const p = join(root, rel);

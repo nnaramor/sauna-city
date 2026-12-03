@@ -3856,6 +3856,449 @@
           }
         }
       }
+    },
+    "rob": {
+      "origin": [
+        300,
+        600
+      ],
+      "scale": 1.04,
+      "parts": {
+        "legs": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 0,
+          "frames": {
+            "default": {
+              "src": "characters/rob/legs.svg",
+              "w": 486,
+              "h": 236,
+              "anchor": [
+                0.42,
+                0.059
+              ]
+            }
+          }
+        },
+        "torso": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 2,
+          "frames": {
+            "default": {
+              "src": "characters/rob/torso.svg",
+              "w": 392,
+              "h": 448,
+              "anchor": [
+                0.5,
+                0.879
+              ]
+            }
+          }
+        },
+        "sweatBody": {
+          "parent": "torso",
+          "pivot": [
+            300,
+            600
+          ],
+          "z": 3,
+          "alpha": 0,
+          "frames": {
+            "light": {
+              "src": "characters/rob/sweatBody_light.svg",
+              "w": 372,
+              "h": 432,
+              "anchor": [
+                0.5,
+                0.847
+              ]
+            },
+            "heavy": {
+              "src": "characters/rob/sweatBody_heavy.svg",
+              "w": 372,
+              "h": 432,
+              "anchor": [
+                0.5,
+                0.847
+              ]
+            }
+          }
+        },
+        "upperArmL": {
+          "parent": "torso",
+          "pivot": [
+            176,
+            302
+          ],
+          "z": 4,
+          "frames": {
+            "default": {
+              "src": "characters/rob/upperArmL.svg",
+              "w": 140,
+              "h": 222,
+              "anchor": [
+                0.643,
+                0.18
+              ]
+            }
+          }
+        },
+        "forearmL": {
+          "parent": "upperArmL",
+          "pivot": [
+            128,
+            446
+          ],
+          "z": 5,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/rob/forearmL.svg",
+              "w": 150,
+              "h": 208,
+              "anchor": [
+                0.28,
+                0.183
+              ]
+            }
+          }
+        },
+        "upperArmR": {
+          "parent": "torso",
+          "pivot": [
+            424,
+            302
+          ],
+          "z": 4,
+          "frames": {
+            "default": {
+              "src": "characters/rob/upperArmR.svg",
+              "w": 140,
+              "h": 222,
+              "anchor": [
+                0.357,
+                0.18
+              ]
+            }
+          }
+        },
+        "forearmR": {
+          "parent": "upperArmR",
+          "pivot": [
+            472,
+            446
+          ],
+          "z": 5,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/rob/forearmR.svg",
+              "w": 150,
+              "h": 208,
+              "anchor": [
+                0.72,
+                0.183
+              ]
+            }
+          }
+        },
+        "head": {
+          "parent": "torso",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 7,
+          "frames": {
+            "default": {
+              "src": "characters/rob/head.svg",
+              "w": 330,
+              "h": 352,
+              "anchor": [
+                0.5,
+                0.813
+              ]
+            }
+          }
+        },
+        "flush": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 8,
+          "alpha": 0,
+          "frames": {
+            "default": {
+              "src": "characters/rob/flush.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            }
+          }
+        },
+        "eyes": {
+          "parent": "head",
+          "pivot": [
+            300,
+            176
+          ],
+          "z": 9,
+          "frames": {
+            "open": {
+              "src": "characters/rob/eyes_open.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "side": {
+              "src": "characters/rob/eyes_side.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "down": {
+              "src": "characters/rob/eyes_down.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "closed": {
+              "src": "characters/rob/eyes_closed.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "calm": {
+              "src": "characters/rob/eyes_calm.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "squint": {
+              "src": "characters/rob/eyes_squint.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "wide": {
+              "src": "characters/rob/eyes_wide.svg",
+              "w": 156,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        },
+        "brows": {
+          "parent": "head",
+          "pivot": [
+            300,
+            146
+          ],
+          "z": 10,
+          "frames": {
+            "neutral": {
+              "src": "characters/rob/brows_neutral.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "angry": {
+              "src": "characters/rob/brows_angry.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "worried": {
+              "src": "characters/rob/brows_worried.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            },
+            "raised": {
+              "src": "characters/rob/brows_raised.svg",
+              "w": 152,
+              "h": 40,
+              "anchor": [
+                0.5,
+                0.55
+              ]
+            }
+          }
+        },
+        "mouth": {
+          "parent": "head",
+          "pivot": [
+            300,
+            236
+          ],
+          "z": 10,
+          "frames": {
+            "smirk": {
+              "src": "characters/rob/mouth_smirk.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "talk": {
+              "src": "characters/rob/mouth_talk.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "grunt": {
+              "src": "characters/rob/mouth_grunt.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "o": {
+              "src": "characters/rob/mouth_o.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "hum": {
+              "src": "characters/rob/mouth_hum.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "flat": {
+              "src": "characters/rob/mouth_flat.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "grin": {
+              "src": "characters/rob/mouth_grin.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            },
+            "blow": {
+              "src": "characters/rob/mouth_blow.svg",
+              "w": 108,
+              "h": 56,
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        },
+        "sweatHead": {
+          "parent": "head",
+          "pivot": [
+            300,
+            270
+          ],
+          "z": 12,
+          "alpha": 0,
+          "frames": {
+            "light": {
+              "src": "characters/rob/sweatHead_light.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            },
+            "heavy": {
+              "src": "characters/rob/sweatHead_heavy.svg",
+              "w": 232,
+              "h": 244,
+              "anchor": [
+                0.5,
+                0.902
+              ]
+            }
+          }
+        },
+        "jug": {
+          "parent": "forearmR",
+          "pivot": [
+            472,
+            446
+          ],
+          "z": 6,
+          "hidden": true,
+          "frames": {
+            "default": {
+              "src": "characters/rob/jug.svg",
+              "w": 104,
+              "h": 162,
+              "anchor": [
+                0.865,
+                -0.469
+              ]
+            }
+          }
+        }
+      }
     }
   },
   "venues": {
@@ -5011,6 +5454,235 @@
           "z": 2
         }
       }
+    },
+    "porch": {
+      "props": {
+        "bg": {
+          "src": "venues/porch/bg.svg",
+          "w": 920,
+          "h": 1720,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -100,
+            -160
+          ],
+          "layer": "back",
+          "z": 0
+        },
+        "door": {
+          "src": "venues/porch/door.svg",
+          "w": 216,
+          "h": 540,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            550,
+            204
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "towels": {
+          "src": "venues/porch/towels.svg",
+          "w": 120,
+          "h": 180,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            430,
+            286
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "chime": {
+          "src": "venues/porch/chime.svg",
+          "w": 100,
+          "h": 290,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            108
+          ],
+          "layer": "back",
+          "z": 1
+        },
+        "wire": {
+          "src": "venues/porch/wire.svg",
+          "w": 928,
+          "h": 70,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -104,
+            20
+          ],
+          "layer": "back",
+          "z": 2
+        },
+        "bulbGlow": {
+          "src": "venues/porch/bulbGlow.svg",
+          "w": 928,
+          "h": 70,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -104,
+            26
+          ],
+          "layer": "back",
+          "z": 2
+        },
+        "fan": {
+          "src": "venues/porch/fan.svg",
+          "w": 120,
+          "h": 176,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            300,
+            94
+          ],
+          "layer": "back",
+          "z": 3
+        },
+        "fanBlades": {
+          "src": "venues/porch/fanBlades.svg",
+          "w": 460,
+          "h": 460,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "pos": [
+            230,
+            230
+          ],
+          "layer": "back",
+          "z": 4
+        },
+        "rocker": {
+          "src": "venues/porch/rocker.svg",
+          "w": 250,
+          "h": 330,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -80,
+            476
+          ],
+          "layer": "back",
+          "z": 3
+        },
+        "benchUpper": {
+          "src": "venues/porch/benchUpper.svg",
+          "w": 932,
+          "h": 30,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -106,
+            830
+          ],
+          "layer": "back",
+          "z": 3
+        },
+        "benchLower": {
+          "src": "venues/porch/benchLower.svg",
+          "w": 932,
+          "h": 182,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -106,
+            924
+          ],
+          "layer": "mid",
+          "z": 2
+        },
+        "stoveGlow": {
+          "src": "venues/porch/stoveGlow.svg",
+          "w": 260,
+          "h": 100,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            510,
+            950
+          ],
+          "layer": "front",
+          "z": 0
+        },
+        "stove": {
+          "src": "venues/porch/stove.svg",
+          "w": 280,
+          "h": 340,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            480,
+            920
+          ],
+          "layer": "front",
+          "z": 1
+        },
+        "bucket": {
+          "src": "venues/porch/bucket.svg",
+          "w": 90,
+          "h": 140,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            426,
+            1090
+          ],
+          "layer": "front",
+          "z": 2
+        },
+        "towelStack": {
+          "src": "venues/porch/towelStack.svg",
+          "w": 170,
+          "h": 100,
+          "anchor": [
+            0,
+            0
+          ],
+          "pos": [
+            -50,
+            1110
+          ],
+          "layer": "front",
+          "z": 2
+        }
+      }
     }
   },
   "fx": {
@@ -5162,6 +5834,33 @@
       "src": "fx/lizard.svg",
       "w": 180,
       "h": 88,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "mosquito": {
+      "src": "fx/mosquito.svg",
+      "w": 120,
+      "h": 100,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "bbqSmoke": {
+      "src": "fx/bbqSmoke.svg",
+      "w": 260,
+      "h": 200,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "robPhoto": {
+      "src": "fx/robPhoto.svg",
+      "w": 400,
+      "h": 300,
       "anchor": [
         0.5,
         0.5

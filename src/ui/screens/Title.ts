@@ -5,7 +5,7 @@ import { settings, saveSettings } from '../settings';
 import { showSettings } from './Settings';
 import { showMap } from './Map';
 import { showCreator } from './Creator';
-import { save } from '../../save/store';
+import { save, commit } from '../../save/store';
 import { ICONS } from '../icons';
 import { haptic } from '../../platform/haptics';
 
@@ -35,6 +35,7 @@ export function showTitle(app: Application) {
     <div class="row">
       <button class="btn" id="settings">Settings</button>
       <button class="btn" id="how">How to play</button>
+      ${save.progress.pekka.beaten && !save.secrets.robUnlocked ? `<button class="btn" id="code">Passcode</button>` : ''}
     </div>
     ${isIOS() && !isStandalone() ? `<div class="install-tip">Install: tap <b>Share</b> → <b>Add to Home Screen</b> for full-screen and offline play.</div>` : ''}
     <div class="msg" id="msg"></div>
@@ -45,6 +46,7 @@ export function showTitle(app: Application) {
 
   el.querySelector('#settings')!.addEventListener('click', () => showSettings(() => showTitle(app)));
   el.querySelector('#how')!.addEventListener('click', () => showHowTo());
+  el.querySelector('#code')?.addEventListener('click', () => showPasscode(() => showTitle(app)));
   el.querySelector('#go')!.addEventListener('click', async () => {
     haptic('tap');
     audio.unlock();
@@ -64,6 +66,46 @@ export function showTitle(app: Application) {
     }
     if (!save.created) showCreator(() => showMap(app), { first: true });
     else showMap(app);
+  });
+}
+
+/** Letters only, so "sauna city, baby!" and "SAUNACITYBABY" both count. */
+export const passcodeOk = (s: string) => s.toUpperCase().replace(/[^A-Z]/g, '') === 'SAUNACITYBABY';
+
+function showPasscode(done: () => void) {
+  const m = document.createElement('div');
+  m.className = 'modal';
+  m.innerHTML = `
+    <form class="card passcode">
+      <h2>Passcode</h2>
+      <p>Somebody in North Carolina sent you a text.</p>
+      <input id="pc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••• •••• ••••" aria-label="Passcode">
+      <div class="pc-msg" aria-live="polite"></div>
+      <div class="row"><button type="button" class="btn" id="pc-x">Cancel</button><button class="btn primary" id="pc-go">Enter</button></div>
+    </form>`;
+  ui().append(m);
+  const input = m.querySelector('#pc') as HTMLInputElement;
+  const msg = m.querySelector('.pc-msg') as HTMLElement;
+  setTimeout(() => input.focus(), 50);
+  m.querySelector('#pc-x')!.addEventListener('click', () => m.remove());
+  m.querySelector('form')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!passcodeOk(input.value)) {
+      haptic('hit');
+      msg.textContent = 'Nope. Think porch.';
+      input.select();
+      return;
+    }
+    save.secrets.robUnlocked = true;
+    save.progress.rob.unlocked = true;
+    void commit();
+    haptic('success');
+    audio.win();
+    m.querySelector('.passcode')!.innerHTML = `<h2>Sauna city, baby.</h2><p>A pin just lit up in North Carolina. Rob’s porch is open.</p><button class="btn primary" id="pc-ok">Let’s go</button>`;
+    m.querySelector('#pc-ok')!.addEventListener('click', () => {
+      m.remove();
+      done();
+    });
   });
 }
 

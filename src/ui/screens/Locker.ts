@@ -12,6 +12,7 @@ import { showSettings } from './Settings';
 import { startBout } from './Bout';
 import { showResult, type AfterBout } from './Result';
 import { showCreator, playerPic } from './Creator';
+import { ASSET_BASE } from '../../render/AssetLoader';
 
 const ui = () => document.getElementById('ui')!;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
@@ -65,7 +66,7 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
             <div class="oc-name">${name}</div>
             <div class="oc-home">${opp.intro.home}</div>
           </div>
-          <div class="oc-taunt">“${opp.intro.taunt}”</div>
+          ${oppId === 'rob' ? robText() : `<div class="oc-taunt">“${opp.intro.taunt}”</div>`}
           ${
             p.beaten
               ? `<div class="mode"><button class="${!defense ? 'on' : ''}" data-mode="0">Rematch</button><button class="${defense ? 'on' : ''}" data-mode="1">Title defense <em>+25% SE</em></button></div>
@@ -117,6 +118,26 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
   };
   render();
   if (after) showResult(app, oppId, after, render);
+  else if (oppId === 'rob' && save.progress.rob.attempts === 0) {
+    // First visit: his invitation arrives as a text.
+    const m = document.createElement('div');
+    m.className = 'modal text-invite';
+    m.innerHTML = `<div class="phone"><div class="ph-head"><span class="ph-av">R</span><b>${name}</b><small>now</small></div>${robText()}<div class="ph-hint">Tap to head over</div></div>`;
+    ui().append(m);
+    haptic('success');
+    audio.auxTap();
+    m.addEventListener('click', () => m.remove());
+  }
+}
+
+/** Rob's text: the porch photo, "Sauna city baby.", and the reactions it got. */
+function robText() {
+  return `<div class="sms">
+    <img class="sms-photo" alt="Rob in his silver steam tent on the back porch" src="${ASSET_BASE}fx/robPhoto.svg">
+    <div class="sms-bubble">Sauna city baby.</div>
+    <div class="sms-react"><span>😅</span><span>‼️</span><span>❤️</span><em>4</em></div>
+    <div class="sms-reply">Reply</div>
+  </div>`;
 }
 
 function sheet(title: string, body: string) {

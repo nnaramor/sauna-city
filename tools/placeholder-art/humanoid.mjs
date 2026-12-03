@@ -47,13 +47,13 @@ export function humanoid(book, id, L) {
 <path d="M196 548 C 258 566, 342 566, 404 548 L 424 646 C 342 662, 258 662, 176 646 Z" fill="${L.towel}" ${STROKE}/>
 <path d="M190 600 C 260 614, 340 614, 412 600 L 416 618 C 340 632, 260 632, 186 618 Z" fill="${L.stripe}"/>
 <path d="M330 560 C 340 590, 344 620, 340 654" fill="none" ${THIN} opacity="0.5"/>`;
-  const torso = `
+  const torso = L.torsoBody ? `<path d="M266 214 L334 214 L344 268 L256 268 Z" fill="${skin}" ${STROKE}/>${L.torsoBody}` : `
 <path d="M266 214 L334 214 L344 268 L256 268 Z" fill="${skin}" ${STROKE}/>
 ${body.g(chest + muscles + hair + towelTorso + `<ellipse cx="236" cy="330" rx="30" ry="12" fill="${hi}" opacity="0.4" transform="rotate(-18 236 330)"/>`)}
 ${L.torsoExtra ?? ''}`;
 
   // ---------------------------------------------------------- legs
-  const legs = body.g(`
+  const legs = L.legsBody ?? body.g(`
 <path d="M214 640 L 200 790 C 200 806, 250 806, 250 790 L 262 640 Z" fill="${skin}" ${STROKE}/>
 <path d="M386 640 L 400 790 C 400 806, 350 806, 350 790 L 338 640 Z" fill="${skin}" ${STROKE}/>
 <ellipse cx="222" cy="806" rx="40" ry="16" fill="${skin}" ${STROKE}/>
@@ -108,6 +108,7 @@ ${L.torsoExtra ?? ''}`;
     flat: `<path d="M270 236 C 285 232, 315 232, 330 236" fill="none" ${STROKE}/>`,
     grin: `<path d="M258 224 C 280 230, 320 230, 342 224 C 338 252, 318 262, 300 262 C 282 262, 262 252, 258 224 Z" fill="#fff" ${STROKE}/><path d="M262 238 L 338 238" ${THIN}/>`,
     blow: `<ellipse cx="300" cy="236" rx="9" ry="9" fill="#7a2a22" ${STROKE}/>`,
+    ...(L.mouths ?? {}),
   };
   const flush = `
 <ellipse cx="246" cy="214" rx="28" ry="16" fill="#ff3b3b" opacity="0.55"/>
@@ -146,8 +147,8 @@ ${ring ? `<path d="M176 574 C 182 576, 190 578, 194 582" stroke="${ring}" stroke
   const FORE_L_BOX = arm.box([92, 414, 138, 196]);
 
   const parts = [
-    { id: 'legs', parent: null, pivot: [300, 600], z: 0, frames: { default: { box: body.box([150, 590, 300, 236]), body: legs } } },
-    { id: 'torso', parent: null, pivot: [300, 600], z: 2, frames: { default: { box: body.box([118, 206, 364, 470]), body: torso } } },
+    { id: 'legs', parent: null, pivot: [300, 600], z: 0, frames: { default: { box: L.legsBox ?? body.box([150, 590, 300, 236]), body: legs } } },
+    { id: 'torso', parent: null, pivot: [300, 600], z: 2, frames: { default: { box: L.torsoBox ?? body.box([118, 206, 364, 470]), body: torso } } },
     { id: 'sweatBody', parent: 'torso', pivot: [300, 600], z: 3, alpha: 0, frames: { light: { box: BODY_BOX, body: sweatBodyLight }, heavy: { box: BODY_BOX, body: sweatBodyHeavy } } },
     { id: 'upperArmL', parent: 'torso', pivot: shoulderL, z: 4, frames: { default: { box: UPPER_L_BOX, body: upperL } } },
     { id: 'forearmL', parent: 'upperArmL', pivot: ELBOW_L, z: 5, frames: { default: { box: FORE_L_BOX, body: foreL } } },
@@ -160,6 +161,7 @@ ${ring ? `<path d="M176 574 C 182 576, 190 578, 194 582" stroke="${ring}" stroke
     { id: 'mouth', parent: 'head', pivot: [300, 236], z: 10, frames: Object.fromEntries(Object.entries(mouths).map(([k, b]) => [k, { box: MOUTH_BOX, body: b }])) },
     { id: 'sweatHead', parent: 'head', pivot: [300, 270], z: 12, alpha: 0, frames: { light: { box: [184, 50, 232, 244], body: sweatHeadLight }, heavy: { box: [184, 50, 232, 244], body: sweatHeadHeavy } } },
   ];
+  if (L.armsHidden) for (const p of parts) if (/^(upper|fore)arm/.test(p.id)) p.hidden = true;
   if (L.overFace) parts.push({ id: 'overFace', parent: 'head', pivot: [300, 270], z: 11, frames: { default: { box: L.overFace.box, body: L.overFace.body } } });
   if (L.headTop) parts.push({ id: 'headTop', parent: 'head', pivot: [300, 270], z: 11, frames: { default: { box: L.headTop.box, body: L.headTop.body } } });
 

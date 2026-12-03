@@ -72,6 +72,24 @@ export const TUNING = {
       bareWindowMul: 0.75,
       bareBalanceKick: 0.35,
     },
+    /** Mosquito (the porch): buzzes around, then lands on you. Tap it to swat it before it bites. */
+    mosquito: {
+      buzzMs: 2000, // flying loops on screen (you can swat it in the air too, but it's harder to hit)
+      windowMs: 1500, // landed: swat it before it bites
+      perfectFrac: 0.45,
+      missHeat: 3,
+      missItchS: 3,
+    },
+    /** BBQ smoke from next door: it pulls your head toward the yard. Stay centered until it drifts off. */
+    bbq: {
+      durS: 4.5,
+      /** Pull on your head toward the smell (same units as tilt control). */
+      pull: 0.85,
+      /** Your head this far toward the grill and you've been lured. */
+      lureAt: 0.78,
+      missHeat: 4,
+      missBlurS: 1.2,
+    },
     /** Flatulence: a green cloud drifts along the bench. Frond it away (at him is better) or hold your breath. */
     fart: {
       driftMs: 2200, // the cloud rolls along the bench toward you
@@ -277,6 +295,14 @@ export const TUNING = {
       gapMul: { cool: 1, warming: 0.9, cooking: 0.82, breaking: 0.75 },
       tauntEveryS: [7, 12],
     },
+    rob: {
+      // He never wants to leave: an enormous exit time, and tells that barely move.
+      exitRangeGameMin: [62, 72],
+      concealment: 0.75,
+      gapS: [3.4, 5.6],
+      gapMul: { cool: 1, warming: 0.92, cooking: 0.85, breaking: 0.8 },
+      tauntEveryS: [6, 10],
+    },
     sage: {
       exitRangeGameMin: [15, 19],
       concealment: 0.18,
@@ -338,10 +364,11 @@ export const TUNING = {
       allowOverlap: true,
     },
     porch: {
-      baseHeatRate: 0.3,
-      timeScale: 12,
+      // Not a sauna at all: North Carolina in August. You sweat anyway.
+      baseHeatRate: 0.56,
+      timeScale: 13,
       seMul: 3.0,
-      hazards: { sweatEveryS: [5, 9], fungusEveryS: [9, 14] },
+      hazards: { sweatEveryS: [5, 8], mosquitoEveryS: [6, 10], bbqEveryS: [24, 36] },
       allowOverlap: true,
     },
   },

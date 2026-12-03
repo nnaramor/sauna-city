@@ -2117,3 +2117,64 @@ button {
 .fungus-creep.spread { opacity: 0; transform: scale(2.2); transition: opacity 0.9s, transform 0.9s; }
 .hud .move-btn.warn, button.warn { animation: feet-warn 0.45s ease-in-out infinite alternate; }
 @keyframes feet-warn { to { box-shadow: 0 0 0 6px rgba(110, 230, 60, 0.85), 0 0 22px rgba(110, 230, 60, 0.9); } }
+
+/* ---------------------------------------------------------------- Rob's porch: mosquitoes, BBQ smoke, reactions */
+.mosquito {
+  position: absolute; width: 64px; height: 54px; margin: -27px 0 0 -32px; padding: 0;
+  border: 0; background: none; z-index: 6; pointer-events: auto; touch-action: none;
+  transition: transform 0.25s, opacity 0.35s;
+}
+.mosquito::before { content: ''; position: absolute; inset: -18px; border-radius: 50%; }
+.mosquito img { width: 100%; height: 100%; animation: mq-wings 0.06s linear infinite alternate; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)); }
+@keyframes mq-wings { to { transform: scaleX(0.9) translateY(-1px); } }
+.mosquito.landed img { animation: none; }
+.mosquito.landed::after {
+  content: ''; position: absolute; inset: -10px; border-radius: 50%;
+  border: 3px solid #ff4a3a; animation: mq-ring 0.5s ease-out infinite;
+}
+@keyframes mq-ring { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+.mosquito.squashed { transform: scale(1.4, 0.2); opacity: 0; }
+.mosquito.bit { transform: translateY(-120px) scale(0.6); opacity: 0; }
+
+.bbq-smoke {
+  position: absolute; top: 18%; width: 70%; height: 46%; pointer-events: none; z-index: 2;
+  animation: bbq-in 1.2s ease-out both; transition: opacity 0.6s;
+}
+.bbq-smoke.from-l { left: -8%; }
+.bbq-smoke.from-r { right: -8%; transform: scaleX(-1); }
+.bbq-smoke img { position: absolute; width: 70%; opacity: 0.85; animation: bbq-drift 3s ease-in-out infinite alternate; }
+.bbq-smoke img:nth-child(1) { left: -10%; top: 30%; }
+.bbq-smoke img:nth-child(2) { left: 20%; top: 5%; animation-delay: -1s; width: 60%; }
+.bbq-smoke img:nth-child(3) { left: 5%; top: 55%; animation-delay: -2s; width: 55%; }
+.bbq-smoke b { position: absolute; left: 6%; top: 40%; font-size: 40px; animation: bbq-drift 1.6s ease-in-out infinite alternate; }
+.bbq-smoke.from-r b { transform: scaleX(-1); }
+.bbq-smoke.gone { opacity: 0; }
+@keyframes bbq-in { from { opacity: 0; } }
+@keyframes bbq-drift { to { transform: translate(8%, -6%) scale(1.08); } }
+
+.react-float { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); display: flex; gap: 8px; pointer-events: none; z-index: 6; }
+.react-float span {
+  font-size: 34px; background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 2px 8px;
+  animation: react-up 2.2s ease-out calc(var(--i) * 0.12s) both;
+}
+@keyframes react-up { from { transform: translateY(40px) scale(0.4); opacity: 0; } 20% { transform: translateY(0) scale(1.1); opacity: 1; } 80% { opacity: 1; } to { transform: translateY(-80px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mosquito img { animation: none; } }
+
+/* ---------------------------------------------------------------- Rob's text message */
+.sms { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 6px; }
+.sms-photo { width: 78%; border-radius: 16px; border: 3px solid var(--ink); display: block; }
+.sms-bubble { background: #e9e9ee; color: #111; padding: 8px 14px; border-radius: 18px 18px 18px 4px; font: 600 16px/1.2 -apple-system, system-ui, sans-serif; }
+.sms-react { display: flex; align-items: center; gap: 2px; background: #fff; border: 2px solid #d8d8de; border-radius: 999px; padding: 1px 8px; font-size: 15px; margin-left: 10px; }
+.sms-react em { font: 600 13px -apple-system, system-ui, sans-serif; color: #555; margin-left: 4px; font-style: normal; }
+.sms-reply { align-self: flex-start; margin-top: 2px; padding: 4px 14px; border-radius: 999px; background: #2f6fd6; color: #fff; font: 600 13px -apple-system, system-ui, sans-serif; }
+.text-invite { display: grid; place-items: center; background: rgba(10, 14, 20, 0.7); }
+.text-invite .phone { width: min(330px, 86vw); background: #fff; border-radius: 30px; border: 4px solid var(--ink); padding: 14px 16px 18px; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.3); animation: bubble-in 0.25s ease-out; }
+.ph-head { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #e3e3e8; margin-bottom: 8px; font-family: -apple-system, system-ui, sans-serif; color: #111; }
+.ph-head small { margin-left: auto; color: #888; }
+.ph-av { width: 30px; height: 30px; border-radius: 50%; background: #9ea5b0; color: #fff; display: grid; place-items: center; font-weight: 800; }
+.ph-hint { margin-top: 12px; text-align: center; color: #888; font: 600 12px -apple-system, system-ui, sans-serif; }
+.text-invite .sms-photo { width: 100%; }
+.passcode { width: min(340px, 88vw); display: flex; flex-direction: column; gap: 10px; text-align: center; }
+.passcode input { font: 800 20px/1 inherit; font-family: inherit; text-align: center; letter-spacing: 0.08em; padding: 12px; border-radius: 12px; border: 3px solid var(--ink); text-transform: uppercase; }
+.passcode .pc-msg { min-height: 1.2em; color: #c0392b; font-weight: 800; }
+.passcode .row { display: flex; gap: 10px; justify-content: center; }

@@ -83,7 +83,8 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
         if (sim.heat < 60) schedule({ type: 'door' }, react() * 1.5);
         else doorWatch = true;
       } else if (e.type === 'hazardWindow' && !rng.chance(skill.miss)) {
-        schedule({ type: e.hazard.kind === 'sweat' ? 'towel' : 'feet' }, react());
+        if (e.hazard.kind === 'mosquito') schedule({ type: 'swat', id: e.hazard.id }, react());
+        else schedule({ type: e.hazard.kind === 'sweat' ? 'towel' : 'feet' }, react());
       } else if (e.type === 'subStrike' && !rng.chance(skill.miss)) {
         const correct: 'L' | 'R' = e.aim === 'L' ? 'R' : 'L';
         const side = rng.chance(skill.wrongSide) ? e.aim : correct;

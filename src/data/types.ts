@@ -54,7 +54,7 @@ export interface MoveDef {
   /** still: head wander multiplier while it runs (restlessness). */
   stillWander?: number;
   /** How the scene draws it. */
-  fx?: 'whip' | 'flurry' | 'mist' | 'wave' | 'infrared' | 'psych' | 'silence' | 'calm' | 'aux' | 'stoke' | 'bench' | 'inhale' | 'haze' | 'chatter' | 'drum';
+  fx?: 'whip' | 'flurry' | 'mist' | 'wave' | 'infrared' | 'psych' | 'silence' | 'calm' | 'aux' | 'stoke' | 'bench' | 'inhale' | 'haze' | 'chatter' | 'drum' | 'fan' | 'hype' | 'jug';
   windupMs: number;
   strikeMs: number;
   recoverMs: number;
@@ -128,7 +128,11 @@ export interface VenueDef {
   steamDensity: number;
   hazards: {
     sweatEveryS: readonly [number, number];
-    fungusEveryS: readonly [number, number];
+    /** Leave out where there's no floor to creep across (the porch deck has mosquitoes instead). */
+    fungusEveryS?: readonly [number, number];
+    /** Outdoors: mosquitoes land on you (tap to swat), and the neighbour's BBQ smoke pulls your head toward the yard. */
+    mosquitoEveryS?: readonly [number, number];
+    bbqEveryS?: readonly [number, number];
     /** Room hazards; leave out for none at this venue. */
     fartEveryS?: readonly [number, number];
     lightsEveryS?: readonly [number, number];

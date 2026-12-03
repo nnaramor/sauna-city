@@ -8,13 +8,15 @@ import type { ItemId, OpponentId } from '../src/data/types';
  * Campaign balance: each opponent with the kit a player plausibly owns when they reach him
  * (bought with SE from the opponents before). Target: a good player wins 1 in 2–4 tries.
  */
-export const KITS: Record<Exclude<OpponentId, 'brody' | 'rob'>, { loadout: ItemId[]; tiers: Partial<Record<ItemId, number>> }> = {
+export const KITS: Record<Exclude<OpponentId, 'brody'>, { loadout: ItemId[]; tiers: Partial<Record<ItemId, number>> }> = {
   devin: { loadout: ['towel', 'ladle'], tiers: { towel: 0, ladle: 1 } },
   sage: { loadout: ['towel', 'ladle'], tiers: { towel: 1, ladle: 1 } },
   estelle: { loadout: ['towel', 'ladle', 'flipflops'], tiers: { towel: 1, ladle: 1, flipflops: 0 } },
   ivan: { loadout: ['towel', 'ladle', 'flipflops'], tiers: { towel: 1, ladle: 2, flipflops: 0 } },
   kumoyama: { loadout: ['towel', 'ladle', 'frond'], tiers: { towel: 1, ladle: 2, frond: 0 } },
   pekka: { loadout: ['towel', 'ladle', 'frond', 'flipflops'], tiers: { towel: 2, ladle: 2, frond: 1, flipflops: 1 } },
+  // the secret boss: everything maxed-ish
+  rob: { loadout: ['towel', 'ladle', 'frond', 'flipflops'], tiers: { towel: 2, ladle: 2, frond: 2, flipflops: 1 } },
 };
 
 const N = Number((globalThis as any).process.env.BOT_N ?? 160);

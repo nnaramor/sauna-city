@@ -136,7 +136,7 @@ export function showMap(app: Application) {
         <div class="vc-circ">???</div>
         <div class="vc-name">A screened porch</div>
         <div class="vc-place">${w.place}</div>
-        <div class="vc-blurb">Somebody down here never wants to leave. You'll need the passcode.</div>
+        <div class="vc-blurb">Somebody down here never wants to leave. Enter his passcode on the title screen.</div>
         <button class="btn" disabled>🔒 Locked</button>`;
       return;
     }

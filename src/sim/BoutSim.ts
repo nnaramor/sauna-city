@@ -32,10 +32,11 @@ export type Command =
   | { type: 'lie' }
   | { type: 'door' }
   | { type: 'switch' }
-  | { type: 'shush'; id: number };
+  | { type: 'shush'; id: number }
+  | { type: 'swat'; id: number };
 
-export type HazardKind = 'sweat' | 'fungus' | 'fart';
-export type RoomEvent = 'lights' | 'door';
+export type HazardKind = 'sweat' | 'fungus' | 'fart' | 'mosquito';
+export type RoomEvent = 'lights' | 'door' | 'bbq';
 export type Outcome = 'win' | 'passout' | 'walkout';
 export type MovePhase = 'windup' | 'strike' | 'recover';
 
@@ -117,6 +118,8 @@ export type SimEvent =
   | { type: 'lizardFled' }
   | { type: 'chatter'; bubble: ChatBubble }
   | { type: 'shush'; id: number }
+  | { type: 'swat'; id: number; hit: boolean }
+  | { type: 'bbq'; on: boolean; side?: Side; result?: 'perfect' | 'lured' }
   | { type: 'haze'; s: number }
   | { type: 'hourglass'; s: number }
   | { type: 'plunge'; round: number; hisS: number }
@@ -179,6 +182,8 @@ export class BoutSim {
   /** Room hazards. */
   lights = { on: false, t: 0 };
   door = { open: false, t: 0 };
+  /** Neighbour's BBQ smoke: which side it drifts from and how long it's been pulling. */
+  bbq = { on: false, t: 0, side: 'R' as Side };
   /** Holding your breath (press-and-hold) and how long you've held through the current cloud. */
   hold = { pressed: false, heldMs: 0 };
   /** The live lizard talisman: still on the bench? */
@@ -264,6 +269,8 @@ export class BoutSim {
       fart: first(hz.fartEveryS),
       lights: first(hz.lightsEveryS),
       door: first(hz.doorEveryS),
+      mosquito: first(hz.mosquitoEveryS) * 0.6,
+      bbq: first(hz.bbqEveryS),
     };
     const tut = this.tutorial;
     if (tut) {
@@ -271,7 +278,7 @@ export class BoutSim {
       this.nextSpawn.sweat = tut.sweatFromS;
       this.nextSpawn.fungus = tut.fungusFromS;
       // room hazards wait until the lesson's over
-      for (const k of ['fart', 'lights', 'door'] as const) this.nextSpawn[k] += tut.untilS;
+      for (const k of ['fart', 'lights', 'door', 'bbq'] as const) this.nextSpawn[k] += tut.untilS;
     }
   }
 
@@ -472,6 +479,8 @@ export class BoutSim {
         cy += (this.rng.next() - 0.5) * 1.0;
       }
     }
+
+    if (this.bbq.on) cx += T.hazards.bbq.pull * (this.bbq.side === 'L' ? -1 : 1) * Math.min(1, this.bbq.t / 0.8);
 
     const decay = Math.exp(-dt * 6);
     this.kickV.x *= decay;
@@ -706,12 +715,13 @@ export class BoutSim {
   /** Things demanding a reaction right now: his move (windup/strike), live hazards, the lights or door. */
   get busyCount() {
     const m = this.move;
-    return (m && m.phase !== 'recover' ? 1 : 0) + this.hazards.length + (this.lights.on ? 1 : 0) + (this.door.open ? 1 : 0);
+    return (m && m.phase !== 'recover' ? 1 : 0) + this.hazards.length + (this.lights.on ? 1 : 0) + (this.door.open ? 1 : 0) + (this.bbq.on ? 1 : 0);
   }
 
   private stepHazards(dt: number) {
     const v = this.cfg.venue;
-    for (const kind of ['sweat', 'fungus', 'fart'] as HazardKind[]) {
+    for (const kind of ['sweat', 'fungus', 'fart', 'mosquito'] as HazardKind[]) {
+      if (this.nextSpawn[kind] === Infinity) continue;
       this.nextSpawn[kind] -= dt * this.rushRate;
       if (this.nextSpawn[kind] > 0) continue;
       const busy =
@@ -724,7 +734,7 @@ export class BoutSim {
         continue;
       }
       this.spawnHazard(kind);
-      const range = kind === 'sweat' ? v.hazards.sweatEveryS : kind === 'fungus' ? v.hazards.fungusEveryS : v.hazards.fartEveryS!;
+      const range = { sweat: v.hazards.sweatEveryS, fungus: v.hazards.fungusEveryS, fart: v.hazards.fartEveryS, mosquito: v.hazards.mosquitoEveryS }[kind]!;
       this.nextSpawn[kind] = this.rng.range(range[0], range[1]) * T.pace.hazardEveryMul;
     }
 
@@ -747,6 +757,7 @@ export class BoutSim {
         this.emit({ type: 'hazardResolved', hazard: h, result: 'miss' });
         if (h.kind === 'sweat') this.applyEffect({ heat: H.sweat.missHeat, blurS: H.sweat.missBlurS }, 'sweat');
         else if (h.kind === 'fungus') this.applyEffect({ heat: H.fungus.missHeat, itchS: H.fungus.missItchS }, 'fungus');
+        else if (h.kind === 'mosquito') this.applyEffect({ heat: H.mosquito.missHeat, itchS: H.mosquito.missItchS }, 'mosquito');
         else this.applyEffect({ heat: H.fart.missHeat, blurS: H.fart.missBlurS }, 'fart');
       }
     }
@@ -761,6 +772,9 @@ export class BoutSim {
     } else if (kind === 'fungus') {
       teleMs = H.fungus.creepMs;
       windowMs = H.fungus.windowMs * (this.mod('flipflops')?.windowMul ?? H.fungus.bareWindowMul);
+    } else if (kind === 'mosquito') {
+      teleMs = H.mosquito.buzzMs;
+      windowMs = H.mosquito.windowMs;
     } else {
       teleMs = H.fart.driftMs;
       windowMs = H.fart.windowMs;
@@ -814,6 +828,7 @@ export class BoutSim {
         this.emit({ type: 'door', open: true });
       }
     }
+    this.stepBbq(dt);
     if (this.lights.on) {
       this.lights.t += dt;
       if (this.lights.t >= H.lights.maxS) {
@@ -831,6 +846,47 @@ export class BoutSim {
         this.emit({ type: 'door', open: false, by: 'auto' });
       }
     }
+  }
+
+  /** The neighbour fires up the grill: the smell pulls your head toward the yard. */
+  private stepBbq(dt: number) {
+    const B = T.hazards.bbq;
+    const r = this.cfg.venue.hazards.bbqEveryS;
+    if (!r) return;
+    if (!this.bbq.on) {
+      this.nextSpawn.bbq -= dt;
+      if (this.nextSpawn.bbq > 0) return;
+      const m = this.move;
+      if ((m && m.def.kind === 'still' && m.phase !== 'recover') || this.busyCount >= T.pace.maxBusy) {
+        this.nextSpawn.bbq = 1;
+        return;
+      }
+      this.nextSpawn.bbq = this.rng.range(r[0], r[1]) * T.pace.hazardEveryMul;
+      this.bbq = { on: true, t: 0, side: this.rng.chance(0.5) ? 'L' : 'R' };
+      this.emit({ type: 'bbq', on: true, side: this.bbq.side });
+      return;
+    }
+    this.bbq.t += dt;
+    const toward = this.head.x * (this.bbq.side === 'L' ? -1 : 1);
+    if (toward >= B.lureAt) {
+      this.bbq.on = false;
+      this.emit({ type: 'bbq', on: false, result: 'lured' });
+      this.applyEffect({ heat: B.missHeat, blurS: B.missBlurS }, 'bbq');
+    } else if (this.bbq.t >= B.durS) {
+      this.bbq.on = false;
+      this.registerPerfect('bbq');
+      this.emit({ type: 'bbq', on: false, result: 'perfect' });
+    }
+  }
+
+  private doSwat(id: number) {
+    const h = this.hazards.find((x) => x.id === id && x.kind === 'mosquito');
+    if (!h) return;
+    this.removeHazard(h);
+    const perfect = h.phase === 'window' && h.t <= h.windowMs * T.hazards.mosquito.perfectFrac;
+    if (perfect) this.registerPerfect('mosquito');
+    this.emit({ type: 'swat', id, hit: true });
+    this.emit({ type: 'hazardResolved', hazard: h, result: perfect ? 'perfect' : 'ok' });
   }
 
   private doSwitch() {
@@ -875,6 +931,7 @@ export class BoutSim {
     if (this.lie.on) this.setLie(false);
     if (this.lights.on) this.lights = { on: false, t: 0 };
     if (this.door.open) this.door = { open: false, t: 0 };
+    this.bbq.on = false;
     this.head.x = this.head.y = 0;
     this.emit({ type: 'plunge', round: this.round, hisS });
   }
@@ -954,6 +1011,7 @@ export class BoutSim {
     }
     if (this.stunS > 0) return;
     if (c.type === 'shush') return this.doShush(c.id);
+    if (c.type === 'swat') return this.doSwat(c.id);
     if (c.type === 'bench') return this.doBench(c.dir);
     if (this.bench.moveS > 0) return; // mid-climb
     // Incense haze: everything you do lands a beat late.

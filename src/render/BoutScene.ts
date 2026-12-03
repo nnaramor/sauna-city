@@ -92,6 +92,10 @@ export class BoutScene {
   private beads = new Map<number, Sprite>();
   /** Foot fungus: a DOM blob creeping in from the side, just above the button tray (the floor itself is hidden under the HUD). */
   private fungi = new Map<number, { el: HTMLElement; destroy: () => void }>();
+  /** Rob's porch: the ceiling fan blades (spin until he pulls the chain), BBQ smoke. */
+  private fanBlades: Container | null = null;
+  private fanSpin = 1;
+  private bbqEl: HTMLElement | null = null;
   private snap: { s: Sprite; done: boolean; result: 'hit' | 'dodged' | null; to: { x: number; y: number }; aim: 'L' | 'R' } | null = null;
   private waves: Array<{ s: Sprite; t: number; dur: number; y0: number; y1: number; up: boolean }> = [];
   private drops: Array<{ s: Sprite; vy: number; vx: number; life: number }> = [];
@@ -159,6 +163,18 @@ export class BoutScene {
       s.position.set(p.pos[0], p.pos[1]);
       ({ back: this.back, mid: this.mid, front: this.front })[p.layer].addChild(s);
       this.props.set(id, s);
+    }
+    {
+      const blades = this.props.get('fanBlades');
+      if (blades) {
+        const c = new Container();
+        c.position.set(360, 176);
+        c.scale.set(1, 0.2);
+        blades.parent!.addChildAt(c, blades.parent!.getChildIndex(blades));
+        c.addChild(blades);
+        blades.position.set(0, 0);
+        this.fanBlades = c;
+      }
     }
     // ---- room hazard props: door + light switch on the wall beside him
     {
@@ -458,6 +474,8 @@ export class BoutScene {
         else if (def.kind === 'still') this.once('still', '<b>Don’t flinch.</b> Keep centered and touch nothing until it passes.', 3.6);
         else if (def.kind === 'dodge' && def.aimFixed) this.once('fixedDodge', 'Watch where it’s aimed — <b>swipe</b> to the other side', 3);
         if (def.fx === 'calm') this.once('calm', 'Total calm: his tells are hidden. <b>Survive it.</b>', 3.2);
+        if (def.fx === 'fan') this.once('fan', 'He’s reaching for the fan chain — his arm’s out of the tent. <b>LADLE</b> him!', 3.4);
+        if (def.fx === 'jug') this.once('jug', 'Water break: he’s cooling off. Both hands on the jug — <b>LADLE</b> him!', 3.4);
         if (def.fx === 'infrared' || def.fx === 'stoke' || def.fx === 'inhale') this.once('hot', 'He’s heating the room — <b>LADLE</b> him while he’s busy!', 3.2);
         if (e.callout) this.say(e.callout, 'shout');
         break;
@@ -532,6 +550,10 @@ export class BoutScene {
         } else if (e.hazard.kind === 'sweat') {
           audio.drip();
           this.spawnBead(e.hazard);
+        } else if (e.hazard.kind === 'mosquito') {
+          audio.buzz();
+          this.spawnMosquito(e.hazard);
+          this.once('mosquito', 'Mosquito! <b>Tap it</b> when it lands on you.', 3.2);
         } else {
           this.spawnFungus(e.hazard);
           this.once('fungus', 'Foot fungus creeping in! Tap <b>FEET</b> when it reaches you', 3.5);
@@ -547,7 +569,7 @@ export class BoutScene {
           this.hud.callout('PERFECT!', 'good');
         } else if (e.result === 'miss') {
           audio.fail();
-          this.hud.callout(e.hazard.kind === 'sweat' ? 'SWEAT IN YOUR EYES' : 'ITCHY!', 'bad');
+          this.hud.callout(e.hazard.kind === 'sweat' ? 'SWEAT IN YOUR EYES' : e.hazard.kind === 'mosquito' ? 'BITTEN!' : 'ITCHY!', 'bad');
         }
         break;
       case 'towel':
@@ -662,6 +684,26 @@ export class BoutScene {
         this.once('chatter', 'She won’t stop talking: <b>tap the bubbles</b> away. Each one left up makes you hotter.', 3.6);
         break;
       }
+      case 'swat':
+        audio.splat();
+        haptic('tap');
+        break;
+      case 'bbq':
+        if (e.on) {
+          this.showBbq(e.side ?? 'L');
+          this.hud.callout('SMELL THAT?', 'info');
+          this.once('bbq', 'Somebody’s smoking a brisket. Don’t drift toward it: <b>stay centered</b> until the smoke clears.', 3.8);
+        } else {
+          this.hideBbq();
+          if (e.result === 'lured') {
+            audio.fail();
+            this.hud.callout('LURED BY THE BBQ', 'bad');
+          } else {
+            audio.perfect();
+            this.hud.callout('RESISTED!', 'good');
+          }
+        }
+        break;
       case 'shush': {
         const b = this.bubbleEls.get(e.id);
         this.bubbleEls.delete(e.id);
@@ -815,7 +857,66 @@ export class BoutScene {
       case 'haze':
         this.steam.burst(SEAT.x, SEAT.y - 120, 18, 1.2);
         break;
+      case 'fan':
+        audio.crack();
+        this.hud.callout('FAN OFF', 'info');
+        this.once('fanOff', 'No breeze: the porch heats up <b>faster</b> for a while.', 3.2);
+        break;
+      case 'hype':
+        audio.bell();
+        haptic('hit');
+        this.shake = Math.max(this.shake, 10);
+        this.hud.callout('SAUNA CITY, BABY!', 'bad');
+        this.reactions();
+        break;
+      case 'jug':
+        audio.glug(4);
+        break;
     }
+  }
+
+  /** "Sauna city, baby!" — the reaction emoji float up like the text thread. */
+  private reactions() {
+    const row = document.createElement('div');
+    row.className = 'react-float';
+    row.innerHTML = ['😅', '‼️', '❤️'].map((e, i) => `<span style="--i:${i}">${e}</span>`).join('');
+    this.overlayEl.append(row);
+    setTimeout(() => row.remove(), 2200);
+  }
+
+  private spawnMosquito(h: HazardInst) {
+    const b = document.createElement('button');
+    b.className = 'mosquito';
+    b.setAttribute('aria-label', 'Swat the mosquito');
+    b.innerHTML = `<img alt="" src="${ASSET_BASE + getManifest().fx.mosquito.src}">`;
+    b.addEventListener('pointerdown', (ev) => {
+      ev.stopPropagation();
+      ev.preventDefault();
+      this.sim.send({ type: 'swat', id: h.id });
+    });
+    // each one wanders its own path, then lands somewhere on your arms or shoulders
+    const seed = (h.id * 9301 + 49297) % 233280;
+    b.dataset.ax = String(0.18 + ((seed % 100) / 100) * 0.64);
+    b.dataset.ay = String(0.5 + ((seed % 37) / 37) * 0.18);
+    this.overlayEl.append(b);
+    this.fungi.set(h.id, { el: b, destroy: () => b.remove() });
+  }
+
+  private showBbq(side: 'L' | 'R') {
+    this.hideBbq();
+    const el = document.createElement('div');
+    el.className = `bbq-smoke from-${side === 'L' ? 'l' : 'r'}`;
+    const src = ASSET_BASE + getManifest().fx.bbqSmoke.src;
+    el.innerHTML = `<img alt="" src="${src}"><img alt="" src="${src}"><img alt="" src="${src}"><b>🍖</b>`;
+    this.overlayEl.append(el);
+    this.bbqEl = el;
+  }
+  private hideBbq() {
+    const el = this.bbqEl;
+    this.bbqEl = null;
+    if (!el) return;
+    el.classList.add('gone');
+    setTimeout(() => el.remove(), 600);
   }
 
   private showStill(ms: number) {
@@ -897,6 +998,11 @@ export class BoutScene {
     for (const [id, v] of this.brodyAnim.show) this.brody.setVisible(id, v);
     for (const id of this.hiddenParts) if (!this.brodyAnim.show.has(id)) this.brody.setVisible(id, false);
     if (sim.calmS > 0 && !A.get('eyes')) this.brody.setFrame('eyes', 'calm');
+    if (this.fanBlades) {
+      // the fan stops while he has it switched off (his only heat move)
+      this.fanSpin += ((sim.hotS > 0 ? 0 : 1) - this.fanSpin) * Math.min(1, dt * 1.5);
+      this.fanBlades.children[0].rotation += dt * 9 * this.fanSpin;
+    }
     this.aura.alpha += ((sim.calmS > 0 ? 0.35 + 0.08 * Math.sin(this.time * 2) : 0) - this.aura.alpha) * Math.min(1, dt * 3);
     const ir = this.props.get('irGlow');
     if (ir) ir.alpha += ((sim.hotS > 0 ? 0.75 + 0.2 * Math.sin(this.time * 5) : 0.1) - ir.alpha) * Math.min(1, dt * 4);
@@ -1105,6 +1211,24 @@ export class BoutScene {
           s.scale.set(2.5 * (1 + wob));
           s.alpha = 0.82;
         }
+      } else if (h.kind === 'mosquito') {
+        const f = this.fungi.get(h.id);
+        if (!f) continue;
+        const ax = +f.el.dataset.ax!, ay = +f.el.dataset.ay!;
+        let x: number, y: number;
+        if (h.phase === 'tele') {
+          // buzzes in loops, drifting toward where it'll land
+          const u = h.t / h.teleMs;
+          const r = 0.22 * (1 - u) + 0.02;
+          x = lerp(0.5, ax, u) + Math.sin(this.time * 5.3 + h.id) * r;
+          y = lerp(0.3, ay, u) + Math.sin(this.time * 7.1 + h.id * 2) * r * 0.6;
+        } else {
+          x = ax + Math.sin(this.time * 30) * 0.002;
+          y = ay;
+        }
+        f.el.style.left = `${(x * 100).toFixed(2)}%`;
+        f.el.style.top = `${(y * 100).toFixed(2)}%`;
+        f.el.classList.toggle('landed', h.phase === 'window');
       } else {
         const f = this.fungi.get(h.id);
         if (!f) continue;
@@ -1159,6 +1283,12 @@ export class BoutScene {
           s.alpha = 0.85 * (1 - u);
         }, () => s.destroy());
       }
+    } else if (h.kind === 'mosquito') {
+      const f = this.fungi.get(h.id);
+      this.fungi.delete(h.id);
+      if (!f) return;
+      f.el.classList.add(result === 'miss' ? 'bit' : 'squashed');
+      setTimeout(() => f.destroy(), 500);
     } else {
       const f = this.fungi.get(h.id);
       this.fungi.delete(h.id);
@@ -1422,6 +1552,7 @@ export class BoutScene {
     for (const s of this.fungi.values()) s.destroy();
     this.beads.clear();
     this.fungi.clear();
+    this.hideBbq();
     this.snap?.s.destroy();
     this.snap = null;
 
