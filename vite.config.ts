@@ -42,6 +42,14 @@ export default defineConfig({
         globIgnores: ['splash/**'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: 'index.html',
+        // A new version takes over as soon as it has installed, instead of waiting until every
+        // copy of the app is closed (an iPhone home-screen app is rarely fully closed).
+        skipWaiting: true,
+        clientsClaim: true,
+        // Only Vite's own hashed bundles are safe to cache forever. The art lives under assets/ too
+        // (manifest.json, characters/*.svg) with stable names, so those need real revisions or a
+        // phone keeps an old manifest after an update ("manifest: no character ...").
+        dontCacheBustURLsMatching: /-[A-Za-z0-9_-]{8}\.(js|css)$/,
       },
     }),
   ],
