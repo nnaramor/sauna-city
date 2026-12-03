@@ -339,7 +339,7 @@ export const TUNING = {
       baseHeatRate: 0.37,
       timeScale: 7.5,
       seMul: 1.6,
-      hazards: { sweatEveryS: [5, 9], fungusEveryS: [10, 15], lightsEveryS: [50, 80], doorEveryS: [35, 55] },
+      hazards: { sweatEveryS: [5, 9], lightsEveryS: [50, 80], doorEveryS: [35, 55] },
       allowOverlap: true,
     },
     schvitz: {
@@ -353,14 +353,14 @@ export const TUNING = {
       baseHeatRate: 0.52,
       timeScale: 8,
       seMul: 1.9,
-      hazards: { sweatEveryS: [5, 8], fungusEveryS: [9, 14], lightsEveryS: [45, 70], doorEveryS: [40, 60] },
+      hazards: { sweatEveryS: [5, 8], lightsEveryS: [45, 70], doorEveryS: [40, 60] },
       allowOverlap: true,
     },
     smoke: {
       baseHeatRate: 0.7,
       timeScale: 9,
       seMul: 2.5,
-      hazards: { sweatEveryS: [4, 7], fungusEveryS: [8, 12], doorEveryS: [30, 50] },
+      hazards: { sweatEveryS: [4, 7], doorEveryS: [30, 50] },
       allowOverlap: true,
     },
     porch: {

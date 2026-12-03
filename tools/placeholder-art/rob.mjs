@@ -17,6 +17,8 @@ function quilt(x0, x1, y0, y1, step = 52) {
   return s;
 }
 const zipper = (x, y0, y1) => `<path d="M${x} ${y0} L ${x} ${y1}" stroke="${ZIP}" stroke-width="9"/>${Array.from({ length: Math.floor((y1 - y0) / 12) }, (_, i) => `<path d="M${x - 6} ${y0 + 6 + i * 12} L ${x + 6} ${y0 + 6 + i * 12}" stroke="#1d4a96" stroke-width="2.5"/>`).join('')}`;
+/** A big blue WATER label with a drop, so his jug never reads as anything else. */
+const waterLabel = (cx, cy, k) => `<g transform="translate(${cx} ${cy}) scale(${k})"><rect x="-32" y="-20" width="64" height="40" rx="6" fill="#2f6fd6" stroke="${INK}" stroke-width="3"/><path d="M-20 -12 C -14 -4, -10 2, -10 6 A 10 10 0 0 1 -30 6 C -30 2, -26 -4, -20 -12 Z" fill="#bfe8ff"/><text x="9" y="7" font-family="Arial" font-weight="900" font-size="15" text-anchor="middle" fill="#fff">H₂O</text></g>`;
 const pull = (x, y) => `<rect x="${x - 7}" y="${y}" width="14" height="26" rx="4" fill="#d8dce2" ${THIN}/><circle cx="${x}" cy="${y + 18}" r="3" fill="${INK}"/>`;
 
 export function rob(book) {
@@ -69,7 +71,7 @@ ${Array.from({ length: 7 }, (_, i) => { const t = i / 6; const x = 492 + 60 * Ma
       {
         id: 'jug', hand: 'R', z: 6,
         box: [-46, -40, 92, 150],
-        body: `<path d="M-34 -6 L 34 -6 L 38 100 C 38 108, -38 108, -38 100 Z" fill="#dff1ff" fill-opacity="0.85" ${STROKE}/><rect x="-36" y="30" width="72" height="70" fill="#7fc4e8" opacity="0.55"/><path d="M-30 10 L 30 10 M-32 60 L 32 60" ${THIN} opacity="0.4"/><rect x="-14" y="-30" width="22" height="26" rx="4" fill="#2f6fd6" ${STROKE}/><path d="M14 -4 C 34 -4, 34 30, 20 34" stroke="${INK}" stroke-width="6" fill="none"/><path d="M-26 24 L -26 90" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>`,
+        body: `<path d="M-34 -6 L 34 -6 L 38 100 C 38 108, -38 108, -38 100 Z" fill="#dff1ff" fill-opacity="0.85" ${STROKE}/><rect x="-36" y="30" width="72" height="70" fill="#7fc4e8" opacity="0.55"/><path d="M-30 10 L 30 10 M-32 60 L 32 60" ${THIN} opacity="0.4"/><rect x="-14" y="-30" width="22" height="26" rx="4" fill="#2f6fd6" ${STROKE}/><path d="M14 -4 C 34 -4, 34 30, 20 34" stroke="${INK}" stroke-width="6" fill="none"/><path d="M-26 24 L -26 90" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.8"/>${waterLabel(0, 62, 1)}`,
       },
     ],
   });
@@ -116,7 +118,7 @@ ${porchWindow(-60, 250, 110, 200)}${porchWindow(110, 250, 110, 200)}
   const steamer = `<path d="M560 1040 L 740 1040 L 724 1250 L 576 1250 Z" fill="#2f7fd6" ${STROKE}/><path d="M566 1080 L 734 1080 M572 1200 L 728 1200" stroke="#1d5aa6" stroke-width="8"/><ellipse cx="650" cy="1040" rx="90" ry="22" fill="#5aa0e8" ${STROKE}/><rect x="610" y="1010" width="80" height="34" rx="8" fill="#e6e8ea" ${STROKE}/><circle cx="676" cy="1027" r="6" fill="#ff4a3a"/><path d="M620 1020 C 560 980, 520 1000, 500 940" stroke="#5c6066" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M620 1020 C 560 980, 520 1000, 500 940" stroke="#8a8f96" stroke-width="6" stroke-dasharray="4 10" fill="none"/><text x="650" y="1150" font-family="Arial" font-weight="900" font-size="26" text-anchor="middle" fill="#fff">STEAM</text>`;
   const steamGlow = `<ellipse cx="640" cy="1000" rx="120" ry="40" fill="#e6f4ff"/>`;
   // gallon of water and a stack of folded towels at your feet
-  const jug = `<path d="M440 1120 L 500 1120 L 504 1214 C 504 1222, 436 1222, 436 1214 Z" fill="#dff1ff" fill-opacity="0.9" ${STROKE}/><rect x="438" y="1150" width="64" height="64" fill="#7fc4e8" opacity="0.5"/><rect x="460" y="1098" width="18" height="24" rx="4" fill="#2f6fd6" ${STROKE}/><path d="M480 1122 C 500 1122, 500 1152, 488 1156" stroke="${INK}" stroke-width="5" fill="none"/>`;
+  const jug = `<path d="M440 1120 L 500 1120 L 504 1214 C 504 1222, 436 1222, 436 1214 Z" fill="#dff1ff" fill-opacity="0.9" ${STROKE}/><rect x="438" y="1150" width="64" height="64" fill="#7fc4e8" opacity="0.5"/><rect x="460" y="1098" width="18" height="24" rx="4" fill="#2f6fd6" ${STROKE}/><path d="M480 1122 C 500 1122, 500 1152, 488 1156" stroke="${INK}" stroke-width="5" fill="none"/>${waterLabel(470, 1176, 0.9)}`;
   const towelStack = `${[0, 1, 2].map((i) => `<rect x="-40" y="${1170 - i * 26}" width="150" height="28" rx="12" fill="${i === 1 ? '#f0f2f4' : '#fbfbf8'}" ${STROKE}/>`).join('')}`;
 
   book.venue('porch', [
@@ -159,5 +161,5 @@ function robPhoto() {
 <path d="M244 182 C 254 172, 274 172, 284 182 M316 182 C 326 172, 346 172, 356 182" fill="none" ${STROKE}/>
 <path d="M256 224 C 280 232, 320 232, 344 224 C 340 252, 318 262, 300 262 C 282 262, 260 252, 256 224 Z" fill="#fff" ${STROKE}/><path d="M300 166 C 292 192, 284 204, 296 212 C 304 216, 314 212, 314 204" fill="none" ${STROKE}/>
 </g>
-<rect x="20" y="236" width="40" height="44" rx="6" fill="#2f7fd6" stroke="${INK}" stroke-width="3"/><path d="M60 250 C 90 240, 100 260, 120 250" stroke="#5c6066" stroke-width="6" fill="none"/><path d="M340 250 L 366 250 L 368 290 L 338 290 Z" fill="#dff1ff" stroke="${INK}" stroke-width="3"/>`;
+<rect x="20" y="236" width="40" height="44" rx="6" fill="#2f7fd6" stroke="${INK}" stroke-width="3"/><path d="M60 250 C 90 240, 100 260, 120 250" stroke="#5c6066" stroke-width="6" fill="none"/><path d="M340 250 L 366 250 L 368 290 L 338 290 Z" fill="#dff1ff" stroke="${INK}" stroke-width="3"/>${waterLabel(353, 274, 0.35)}`;
 }

@@ -1,6 +1,7 @@
 import type { Application } from 'pixi.js';
 import { NAMES } from '../../config/names';
 import { OPPONENTS } from '../../data/opponents';
+import { VENUES } from '../../data/venues';
 import { ITEMS, ITEM_ORDER } from '../../data/items';
 import type { ItemId, OpponentId } from '../../data/types';
 import { save, owns, tierOf, nextTierCost, nextSlotCost, buyItem, buySlot, setLoadout } from '../../save/store';
@@ -81,7 +82,7 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
             <button class="you-pic" id="you" aria-label="Change your look"><span>YOU</span></button>
             <div class="slots">${slots.join('')}</div>
           </div>
-          <div class="bag-note">${!save.loadout.includes('towel') ? 'No towel: you’ll wipe with your hand (shorter window). ' : ''}${!save.loadout.includes('flipflops') ? 'No flip flops: you’ll lift bare feet (tighter, wobbly).' : ''}</div>
+          <div class="bag-note">${!save.loadout.includes('towel') ? 'No towel: you’ll wipe with your hand (shorter window). ' : ''}${!save.loadout.includes('flipflops') && VENUES[opp.venue].hazards.fungusEveryS ? 'No flip flops: you’ll lift bare feet (tighter, wobbly).' : ''}</div>
         </div>
       </div>
       <div class="locker-foot">

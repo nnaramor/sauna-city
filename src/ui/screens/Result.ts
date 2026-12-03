@@ -34,6 +34,14 @@ export function showResult(app: Application, oppId: OpponentId, a: AfterBout, re
     if (a.applied.newBest) news.push(`<div class="news best">NEW BEST TIME</div>`);
     if (a.applied.firstWin) news.push(`<div class="news">Title defense unlocked for ${name}</div>`);
     if (a.applied.unlocked) news.push(`<div class="news unlock">${NAMES.opponents[a.applied.unlocked]} wants a word. New sauna on the Circuit.</div>`);
+    // Beating the Finn: a text from North Carolina with the passcode for the secret porch.
+    if (oppId === 'pekka' && r.outcome === 'win' && !save.secrets.robUnlocked)
+      news.push(`<div class="sms res-sms">
+        <div class="sms-from">📱 New message · (919) North Carolina</div>
+        <div class="sms-bubble">Heard you beat the Finn. Come sit on my porch sometime.</div>
+        <div class="sms-bubble">Passcode: <b>SAUNA CITY BABY</b></div>
+        <div class="sms-note">Enter it on the title screen.</div>
+      </div>`);
     const m = document.createElement('div');
     m.className = `modal result ${r.outcome}`;
     m.innerHTML = `

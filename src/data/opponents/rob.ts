@@ -51,7 +51,7 @@ export const ROB: OpponentDef = {
       onHit: { oppCool: 150 },
       alwaysPunishable: true, // both hands on the jug: hit him with the ladle
       weights: { cool: 1, warming: 2, cooking: 3, breaking: 3 },
-      callout: ['Gotta hydrate.', 'Gallon a day, baby.', 'Hold on, water break.'],
+      callout: ['Gotta hydrate.', 'Gallon of water a day, baby.', 'Hold on, water break.'],
       cue: 'swish',
     },
     {

@@ -2178,3 +2178,7 @@ button {
 .passcode input { font: 800 20px/1 inherit; font-family: inherit; text-align: center; letter-spacing: 0.08em; padding: 12px; border-radius: 12px; border: 3px solid var(--ink); text-transform: uppercase; }
 .passcode .pc-msg { min-height: 1.2em; color: #c0392b; font-weight: 800; }
 .passcode .row { display: flex; gap: 10px; justify-content: center; }
+.res-sms { background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 10px 12px; margin: 8px 0; animation: bubble-in 0.3s ease-out 0.6s both; }
+.res-sms .sms-from { font: 700 12px -apple-system, system-ui, sans-serif; color: #666; }
+.res-sms .sms-bubble b { letter-spacing: 0.04em; }
+.res-sms .sms-note { font: 600 12px -apple-system, system-ui, sans-serif; color: #888; }

@@ -169,6 +169,8 @@ export class Hud {
     if (moves[1]) right.prepend(mkMove(moves[1], true));
     right.prepend(this.btnLoyly);
     left.append(this.btnFeet);
+    // No foot fungus at this venue: keep the slot, hide the button.
+    if (!sim.cfg.venue.hazards.fungusEveryS) this.btnFeet.style.visibility = 'hidden';
     for (const id of moves.slice(2)) left.prepend(mkMove(id, true));
     left.prepend(this.btnLie);
 
