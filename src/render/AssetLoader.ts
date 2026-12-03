@@ -44,7 +44,8 @@ let manifest: AssetManifest | null = null;
 const textures = new Map<string, Texture>();
 
 /** Rasterization scale for SVG placeholders (PNGs load at native size). */
-const SVG_RES = Math.min(2, Math.max(1.25, (globalThis.devicePixelRatio || 1) * 0.6));
+/** Capped at 1.5×: every SVG becomes a canvas, and iOS Safari has a hard total-canvas-memory budget. */
+const SVG_RES = Math.min(1.5, Math.max(1.25, (globalThis.devicePixelRatio || 1) * 0.6));
 
 export async function loadManifest(): Promise<AssetManifest> {
   if (manifest) return manifest;
@@ -60,8 +61,30 @@ async function loadFrame(f: FrameEntry) {
   if (textures.has(f.src)) return;
   const url = BASE + f.src;
   const isSvg = f.src.toLowerCase().endsWith('.svg');
-  const tex = (await Assets.load({ src: url, data: isSvg ? { resolution: SVG_RES } : undefined })) as Texture;
-  textures.set(f.src, tex);
+  try {
+    const tex = (await Assets.load({ src: url, data: isSvg ? { resolution: SVG_RES } : undefined })) as Texture;
+    textures.set(f.src, tex);
+  } catch (err) {
+    throw new Error(`Couldn’t load ${f.src}: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
+/**
+ * Free textures that the next bout doesn't need (the last opponent and venue). Canvases are
+ * shrunk to 0×0 because Safari only returns canvas memory promptly that way.
+ */
+async function releaseExcept(keep: Set<string>) {
+  for (const [src, t] of [...textures]) {
+    if (keep.has(src)) continue;
+    textures.delete(src);
+    const res = t.source?.resource as unknown;
+    try {
+      await Assets.unload(BASE + src);
+    } catch {
+      /* already gone */
+    }
+    if (typeof HTMLCanvasElement !== 'undefined' && res instanceof HTMLCanvasElement) res.width = res.height = 0;
+  }
 }
 
 /** Load the textures for the given characters, venue and all fx. */
@@ -82,6 +105,7 @@ export async function loadBundle(opts: { characters: string[]; venue: string }, 
   if (!v) throw new Error(`manifest: no venue "${opts.venue}"`);
   frames.push(...Object.values(v.props));
   frames.push(...Object.values(m.fx));
+  await releaseExcept(new Set(frames.map((f) => f.src)));
   let done = 0;
   await Promise.all(
     frames.map(async (f) => {

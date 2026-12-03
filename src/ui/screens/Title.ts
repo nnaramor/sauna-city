@@ -45,7 +45,7 @@ export function showTitle(app: Application) {
     ${isIOS() && !isStandalone() ? `<div class="install-tip">Install: tap <b>Share</b> → <b>Add to Home Screen</b> for full-screen and offline play.</div>` : ''}
     <div class="msg" id="msg"></div>
     ${save.totals.bouts ? `<div class="title-se">${ICONS.se}<b>${save.se}</b> Sweat Equity</div>` : ''}
-    <div class="version">Phase 3 build</div>
+    <div class="version">Phase 4 · build ${__BUILD__}</div>
   `;
   root.append(el);
 
