@@ -22,7 +22,7 @@ describe('items', () => {
     sim.heat = 50;
     sim.send({ type: 'frond', at: 'self' });
     step(sim, 0.05);
-    expect(sim.heat).toBeLessThan(46);
+    expect(sim.heat).toBeLessThan(48);
     const h = sim.heat;
     sim.send({ type: 'frond', at: 'self' });
     step(sim, 0.05);

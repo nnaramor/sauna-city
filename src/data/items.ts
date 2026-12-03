@@ -76,9 +76,9 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     kind: 'move',
     without: 'No fanning.',
     tiers: [
-      { name: 'Palm Frond', cost: 100, blurb: 'Tap to fan yourself cool. Flick it upward to fan hot air at him.', mods: { cool: 6, fanPressure: 4, cooldownS: 7 } },
-      { name: 'Big Frond', cost: 190, blurb: 'Cools you more.', mods: { cool: 9, fanPressure: 5, cooldownS: 7 } },
-      { name: 'Royal Fan', cost: 320, blurb: 'Cools more, recharges faster, hits him harder.', mods: { cool: 9, fanPressure: 8, cooldownS: 5 } },
+      { name: 'Palm Frond', cost: 100, blurb: 'Tap to fan yourself cool. Flick it upward to fan hot air at him.', mods: { cool: 3, fanPressure: 4, cooldownS: 14 } },
+      { name: 'Big Frond', cost: 190, blurb: 'Cools you more.', mods: { cool: 4, fanPressure: 5, cooldownS: 13 } },
+      { name: 'Royal Fan', cost: 320, blurb: 'Cools more, recharges faster, hits him harder.', mods: { cool: 4.5, fanPressure: 8, cooldownS: 11 } },
     ],
   },
   yoga: {

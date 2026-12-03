@@ -56,6 +56,14 @@ export interface MoveInst {
   whiffed: boolean;
   maxOff: number;
   kicksDone: number;
+  /** Flurry: current hit index, its side, hits landed, perfects. */
+  hitIdx: number;
+  hitAim: Side;
+  hitDone: boolean;
+  hitsLanded: number;
+  hitPerfects: number;
+  /** Still: the player touched something. */
+  fidgeted: boolean;
 }
 
 export type SimEvent =
@@ -66,6 +74,9 @@ export type SimEvent =
   | { type: 'moveStrike'; move: MoveInst }
   | { type: 'moveResolved'; move: MoveInst; result: 'hit' | 'beaten' | 'perfect' }
   | { type: 'moveRecover'; move: MoveInst }
+  | { type: 'subStrike'; move: MoveInst; i: number; aim: Side }
+  | { type: 'subResolved'; move: MoveInst; i: number; result: 'hit' | 'beaten' | 'perfect' }
+  | { type: 'fidget'; move: MoveInst }
   | { type: 'moveEnd'; move: MoveInst }
   | { type: 'balanceKick'; dir: number; force: number }
   | { type: 'playerHit'; heat: number; source: string }
@@ -119,6 +130,11 @@ export class BoutSim {
   cdMax = { ladle: 1, frond: 1, hourglass: 1 };
   yoga = { on: false, t: 0, pressed: false, inSync: true, syncedS: 0 };
   psychS = 0;
+  /** Your heat rate is multiplied while this runs. */
+  hotS = 0;
+  hotMul = 1;
+  /** His tells are hidden while this runs. */
+  calmS = 0;
   private psychMul = 1;
   private exitMul = 1;
   private concealAdd = 0;
@@ -167,7 +183,7 @@ export class BoutSim {
     this.drawnExitGameS = this.rng.range(lo, hi) * 60 * this.exitMul;
     this.cdMax = {
       ladle: this.mod('ladle')?.cooldownS ?? T.moves.ladle.cooldownS,
-      frond: this.mod('frond')?.cooldownS ?? 7,
+      frond: this.mod('frond')?.cooldownS ?? 14,
       hourglass: this.mod('hourglass')?.cooldownS ?? 28,
     };
     this.wanderAng = this.rng.range(0, Math.PI * 2);
@@ -265,6 +281,9 @@ export class BoutSim {
     this.stunS = Math.max(0, this.stunS - dt);
     this.dodgeS = Math.max(0, this.dodgeS - dt);
     this.rushS = Math.max(0, this.rushS - dt);
+    this.hotS = Math.max(0, this.hotS - dt);
+    if (this.hotS <= 0) this.hotMul = 1;
+    this.calmS = Math.max(0, this.calmS - dt);
     if (this.psychS > 0) {
       this.psychS = Math.max(0, this.psychS - dt);
       // he believes there's longer to go: his clock effectively runs faster
@@ -293,7 +312,9 @@ export class BoutSim {
     const hf = this.heat / 100;
     const itch = this.itchS > 0 ? 1.7 : 1;
     this.wanderAng += (this.rng.next() - 0.5) * 2 * B.wanderChangeRate * dt * 6;
-    const still = this.yoga.on ? T.yoga.wanderMul : 1;
+    const m = this.move;
+    const restless = m && m.phase === 'strike' && m.def.kind === 'still' ? (m.def.stillWander ?? 1) : 1;
+    const still = (this.yoga.on ? T.yoga.wanderMul : 1) * restless;
     const wMag = lerp(B.wanderAtCool, B.wanderAtHot, hf * hf) * itch * still;
     const wx = Math.cos(this.wanderAng) * wMag;
     const wy = Math.sin(this.wanderAng) * wMag * 0.6;
@@ -343,6 +364,7 @@ export class BoutSim {
     const offK = clamp((off - P.offCenterFree) / (1 - P.offCenterFree), 0, 1);
     const offMul = 1 + (P.offCenterMaxMul - 1) * offK;
     let rate = this.cfg.venue.baseHeatRate * this.heatDiffMul * (1 + this.roomBoost * P.roomBoostHeatMul) * offMul;
+    rate *= this.hotMul;
     if (this.yoga.on) rate *= this.yoga.inSync ? (this.mod('yoga')?.syncedMul ?? 0.3) : T.yoga.offSyncMul;
     this.heat = Math.min(100, this.heat + rate * dt);
   }
@@ -369,7 +391,7 @@ export class BoutSim {
     const opp = this.cfg.opponent;
     this.oppH = this.gameT / this.effectiveExitGameS;
     const c = Math.min(0.95, opp.concealment + this.concealAdd);
-    this.oppRevealed = clamp((this.oppH - c) / (1 - c), 0, 1);
+    this.oppRevealed = this.calmS > 0 ? 0 : clamp((this.oppH - c) / (1 - c), 0, 1);
     const st = this.heatState(this.oppRevealed);
     if (st !== this.oppState) {
       this.oppState = st;
@@ -392,7 +414,7 @@ export class BoutSim {
       const blocked = !this.cfg.venue.allowOverlap && this.hazards.length > 0;
       if (this.gapT <= 0 && !blocked) this.startMove();
       // taunts while idle
-      this.tauntT -= dt;
+      if (this.calmS <= 0) this.tauntT -= dt;
       if (this.tauntT <= 0) {
         const lines = opp.taunts[this.oppState];
         let text = this.rng.pick(lines);
@@ -410,7 +432,14 @@ export class BoutSim {
       m.t = 0;
       this.emit({ type: 'moveStrike', move: m });
       if (m.def.kind === 'buff') this.applyEffect(m.def.onHit, m.def.id, m.aim);
+      if (m.def.hits) this.startSubHit(m, 0);
     } else if (m.phase === 'strike') {
+      if (m.def.hits) {
+        const per = m.strikeMs / m.def.hits;
+        if (!m.hitDone && m.t >= per * (m.hitIdx + 1)) this.resolveSubHit(m, 'hit');
+        if (m.hitDone && m.hitIdx + 1 < m.def.hits && m.t >= per * (m.hitIdx + 1)) this.startSubHit(m, m.hitIdx + 1);
+      }
+      if (m.def.kind === 'still') m.maxOff = Math.max(m.maxOff, Math.hypot(this.head.x, this.head.y));
       if (m.def.kind === 'balance') {
         m.maxOff = Math.max(m.maxOff, Math.hypot(this.head.x, this.head.y));
         const kicks = m.def.kicks ?? [];
@@ -431,12 +460,39 @@ export class BoutSim {
     }
   }
 
+  private startSubHit(m: MoveInst, i: number) {
+    m.hitIdx = i;
+    m.hitDone = false;
+    m.hitAim = i % 2 === 0 ? m.aim : m.aim === 'L' ? 'R' : 'L';
+    this.emit({ type: 'subStrike', move: m, i, aim: m.hitAim });
+  }
+
+  private resolveSubHit(m: MoveInst, result: 'hit' | 'beaten' | 'perfect') {
+    m.hitDone = true;
+    if (result === 'hit') {
+      m.hitsLanded++;
+      this.applyEffect(m.def.onHit, m.def.id, m.hitAim);
+    } else if (result === 'perfect') m.hitPerfects++;
+    this.emit({ type: 'subResolved', move: m, i: m.hitIdx, result });
+    if (m.hitIdx + 1 >= (m.def.hits ?? 1)) {
+      // whole flurry settled
+      m.resolved = true;
+      const clean = m.hitsLanded === 0;
+      m.whiffed = clean;
+      const perfect = clean && m.hitPerfects * 2 >= (m.def.hits ?? 1);
+      if (perfect) this.registerPerfect(m.def.id);
+      this.emit({ type: 'moveResolved', move: m, result: clean ? (perfect ? 'perfect' : 'beaten') : 'hit' });
+    }
+  }
+
   private startMove() {
     const opp = this.cfg.opponent;
     const d = this.cfg.difficulty;
-    const fresh = opp.moves.find((mv) => this.tutorial && !this.used.has(mv.id) && this.t >= (this.tutorial.moveUnlockS[mv.id] ?? 0));
+    // Never ask you to sit still while something is already dripping or creeping at you.
+    const ok = (mv: MoveDef) => mv.kind !== 'still' || this.hazards.length === 0;
+    const fresh = opp.moves.find((mv) => this.tutorial && !this.used.has(mv.id) && ok(mv) && this.t >= (this.tutorial.moveUnlockS[mv.id] ?? 0));
     const def = fresh ?? this.rng.weighted(
-      opp.moves.filter((mv) => (mv.minDifficulty ?? 0) <= d && this.t >= (this.tutorial?.moveUnlockS[mv.id] ?? 0)),
+      opp.moves.filter((mv) => ok(mv) && (mv.minDifficulty ?? 0) <= d && this.t >= (this.tutorial?.moveUnlockS[mv.id] ?? 0)),
       (mv) => mv.weights[this.oppState],
     );
     if (!def) return;
@@ -446,7 +502,7 @@ export class BoutSim {
       def,
       phase: 'windup',
       t: 0,
-      aim: this.rng.chance(0.5) ? 'L' : 'R',
+      aim: def.aimFixed ?? (this.rng.chance(0.5) ? 'L' : 'R'),
       windupMs: over.windupMs ?? def.windupMs,
       strikeMs: over.strikeMs ?? def.strikeMs,
       recoverMs: over.recoverMs ?? def.recoverMs,
@@ -455,6 +511,12 @@ export class BoutSim {
       whiffed: false,
       maxOff: 0,
       kicksDone: 0,
+      hitIdx: 0,
+      hitAim: 'L',
+      hitDone: true,
+      hitsLanded: 0,
+      hitPerfects: 0,
+      fidgeted: false,
     };
     this.move = m;
     const callout = def.callout ? this.rng.pick(def.callout) : undefined;
@@ -475,7 +537,18 @@ export class BoutSim {
           if (perfect) this.registerPerfect(m.def.id);
           this.emit({ type: 'moveResolved', move: m, result: perfect ? 'perfect' : 'beaten' });
         }
-      } else if (m.def.kind === 'dodge') {
+      } else if (m.def.kind === 'still') {
+        const hitAt = m.def.balanceHitAt ?? 0.7;
+        if (m.fidgeted || m.maxOff >= hitAt) {
+          this.applyEffect(m.def.onHit, m.def.id, m.aim);
+          this.emit({ type: 'moveResolved', move: m, result: 'hit' });
+        } else {
+          m.whiffed = true;
+          const perfect = m.maxOff < hitAt * 0.5;
+          if (perfect) this.registerPerfect(m.def.id);
+          this.emit({ type: 'moveResolved', move: m, result: perfect ? 'perfect' : 'beaten' });
+        }
+      } else if (m.def.kind === 'dodge' && !m.def.hits) {
         this.applyEffect(m.def.onHit, m.def.id, m.aim);
         this.emit({ type: 'moveResolved', move: m, result: 'hit' });
       }
@@ -493,7 +566,8 @@ export class BoutSim {
       if (this.nextSpawn[kind] > 0) continue;
       const busy =
         this.hazards.some((h) => h.kind === kind) ||
-        (!v.allowOverlap && (this.hazards.length > 0 || (this.move !== null && this.move.phase !== 'recover')));
+        (!v.allowOverlap && (this.hazards.length > 0 || (this.move !== null && this.move.phase !== 'recover'))) ||
+        (this.move !== null && this.move.def.kind === 'still' && this.move.phase !== 'recover');
       if (busy) {
         this.nextSpawn[kind] = 0.5;
         continue;
@@ -555,6 +629,11 @@ export class BoutSim {
       this.end('walkout');
       return;
     }
+    const m = this.move;
+    if (m && m.def.kind === 'still' && m.phase === 'strike' && !m.fidgeted) {
+      m.fidgeted = true;
+      this.emit({ type: 'fidget', move: m });
+    }
     if (this.stunS > 0) return;
     if (c.type === 'yoga') return this.doYoga();
     if (this.yoga.on) return; // posing: no reactions until you come out of it
@@ -613,6 +692,18 @@ export class BoutSim {
     this.cd.dodge = D.durationS + D.cooldownS;
     this.emit({ type: 'dodge', side });
     const m = this.move;
+    if (m && m.def.hits && m.phase === 'strike' && !m.hitDone) {
+      const ok = m.dodgeRule === 'either' || side !== m.hitAim;
+      const per = m.strikeMs / m.def.hits;
+      const into = m.t - per * m.hitIdx;
+      if (ok) {
+        this.stats.dodges++;
+        this.lastDodgeOkT = this.t;
+        this.cd.dodge = 0.2; // ready for the next swing
+      }
+      this.resolveSubHit(m, ok ? (into <= per * m.def.perfectFrac ? 'perfect' : 'beaten') : 'hit');
+      return;
+    }
     if (m && m.def.kind === 'dodge' && m.phase === 'strike' && !m.resolved) {
       const ok = m.dodgeRule === 'either' || side !== m.aim;
       m.resolved = true;
@@ -658,7 +749,7 @@ export class BoutSim {
   private doFrond(at: 'self' | 'him') {
     const m = this.mod('frond');
     if (!m || this.cd.frond > 0) return;
-    this.cd.frond = m.cooldownS ?? 7;
+    this.cd.frond = m.cooldownS ?? 14;
     if (at === 'self') {
       const amount = m.cool ?? 6;
       this.heat = Math.max(0, this.heat - amount);
@@ -740,6 +831,12 @@ export class BoutSim {
       this.rushWindow = e.hazardRush.windowMul;
       this.emit({ type: 'hazardRush', s: e.hazardRush.s });
     }
+    if (e.hot) {
+      this.hotS = Math.max(this.hotS, e.hot.s);
+      this.hotMul = Math.max(this.hotMul, e.hot.mul);
+    }
+    if (e.calmS) this.calmS = Math.max(this.calmS, e.calmS);
+    if (e.oppCool) this.pressure = Math.max(-this.drawnExitGameS * 0.15, this.pressure - e.oppCool);
     if (harmful) {
       this.stats.hitsTaken++;
       this.lastHitT = this.t;

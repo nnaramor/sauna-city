@@ -42,7 +42,10 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
     if (headHist.length > 200) headHist.shift();
     sim.setControl(clamp(-lagged.x * skill.tiltGain, -1, 1), clamp(-lagged.y * skill.tiltGain, -1, 1));
 
+    // Sitting through a "hold still" move: keep your hands to yourself.
+    const holdStill = !!sim.move && sim.move.def.kind === 'still' && sim.move.phase !== 'recover';
     for (let i = pending.length - 1; i >= 0; i--) {
+      if (holdStill) break;
       if (pending[i].at <= sim.t) {
         sim.send(pending[i].cmd);
         pending.splice(i, 1);
@@ -53,7 +56,11 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
     for (const e of events) {
       if (e.type === 'hazardWindow' && !rng.chance(skill.miss)) {
         schedule({ type: e.hazard.kind === 'sweat' ? 'towel' : 'feet' }, react());
-      } else if (e.type === 'moveStrike' && e.move.def.kind === 'dodge' && !rng.chance(skill.miss)) {
+      } else if (e.type === 'subStrike' && !rng.chance(skill.miss)) {
+        const correct: 'L' | 'R' = e.aim === 'L' ? 'R' : 'L';
+        const side = rng.chance(skill.wrongSide) ? e.aim : correct;
+        schedule({ type: 'dodge', side }, react() * 0.7);
+      } else if (e.type === 'moveStrike' && e.move.def.kind === 'dodge' && !e.move.def.hits && !rng.chance(skill.miss)) {
         const correct: 'L' | 'R' = e.move.aim === 'L' ? 'R' : 'L';
         const side = rng.chance(skill.wrongSide) ? e.move.aim : correct;
         schedule({ type: 'dodge', side }, react() * 0.8);
@@ -64,6 +71,7 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
         schedule({ type: 'loyly' }, 1.5);
       }
     }
+    if (holdStill) continue;
     if (!sim.move && sim.heat < 45 && rng.chance(skill.ladleRandom / 60)) schedule({ type: 'ladle' }, 0);
     if (sim.has('frond') && sim.cd.frond <= 0 && sim.heat > 35) schedule({ type: 'frond', at: 'self' }, react());
     if (sim.has('hourglass') && sim.cd.hourglass <= 0 && sim.t > 5) schedule({ type: 'hourglass' }, react());

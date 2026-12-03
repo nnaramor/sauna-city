@@ -13,6 +13,11 @@ export interface Effect {
   balanceKick?: number;
   /** Hazards spawn faster and with shorter windows for a while. */
   hazardRush?: { rateMul: number; windowMul: number; s: number };
+  /** Your Heat rises faster for a while (infrared panels, stoked stove, thick steam). */
+  hot?: { mul: number; s: number };
+  /** Opponent effects: hide his tells for a while (totonou), or cool himself down. */
+  calmS?: number;
+  oppCool?: number;
 }
 
 export interface BalanceKick {
@@ -28,8 +33,17 @@ export interface MoveDef {
    * dodge:   something flies at you; swipe during the strike window.
    * balance: the bench shakes; stay centered through the strike (tilt).
    * buff:    no counter; applies an effect. Recovery is usually punishable.
+   * still:   sit through it: touch nothing and keep your head centered (psych games, long silences).
    */
-  kind: 'dodge' | 'balance' | 'buff';
+  kind: 'dodge' | 'balance' | 'buff' | 'still';
+  /** dodge: a flurry of this many hits, alternating sides, each needing its own swipe. */
+  hits?: number;
+  /** Always aims at this side (e.g. the stove side). */
+  aimFixed?: Side;
+  /** still: head wander multiplier while it runs (restlessness). */
+  stillWander?: number;
+  /** How the scene draws it. */
+  fx?: 'whip' | 'flurry' | 'mist' | 'wave' | 'infrared' | 'psych' | 'silence' | 'calm' | 'aux' | 'stoke' | 'bench' | 'inhale';
   windupMs: number;
   strikeMs: number;
   recoverMs: number;

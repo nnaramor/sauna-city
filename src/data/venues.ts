@@ -14,7 +14,7 @@ export const VENUES: Record<VenueId, VenueDef> = {
   },
   biohack: {
     id: 'biohack',
-    baseHeatRate: 0.5,
+    baseHeatRate: 0.43,
     timeScale: 6,
     seMul: 1.3,
     roomTemp: 0.4,
@@ -24,8 +24,8 @@ export const VENUES: Record<VenueId, VenueDef> = {
   },
   banya: {
     id: 'banya',
-    baseHeatRate: 0.6,
-    timeScale: 7,
+    baseHeatRate: 0.37,
+    timeScale: 7.5,
     seMul: 1.6,
     roomTemp: 0.6,
     steamDensity: 0.8,
@@ -34,8 +34,8 @@ export const VENUES: Record<VenueId, VenueDef> = {
   },
   sento: {
     id: 'sento',
-    baseHeatRate: 0.65,
-    timeScale: 7,
+    baseHeatRate: 0.52,
+    timeScale: 8,
     seMul: 1.9,
     roomTemp: 0.7,
     steamDensity: 0.7,
@@ -44,8 +44,8 @@ export const VENUES: Record<VenueId, VenueDef> = {
   },
   smoke: {
     id: 'smoke',
-    baseHeatRate: 0.75,
-    timeScale: 8,
+    baseHeatRate: 0.7,
+    timeScale: 9,
     seMul: 2.5,
     roomTemp: 0.9,
     steamDensity: 1.0,
