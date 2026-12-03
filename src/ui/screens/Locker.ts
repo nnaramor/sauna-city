@@ -51,7 +51,7 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
     const affordable = ITEM_ORDER.some((id) => (nextTierCost(id) ?? Infinity) <= save.se) || (nextSlotCost() ?? Infinity) <= save.se;
     el.innerHTML = `
       <header class="bar">
-        <button class="btn small" id="back">‹ Circuit</button>
+        <button class="btn small" id="back">‹ Map</button>
         <div class="bar-title">Locker Room</div>
         <div class="se-pill">${ICONS.se}<b>${save.se}</b></div>
         <button class="btn small" id="look">Look</button>

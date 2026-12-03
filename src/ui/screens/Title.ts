@@ -1,7 +1,6 @@
 import type { Application } from 'pixi.js';
 import { audio } from '../../audio/AudioEngine';
 import { tilt } from '../../input/Tilt';
-import { NAMES } from '../../config/names';
 import { settings, saveSettings } from '../settings';
 import { showSettings } from './Settings';
 import { showMap } from './Map';
@@ -31,12 +30,6 @@ export function showTitle(app: Application) {
       <div class="logo-top">SAUNA</div>
       <div class="logo-bot">CITY</div>
       <div class="logo-sub">Outlast them. Don’t pass out.</div>
-    </div>
-    <div class="card opponent-card">
-      <div class="oc-label">TONIGHT’S OPPONENT</div>
-      <div class="oc-name">${NAMES.opponents.brody}</div>
-      <div class="oc-home">${NAMES.venues.gym}</div>
-      <div class="oc-taunt">“I do sauna for the gains. What do YOU do it for?”</div>
     </div>
     <button class="btn primary big" id="go">TAKE YOUR SEAT</button>
     <div class="row">
