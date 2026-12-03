@@ -2,12 +2,20 @@ import type { BoutSim } from '../../sim/BoutSim';
 import { haptic } from '../../platform/haptics';
 import { attachDragPad } from '../../input/Gestures';
 import { settings } from '../settings';
+import { ICONS } from '../icons';
+import { TUNING } from '../../config/tuning';
+import type { ItemId } from '../../data/types';
+
+export type MoveItem = Extract<ItemId, 'ladle' | 'frond' | 'yoga' | 'hourglass'>;
+const MOVE_ITEMS: MoveItem[] = ['ladle', 'frond', 'yoga', 'hourglass'];
+const LABEL: Record<MoveItem, string> = { ladle: 'LADLE', frond: 'FROND', yoga: 'POSE', hourglass: 'TIMER' };
 
 export interface HudHandlers {
   feet(): void;
-  ladle(): void;
+  move(id: MoveItem, at?: 'self' | 'him'): void;
   loyly(): void;
   walkout(): void;
+  breath(pressed: boolean): void;
 }
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', html = '') => {
@@ -37,9 +45,10 @@ export class Hud {
   private calloutBox = h('div', 'callouts');
   private hintEl = h('div', 'hint');
   private btnFeet: HTMLButtonElement;
-  private btnLadle: HTMLButtonElement;
   private btnLoyly: HTMLButtonElement;
-  private ladleRing: HTMLElement;
+  private moveBtns = new Map<MoveItem, { b: HTMLButtonElement; ring: HTMLElement }>();
+  private breathEl = h('div', 'breath', '<div class="breath-ring"></div><div class="breath-core"></div><div class="breath-lbl"></div>');
+  private sandEl = h('div', 'sand');
   private dragPad: HTMLElement | null = null;
   readDrag: (() => { x: number; y: number }) | null = null;
   private vignette = h('div', 'fx-vignette');
@@ -96,27 +105,65 @@ export class Hud {
     });
     top.append(heat, clock, door);
 
-    // --- bottom tray
+    // --- bottom tray: Feet bottom-left; moves from the bag fill the right column, then the left.
     const tray = h('div', 'tray');
+    const press = (b: HTMLElement) => {
+      haptic('tap');
+      b.classList.remove('pressed');
+      void b.offsetWidth;
+      b.classList.add('pressed');
+    };
     const mk = (cls: string, label: string, icon: string, fn: () => void) => {
       const b = h('button', `tray-btn ${cls}`, `<div class="ring"></div><div class="icon">${icon}</div><div class="lbl">${label}</div>`) as HTMLButtonElement;
       b.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
         e.preventDefault();
-        haptic('tap');
-        b.classList.remove('pressed');
-        void b.offsetWidth;
-        b.classList.add('pressed');
+        press(b);
         fn();
       });
       return b;
     };
     const hasFlip = sim.has('flipflops');
-    this.btnFeet = mk('feet', hasFlip ? 'FLIP FLOPS' : 'LIFT FEET', ICON_FEET, hd.feet);
-    this.btnLadle = mk('ladle', 'LADLE', ICON_LADLE, hd.ladle);
-    this.btnLoyly = mk('loyly-btn', 'LÖYLY!', ICON_LOYLY, hd.loyly);
-    this.ladleRing = this.btnLadle.querySelector('.ring')!;
-    if (!sim.has('ladle')) this.btnLadle.style.visibility = 'hidden';
+    this.btnFeet = mk('feet', hasFlip ? 'FLIP FLOPS' : 'LIFT FEET', ICONS.feet, hd.feet);
+    this.btnLoyly = mk('loyly-btn', 'LÖYLY!', ICONS.loyly, hd.loyly);
+
+    const moves = sim.cfg.loadout.filter((id): id is MoveItem => (MOVE_ITEMS as ItemId[]).includes(id));
+    const mkMove = (id: MoveItem, small: boolean) => {
+      let b: HTMLButtonElement;
+      if (id === 'frond') {
+        // Tap = fan yourself. Flick up off the button = fan him.
+        b = h('button', `tray-btn move frond${small ? ' sm' : ''}`, `<div class="ring"></div><div class="icon">${ICONS.frond}</div><div class="lbl">FROND</div><div class="flick">↑ him</div>`) as HTMLButtonElement;
+        let y0 = 0;
+        let down = false;
+        b.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          b.setPointerCapture?.(e.pointerId);
+          y0 = e.clientY;
+          down = true;
+          press(b);
+        });
+        const up = (e: PointerEvent) => {
+          if (!down) return;
+          down = false;
+          hd.move('frond', e.clientY - y0 < -28 ? 'him' : 'self');
+        };
+        b.addEventListener('pointerup', up);
+        b.addEventListener('pointercancel', () => (down = false));
+      } else {
+        b = mk(`move ${id}${small ? ' sm' : ''}`, LABEL[id], ICONS[id], () => hd.move(id));
+      }
+      this.moveBtns.set(id, { b, ring: b.querySelector('.ring')! });
+      return b;
+    };
+    const right = h('div', 'tray-col right');
+    const left = h('div', 'tray-col left');
+    // Columns stack bottom-up: the first move sits in the thumb's resting spot.
+    if (moves[0]) right.append(mkMove(moves[0], false));
+    if (moves[1]) right.prepend(mkMove(moves[1], true));
+    right.prepend(this.btnLoyly);
+    left.append(this.btnFeet);
+    for (const id of moves.slice(2)) left.prepend(mkMove(id, true));
 
     // Keep the bottom-centre clear: your own head is the balance read-out.
     const center = h('div', 'tray-center');
@@ -127,9 +174,16 @@ export class Hud {
       this.readDrag = attachDragPad(this.dragPad, knob);
       center.append(this.dragPad);
     }
-    tray.append(this.btnFeet, center, this.btnLadle);
-    this.btnLoyly.classList.add('floating');
-    this.el.append(this.btnLoyly);
+    tray.append(left, center, right);
+
+    // Yoga breathing: press-and-hold anywhere during IN, let go during OUT.
+    if (moves.includes('yoga')) {
+      const g = this.gestureLayer;
+      g.addEventListener('pointerdown', () => hd.breath(true));
+      for (const ev of ['pointerup', 'pointercancel', 'pointerleave'] as const) g.addEventListener(ev, () => hd.breath(false));
+      this.el.append(this.breathEl);
+    }
+    if (moves.includes('hourglass')) this.el.append(this.sandEl);
 
     this.el.append(top, this.bubbleEl, this.calloutBox, this.hintEl, tray);
   }
@@ -145,11 +199,28 @@ export class Hud {
     this.btnLoyly.classList.toggle('ready', sim.loyly >= 1);
     if (settings.practice) this.oppFill.style.transform = `scaleX(${Math.min(1, sim.oppH)})`;
 
-    // ladle cooldown ring + punish glow
-    const cd = sim.cd.ladle / 3.5;
-    this.ladleRing.style.setProperty('--cd', String(Math.max(0, Math.min(1, cd))));
-    this.btnLadle.classList.toggle('cooling', sim.cd.ladle > 0);
-    this.btnLadle.classList.toggle('open', sim.punishOpen && sim.cd.ladle <= 0);
+    // cooldown rings; the ladle glows when he's open
+    for (const [id, { b, ring }] of this.moveBtns) {
+      const cd = id === 'yoga' ? 0 : sim.cd[id] / Math.max(0.01, sim.cdMax[id]);
+      ring.style.setProperty('--cd', String(Math.max(0, Math.min(1, cd))));
+      b.classList.toggle('cooling', cd > 0);
+      if (id === 'ladle') b.classList.toggle('open', sim.punishOpen && sim.cd.ladle <= 0);
+      if (id === 'yoga') b.classList.toggle('active', sim.yoga.on);
+      if (id === 'hourglass') b.classList.toggle('active', sim.psychS > 0);
+    }
+    // breathing ring
+    if (sim.yoga.on) {
+      const phase = sim.breathPhase;
+      const half = TUNING.yoga.cycleS / 2;
+      const u = (sim.yoga.t % half) / half;
+      const sc = phase === 'in' ? 0.55 + 0.45 * u : 1 - 0.45 * u;
+      (this.breathEl.firstElementChild as HTMLElement).style.transform = `scale(${sc})`;
+      this.breathEl.classList.add('on');
+      this.breathEl.classList.toggle('out', phase === 'out');
+      this.breathEl.classList.toggle('bad', !sim.yoga.inSync);
+      (this.breathEl.lastElementChild as HTMLElement).textContent = phase === 'in' ? 'HOLD · IN' : 'LET GO · OUT';
+    } else this.breathEl.classList.remove('on');
+    this.sandEl.classList.toggle('on', sim.psychS > 0);
     const fungusAtFeet = sim.hazards.some((z) => z.kind === 'fungus' && z.phase === 'window');
     this.btnFeet.classList.toggle('open', fungusAtFeet);
     this.el.classList.toggle('stunned', sim.stunS > 0);
@@ -207,6 +278,10 @@ export class Hud {
 
   hint(text: string, s = 3.2) {
     this.hintEl.innerHTML = text;
+    // Sit just above the taller button column.
+    let top = Infinity;
+    for (const c of this.el.querySelectorAll('.tray-col')) top = Math.min(top, c.getBoundingClientRect().top);
+    if (top < Infinity) this.hintEl.style.bottom = `${this.el.clientHeight - top + 14}px`;
     this.hintEl.classList.add('show');
     this.hintTimer = s;
   }
@@ -220,6 +295,3 @@ export class Hud {
   }
 }
 
-const ICON_FEET = `<svg viewBox="0 0 48 48"><path d="M10 40c-2-8 2-14 4-20 2-6 8-8 10-2 2 7-2 12-4 18-1 4-8 10-10 4z" fill="#f0b48a" stroke="#2b1a14" stroke-width="3"/><path d="M30 40c-2-8 2-14 4-20 2-6 8-8 10-2 2 7-2 12-4 18-1 4-8 10-10 4z" fill="#f0b48a" stroke="#2b1a14" stroke-width="3"/><path d="M6 44h40" stroke="#4da3ff" stroke-width="5" stroke-linecap="round"/></svg>`;
-const ICON_LADLE = `<svg viewBox="0 0 48 48"><path d="M8 40L32 14" stroke="#8a5a32" stroke-width="6" stroke-linecap="round"/><path d="M30 16c-2-6 4-12 10-10s8 10 2 12-10 2-12-2z" fill="#a8743f" stroke="#2b1a14" stroke-width="3"/><circle cx="38" cy="10" r="3" fill="#7fc4e8"/></svg>`;
-const ICON_LOYLY = `<svg viewBox="0 0 48 48"><path d="M14 40c-6-8 4-12-2-22M24 42c-6-10 6-14-2-28M34 40c-6-8 4-12-2-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;

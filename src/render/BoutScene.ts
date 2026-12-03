@@ -14,6 +14,7 @@ import { tilt } from '../input/Tilt';
 import { attachGestures } from '../input/Gestures';
 import { settings, memGet, memSet } from '../ui/settings';
 import { NAMES } from '../config/names';
+import { ICONS } from '../ui/icons';
 
 const W = 720;
 const H = 1560;
@@ -22,6 +23,8 @@ const SEAT = { x: 360, y: 752 };
 const PLAYER_Y = 1020;
 /** Room + opponent sit a bit lower so the HUD strip never covers his face. */
 const WORLD_DY = 100;
+/** Entrance cutscene length (s); tap to skip. */
+const INTRO_S = 3.6;
 const STOVE = { x: 640, y: 990 };
 
 const smooth = (a: number, b: number, x: number) => {
@@ -80,7 +83,9 @@ export class BoutScene {
   private dripT = 4;
   private talkT = 0;
   private talkOpen = false;
-  private introT = 2.2;
+  private introT = INTRO_S;
+  private introZoom = 0;
+  private entrance: HTMLElement | null = null;
   private ended = false;
   private endT = 0;
   private time = 0;
@@ -138,9 +143,10 @@ export class BoutScene {
     // ---- HUD + input
     this.hud = new Hud(overlay, this.sim, {
       feet: () => this.sim.send({ type: 'feet' }),
-      ladle: () => this.sim.send({ type: 'ladle' }),
+      move: (id, at) => this.sim.send(id === 'frond' ? { type: 'frond', at: at ?? 'self' } : { type: id }),
       loyly: () => this.sim.send({ type: 'loyly' }),
       walkout: () => this.sim.send({ type: 'walkout' }),
+      breath: (p) => this.sim.setBreath(p),
     });
     attachGestures(this.hud.gestureLayer, {
       swipeUp: () => {
@@ -157,13 +163,52 @@ export class BoutScene {
     window.addEventListener('keyup', this.onKeyUp);
     this.resize();
 
-    // ---- intro: steam rolls out, he looks up
-    this.brodyAnim.play('overlay', { dur: 2000, tracks: { head: [{ t: 0, rot: 0.05, y: 14 }, { t: 1300, rot: 0.05, y: 14 }, { t: 1700, e: 'out' }] }, frames: { eyes: [[0, 'closed'], [1450, 'open']], mouth: [[0, 'flat'], [1600, 'smirk']] } });
-    this.steam.wave(1600, 300, 40, 1.6);
+    // ---- entrance: the door swings open, steam rolls out, he looks up, you sit
+    this.playEntrance(overlay, cfg);
+    app.ticker.add(this.tick);
+  }
+
+  // ------------------------------------------------------------------ entrance
+  private playEntrance(overlay: HTMLElement, cfg: BoutConfig) {
+    const name = NAMES.opponents[cfg.opponent.id];
+    const rm = settings.reducedMotion;
+    const el = document.createElement('div');
+    el.className = `entrance${rm ? ' rm' : ''}`;
+    el.innerHTML = `<div class="door-frame"><div class="door-panel"><div class="door-window"></div><div class="door-handle"></div></div></div>
+      <div class="ent-name"><small>${NAMES.venues[cfg.venue.id]}</small>${name}</div>
+      <div class="ent-seat">Take your seat</div><div class="ent-skip">tap to skip</div>`;
+    overlay.append(el);
+    this.entrance = el;
+    this.hud.el.classList.add('hidden');
+    this.introZoom = rm ? 0 : 1;
+    el.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      this.endEntrance(true);
+    });
     audio.startAmbient();
     tilt.calibrate();
-    this.hud.hint(`${NAMES.opponents[cfg.opponent.id]} looks up…`, 1.8);
-    app.ticker.add(this.tick);
+    setTimeout(() => !this.destroyed && this.introT > 0 && audio.door(), 150);
+    setTimeout(() => {
+      if (this.destroyed || this.introT <= 0) return;
+      this.steam.wave(1500, 200, 40, 1.4);
+    }, 500);
+    setTimeout(() => {
+      if (this.destroyed || this.introT <= 0) return;
+      this.brodyAnim.play('overlay', { dur: 1500, tracks: { head: [{ t: 0, rot: 0.05, y: 14 }, { t: 700, rot: 0.05, y: 14 }, { t: 1100, e: 'out' }] }, frames: { eyes: [[0, 'closed'], [800, 'open']], mouth: [[0, 'flat'], [1100, 'smirk']] } });
+    }, 1100);
+  }
+
+  private endEntrance(skipped: boolean) {
+    if (!this.entrance) return;
+    const el = this.entrance;
+    this.entrance = null;
+    if (skipped) {
+      this.introT = Math.min(this.introT, 0.25);
+      this.brodyAnim.stop('overlay');
+    }
+    el.classList.add('gone');
+    this.hud.el.classList.remove('hidden');
+    setTimeout(() => el.remove(), 300);
   }
 
   // ------------------------------------------------------------------ layout
@@ -199,6 +244,7 @@ export class BoutScene {
   private key(e: KeyboardEvent, down: boolean) {
     if (down) this.keys.add(e.key);
     else this.keys.delete(e.key);
+    if (!down && e.key.toLowerCase() === 'b') this.sim.setBreath(false);
     if (!down || e.repeat) return;
     const k = e.key.toLowerCase();
     if (k === 'arrowup' || k === 'w') this.sim.send({ type: 'towel' });
@@ -207,6 +253,11 @@ export class BoutScene {
     else if (k === 'f') this.sim.send({ type: 'feet' });
     else if (k === 'l') this.sim.send({ type: 'ladle' });
     else if (k === ' ') this.sim.send({ type: 'loyly' });
+    else if (k === 'r') this.sim.send({ type: 'frond', at: 'self' });
+    else if (k === 't') this.sim.send({ type: 'frond', at: 'him' });
+    else if (k === 'y') this.sim.send({ type: 'yoga' });
+    else if (k === 'h') this.sim.send({ type: 'hourglass' });
+    else if (k === 'b') this.sim.setBreath(true);
   }
 
   private readControl(dt: number) {
@@ -240,7 +291,10 @@ export class BoutScene {
 
     if (this.introT > 0) {
       this.introT -= dt;
+      this.introZoom = Math.max(0, Math.min(this.introZoom, this.introT / (INTRO_S - 1.2)));
+      if (this.introT <= 0.3) this.endEntrance(false);
       if (this.introT <= 0) {
+        this.introZoom = 0;
         this.once('balance', settings.control === 'tilt' && tilt.hasData ? 'Tilt your phone to keep your head <b>centered</b>' : 'Drag the pad to keep your head <b>centered</b>', 4);
       }
     } else if (!this.ended) {
@@ -393,6 +447,41 @@ export class BoutScene {
       case 'hazardRush':
         audio.startMusic(e.s);
         break;
+      case 'frond': {
+        this.playerAnim.play('action', PLAYER_CLIPS.towel);
+        audio.swish();
+        if (e.at === 'self') {
+          this.hud.callout(`−${Math.round(e.amount)} HEAT`, 'info');
+          this.steam.wave(1500, 1900, 10, 0.8);
+        } else {
+          this.steam.wave(1400, 420, 18, 0.8);
+          setTimeout(() => {
+            if (this.ended || this.destroyed) return;
+            this.brodyAnim.play('overlay', BRODY_CLIPS.hit);
+            this.flushBoost = Math.min(0.8, this.flushBoost + 0.3);
+          }, 350);
+          this.once('frondHim', 'Fanning hot air at him wears him down. Best when he’s <b>open</b>.', 3);
+        }
+        break;
+      }
+      case 'yoga':
+        if (e.on) {
+          audio.ready();
+          this.once('yoga', '<b>Hold</b> the screen while the ring grows. <b>Let go</b> while it shrinks.', 4);
+        } else audio.swish();
+        break;
+      case 'hourglass': {
+        audio.twist(900);
+        const f = document.createElement('div');
+        f.className = 'hourglass-flip';
+        f.innerHTML = ICONS.hourglass;
+        this.hud.el.append(f);
+        setTimeout(() => f.remove(), 1300);
+        const lines = sim.cfg.opponent.lines.hourglass;
+        if (lines?.length) setTimeout(() => !this.ended && !this.destroyed && this.say(pick(lines), 'talk'), 900);
+        this.brodyAnim.play('overlay', BRODY_CLIPS.glance);
+        break;
+      }
       case 'stateChange':
         break;
       case 'end':
@@ -779,10 +868,12 @@ export class BoutScene {
     if (sim.itchS > 0) rot += (Math.random() - 0.5) * 0.01 * rm;
     if (this.ended && sim.outcome === 'passout') rot += Math.min(0.5, this.endT * 0.25);
     this.camera.rotation = rot;
+    const z = this.introZoom * this.introZoom * (3 - 2 * this.introZoom);
+    this.camera.scale.set(this.scale * (1 + 0.14 * z));
     const s = this.scale;
     const w = this.app.screen.width;
     const h = this.app.screen.height;
-    this.camera.position.set(w / 2 + (sx - sim.head.x * 26 - this.dodgeX * 40) * s, h / 2 + (sy + sim.head.y * 18 + Math.sin(this.benchJolt * 12) * this.benchJolt * 8) * s);
+    this.camera.position.set(w / 2 + (sx - sim.head.x * 26 - this.dodgeX * 40) * s, h / 2 + (sy + sim.head.y * 18 + Math.sin(this.benchJolt * 12) * this.benchJolt * 8 - z * 90) * s);
   }
 
   // ------------------------------------------------------------------ tweens

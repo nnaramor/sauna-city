@@ -2,14 +2,18 @@ import './ui/styles/main.css';
 import { Application } from 'pixi.js';
 import { registerSW } from 'virtual:pwa-register';
 import { showTitle } from './ui/screens/Title';
+import { loadSave } from './save/store';
+import { syncSettingsFromSave } from './ui/settings';
 
 async function boot() {
-  // Ask the browser not to evict our storage (saves arrive in Phase 3).
+  // Ask the browser not to evict our storage.
   try {
     await navigator.storage?.persist?.();
   } catch {
     /* not supported */
   }
+  await loadSave();
+  syncSettingsFromSave();
 
   const app = new Application();
   await app.init({

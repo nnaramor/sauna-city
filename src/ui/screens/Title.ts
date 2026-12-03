@@ -4,7 +4,9 @@ import { tilt } from '../../input/Tilt';
 import { NAMES } from '../../config/names';
 import { settings, saveSettings } from '../settings';
 import { showSettings } from './Settings';
-import { startBout } from './Bout';
+import { showMap } from './Map';
+import { save } from '../../save/store';
+import { ICONS } from '../icons';
 import { haptic } from '../../platform/haptics';
 
 const ui = () => document.getElementById('ui')!;
@@ -42,11 +44,12 @@ export function showTitle(app: Application) {
     </div>
     ${isIOS() && !isStandalone() ? `<div class="install-tip">Install: tap <b>Share</b> → <b>Add to Home Screen</b> for full-screen and offline play.</div>` : ''}
     <div class="msg" id="msg"></div>
-    <div class="version">Phase 2 build</div>
+    ${save.totals.bouts ? `<div class="title-se">${ICONS.se}<b>${save.se}</b> Sweat Equity</div>` : ''}
+    <div class="version">Phase 3 build</div>
   `;
   root.append(el);
 
-  el.querySelector('#settings')!.addEventListener('click', () => showSettings());
+  el.querySelector('#settings')!.addEventListener('click', () => showSettings(() => showTitle(app)));
   el.querySelector('#how')!.addEventListener('click', () => showHowTo());
   el.querySelector('#go')!.addEventListener('click', async () => {
     haptic('tap');
@@ -65,7 +68,7 @@ export function showTitle(app: Application) {
         }, 600);
       }
     }
-    await startBout(app);
+    showMap(app);
   });
 }
 

@@ -98,6 +98,27 @@ export const TUNING = {
     },
   },
 
+  yoga: {
+    /** One breath: hold for the first half (IN), release for the second (OUT). */
+    cycleS: 6,
+    /** Slack after each IN/OUT switch before you count as out of sync. */
+    graceS: 0.45,
+    /** Heat-gain multiplier when out of sync. In-sync value comes from the item tier. */
+    offSyncMul: 0.85,
+    /** Holding still: head wander and self-centering while posing. */
+    wanderMul: 0.4,
+    springMul: 2,
+  },
+
+  /** Rematch ("title defense") adjustments. */
+  titleDefense: {
+    exitMul: 1.15,
+    concealAdd: 0.1,
+    gapMul: 0.85,
+    heatMul: 1.08,
+    seMul: 1.25,
+  },
+
   opponent: {
     /** Pressure added per real second per unit of room boost (lingering ladle steam). */
     roomBoostPressurePerS: 0.6,

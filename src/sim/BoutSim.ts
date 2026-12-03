@@ -1,6 +1,7 @@
 import { TUNING } from '../config/tuning';
 import type { Effect, HeatState, ItemId, MoveDef, OpponentDef, Side, VenueDef } from '../data/types';
 import { Rng, clamp, lerp } from './rng';
+import { itemMods, type ItemMods } from '../data/items';
 
 const T = TUNING;
 
@@ -11,6 +12,8 @@ export interface BoutConfig {
   difficulty: number;
   seed: number;
   loadout: ItemId[];
+  /** Owned tier per item (default 0 for anything equipped). */
+  tiers?: Partial<Record<ItemId, number>>;
 }
 
 export type Command =
@@ -19,7 +22,10 @@ export type Command =
   | { type: 'feet' }
   | { type: 'ladle' }
   | { type: 'loyly' }
-  | { type: 'walkout' };
+  | { type: 'walkout' }
+  | { type: 'frond'; at: 'self' | 'him' }
+  | { type: 'yoga' }
+  | { type: 'hourglass' };
 
 export type HazardKind = 'sweat' | 'fungus';
 export type Outcome = 'win' | 'passout' | 'walkout';
@@ -74,6 +80,9 @@ export type SimEvent =
   | { type: 'taunt'; text: string; state: HeatState }
   | { type: 'stateChange'; state: HeatState }
   | { type: 'hazardRush'; s: number }
+  | { type: 'frond'; at: 'self' | 'him'; amount: number }
+  | { type: 'yoga'; on: boolean }
+  | { type: 'hourglass'; s: number }
   | { type: 'end'; outcome: Outcome };
 
 export interface BoutStats {
@@ -105,7 +114,16 @@ export class BoutSim {
   dodgeSide: Side = 'L';
   rushS = 0;
   loyly = 0;
-  cd = { ladle: 0, towel: 0, dodge: 0, feet: 0 };
+  cd = { ladle: 0, towel: 0, dodge: 0, feet: 0, frond: 0, hourglass: 0 };
+  /** Max cooldowns for the current loadout (for HUD rings). */
+  cdMax = { ladle: 1, frond: 1, hourglass: 1 };
+  yoga = { on: false, t: 0, pressed: false, inSync: true, syncedS: 0 };
+  psychS = 0;
+  private psychMul = 1;
+  private exitMul = 1;
+  private concealAdd = 0;
+  private gapDiffMul = 1;
+  private heatDiffMul = 1;
   pressure = 0;
   oppH = 0;
   oppRevealed = 0;
@@ -138,8 +156,20 @@ export class BoutSim {
   constructor(cfg: BoutConfig) {
     this.cfg = cfg;
     this.rng = new Rng(cfg.seed);
+    if (cfg.difficulty >= 1) {
+      // Title defense: he stays longer, hides tells better, attacks more often.
+      this.exitMul = TUNING.titleDefense.exitMul;
+      this.concealAdd = TUNING.titleDefense.concealAdd;
+      this.gapDiffMul = TUNING.titleDefense.gapMul;
+      this.heatDiffMul = TUNING.titleDefense.heatMul;
+    }
     const [lo, hi] = cfg.opponent.exitRangeGameMin;
-    this.drawnExitGameS = this.rng.range(lo, hi) * 60;
+    this.drawnExitGameS = this.rng.range(lo, hi) * 60 * this.exitMul;
+    this.cdMax = {
+      ladle: this.mod('ladle')?.cooldownS ?? T.moves.ladle.cooldownS,
+      frond: this.mod('frond')?.cooldownS ?? 7,
+      hourglass: this.mod('hourglass')?.cooldownS ?? 28,
+    };
     this.wanderAng = this.rng.range(0, Math.PI * 2);
     this.gapT = this.rng.range(2.5, 4); // first move comes a little early so you meet him
     this.tauntT = 1.2;
@@ -163,6 +193,22 @@ export class BoutSim {
 
   has(item: ItemId) {
     return this.cfg.loadout.includes(item);
+  }
+
+  /** Mods of an equipped item, or null if it isn't in the loadout. */
+  mod(item: ItemId): ItemMods | null {
+    if (!this.has(item)) return null;
+    return itemMods(item, this.cfg.tiers?.[item] ?? 0);
+  }
+
+  /** Breath input for the yoga pose (press-and-hold anywhere). */
+  setBreath(pressed: boolean) {
+    this.yoga.pressed = pressed;
+  }
+
+  /** Yoga breathing cycle: IN (hold) for the first half, OUT (release) for the second. */
+  get breathPhase(): 'in' | 'out' {
+    return this.yoga.t % T.yoga.cycleS < T.yoga.cycleS / 2 ? 'in' : 'out';
   }
 
   send(cmd: Command) {
@@ -219,6 +265,12 @@ export class BoutSim {
     this.stunS = Math.max(0, this.stunS - dt);
     this.dodgeS = Math.max(0, this.dodgeS - dt);
     this.rushS = Math.max(0, this.rushS - dt);
+    if (this.psychS > 0) {
+      this.psychS = Math.max(0, this.psychS - dt);
+      // he believes there's longer to go: his clock effectively runs faster
+      this.pressure += (this.psychMul - 1) * this.cfg.venue.timeScale * dt;
+    }
+    if (this.yoga.on) this.stepYoga(dt);
     if (this.rushS <= 0) {
       this.rushRate = 1;
       this.rushWindow = 1;
@@ -241,10 +293,11 @@ export class BoutSim {
     const hf = this.heat / 100;
     const itch = this.itchS > 0 ? 1.7 : 1;
     this.wanderAng += (this.rng.next() - 0.5) * 2 * B.wanderChangeRate * dt * 6;
-    const wMag = lerp(B.wanderAtCool, B.wanderAtHot, hf * hf) * itch;
+    const still = this.yoga.on ? T.yoga.wanderMul : 1;
+    const wMag = lerp(B.wanderAtCool, B.wanderAtHot, hf * hf) * itch * still;
     const wx = Math.cos(this.wanderAng) * wMag;
     const wy = Math.sin(this.wanderAng) * wMag * 0.6;
-    const spring = lerp(B.springAtCool, B.springAtHot, hf);
+    const spring = lerp(B.springAtCool, B.springAtHot, hf) * (this.yoga.on ? T.yoga.springMul : 1);
 
     let cx = 0,
       cy = 0;
@@ -278,6 +331,7 @@ export class BoutSim {
       h.x *= 0.35;
       h.y *= 0.35;
       this.stats.staggers++;
+      if (this.yoga.on) this.setYoga(false);
       this.emit({ type: 'stagger' });
       this.applyEffect({ heat: B.staggerHeat }, 'stagger');
     }
@@ -288,7 +342,8 @@ export class BoutSim {
     const off = Math.min(1, Math.hypot(this.head.x, this.head.y));
     const offK = clamp((off - P.offCenterFree) / (1 - P.offCenterFree), 0, 1);
     const offMul = 1 + (P.offCenterMaxMul - 1) * offK;
-    const rate = this.cfg.venue.baseHeatRate * (1 + this.roomBoost * P.roomBoostHeatMul) * offMul;
+    let rate = this.cfg.venue.baseHeatRate * this.heatDiffMul * (1 + this.roomBoost * P.roomBoostHeatMul) * offMul;
+    if (this.yoga.on) rate *= this.yoga.inSync ? (this.mod('yoga')?.syncedMul ?? 0.3) : T.yoga.offSyncMul;
     this.heat = Math.min(100, this.heat + rate * dt);
   }
 
@@ -313,7 +368,7 @@ export class BoutSim {
   private stepOpponent(dt: number) {
     const opp = this.cfg.opponent;
     this.oppH = this.gameT / this.effectiveExitGameS;
-    const c = opp.concealment;
+    const c = Math.min(0.95, opp.concealment + this.concealAdd);
     this.oppRevealed = clamp((this.oppH - c) / (1 - c), 0, 1);
     const st = this.heatState(this.oppRevealed);
     if (st !== this.oppState) {
@@ -371,7 +426,7 @@ export class BoutSim {
     } else if (m.phase === 'recover' && m.t >= m.recoverMs) {
       this.emit({ type: 'moveEnd', move: m });
       this.move = null;
-      this.gapT = this.rng.range(opp.gapS[0], opp.gapS[1]) * opp.gapMul[this.oppState] * (this.tutorial?.gapMul ?? 1);
+      this.gapT = this.rng.range(opp.gapS[0], opp.gapS[1]) * opp.gapMul[this.oppState] * (this.tutorial?.gapMul ?? 1) * this.gapDiffMul;
       this.tauntT = Math.max(this.tauntT, 1.5);
     }
   }
@@ -469,10 +524,10 @@ export class BoutSim {
     let windowMs: number, teleMs: number;
     if (kind === 'sweat') {
       teleMs = H.sweat.formMs;
-      windowMs = H.sweat.windowMs * (this.has('towel') ? 1 : T.moves.towel.bareWindowMul);
+      windowMs = H.sweat.windowMs * (this.mod('towel')?.windowMul ?? T.moves.towel.bareWindowMul);
     } else {
       teleMs = H.fungus.creepMs;
-      windowMs = H.fungus.windowMs * (this.has('flipflops') ? 1 : H.fungus.bareWindowMul);
+      windowMs = H.fungus.windowMs * (this.mod('flipflops')?.windowMul ?? H.fungus.bareWindowMul);
     }
     windowMs *= this.rushWindow;
     teleMs *= this.rushWindow;
@@ -501,6 +556,8 @@ export class BoutSim {
       return;
     }
     if (this.stunS > 0) return;
+    if (c.type === 'yoga') return this.doYoga();
+    if (this.yoga.on) return; // posing: no reactions until you come out of it
     switch (c.type) {
       case 'towel':
         return this.doTowel();
@@ -512,6 +569,10 @@ export class BoutSim {
         return this.doLadle();
       case 'loyly':
         return this.doLoyly();
+      case 'frond':
+        return this.doFrond(c.at);
+      case 'hourglass':
+        return this.doHourglass();
     }
   }
 
@@ -530,6 +591,8 @@ export class BoutSim {
     this.cd.towel = T.moves.towel.cooldownS;
     const hit = this.resolveHazard('sweat', T.hazards.sweat.perfectFrac);
     if (!hit && this.blurS > 0) this.blurS *= 0.5; // wiping your eyes helps a bit
+    const cool = this.mod('towel')?.coolOnWipe ?? 0;
+    if (hit && cool) this.heat = Math.max(0, this.heat - cool);
     this.emit({ type: 'towel', hit });
   }
 
@@ -537,7 +600,7 @@ export class BoutSim {
     if (this.cd.feet > 0) return;
     this.cd.feet = 0.4;
     const bare = !this.has('flipflops');
-    const hit = this.resolveHazard('fungus', T.hazards.fungus.perfectFrac);
+    const hit = this.resolveHazard('fungus', this.mod('flipflops')?.perfectFrac ?? T.hazards.fungus.perfectFrac);
     if (bare) this.kickV.x += (this.rng.chance(0.5) ? -1 : 1) * T.hazards.fungus.bareBalanceKick * 6;
     this.emit({ type: 'feet', hit, bare });
   }
@@ -571,10 +634,11 @@ export class BoutSim {
   private doLadle() {
     if (!this.has('ladle') || this.cd.ladle > 0) return;
     const L = T.moves.ladle;
-    this.cd.ladle = L.cooldownS;
-    this.heat = Math.min(100, this.heat + L.selfHeat);
+    const m = this.mod('ladle');
+    this.cd.ladle = m?.cooldownS ?? L.cooldownS;
+    this.heat = Math.min(100, this.heat + (m?.selfHeat ?? L.selfHeat));
     this.roomBoost += L.roomBoost;
-    let p = L.pressure;
+    let p = L.pressure * (m?.pressureMul ?? 1);
     const punish = this.punishOpen;
     if (punish) {
       p *= L.punishMul;
@@ -589,6 +653,55 @@ export class BoutSim {
     this.stats.ladles++;
     this.emit({ type: 'ladle', punish, pressure: p });
     if (this.heat >= 100) this.end('passout');
+  }
+
+  private doFrond(at: 'self' | 'him') {
+    const m = this.mod('frond');
+    if (!m || this.cd.frond > 0) return;
+    this.cd.frond = m.cooldownS ?? 7;
+    if (at === 'self') {
+      const amount = m.cool ?? 6;
+      this.heat = Math.max(0, this.heat - amount);
+      this.emit({ type: 'frond', at, amount });
+    } else {
+      const punish = this.punishOpen;
+      const amount = (m.fanPressure ?? 4) * (punish ? T.moves.ladle.punishMul : 1);
+      if (punish) this.stats.punishes++;
+      this.pressure += amount;
+      this.emit({ type: 'frond', at, amount });
+    }
+  }
+
+  private doHourglass() {
+    const m = this.mod('hourglass');
+    if (!m || this.cd.hourglass > 0) return;
+    this.cd.hourglass = m.cooldownS ?? 28;
+    this.psychS = m.durS ?? 8;
+    this.psychMul = m.rateMul ?? 1.5;
+    this.emit({ type: 'hourglass', s: this.psychS });
+  }
+
+  private doYoga() {
+    if (!this.has('yoga')) return;
+    this.setYoga(!this.yoga.on);
+  }
+
+  private setYoga(on: boolean) {
+    if (this.yoga.on === on) return;
+    this.yoga.on = on;
+    this.yoga.t = 0;
+    this.yoga.inSync = true;
+    this.emit({ type: 'yoga', on });
+  }
+
+  private stepYoga(dt: number) {
+    const Y = T.yoga;
+    this.yoga.t += dt;
+    const half = Y.cycleS / 2;
+    const into = this.yoga.t % half; // time since the last IN/OUT switch
+    const want = this.breathPhase === 'in';
+    this.yoga.inSync = this.yoga.pressed === want || into < Y.graceS;
+    if (this.yoga.inSync) this.yoga.syncedS += dt;
   }
 
   private doLoyly() {

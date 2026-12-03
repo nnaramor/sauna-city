@@ -91,6 +91,7 @@ export const BRODY: OpponentDef = {
     win: ['Gotta go refuel. This isn’t over.', 'Respect. Don’t tell anyone at the gym.'],
     passout: ['Sleep is gains, bro.', 'Rest day. I get it.'],
     walkout: ['See you next set.', 'Door’s that way. Oh, you found it.'],
+    hourglass: ['Wait. We’ve only been in HOW long?', 'That timer’s broken. Right? Right?', 'Bro, time is fake in here.'],
   },
   tutorial: {
     firstMoveS: 16,

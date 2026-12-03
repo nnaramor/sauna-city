@@ -66,7 +66,7 @@ export interface OpponentDef {
   moves: MoveDef[];
   taunts: Record<HeatState, string[]>;
   tauntEveryS: [number, number];
-  lines: { win: string[]; passout: string[]; walkout: string[] };
+  lines: { win: string[]; passout: string[]; walkout: string[]; hourglass?: string[] };
   /**
    * First-meeting staging (difficulty 0 only): introduce one thing at a time.
    * Times are real seconds into the bout.

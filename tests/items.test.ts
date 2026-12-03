@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest';
+import { BoutSim, type BoutConfig } from '../src/sim/BoutSim';
+import { BRODY } from '../src/data/opponents/brody';
+import { VENUES } from '../src/data/venues';
+import type { ItemId } from '../src/data/types';
+import { playBout, SKILLS } from '../tools/bot';
+
+const cfg = (loadout: ItemId[], tiers: BoutConfig['tiers'] = {}, difficulty = 0): BoutConfig => ({ opponent: BRODY, venue: VENUES.gym, difficulty, seed: 9, loadout, tiers });
+const step = (sim: BoutSim, s: number) => { for (let i = 0; i < s * 60; i++) sim.update(1 / 60); };
+
+describe('items', () => {
+  it('a better towel widens the sweat window', () => {
+    const bare = new BoutSim(cfg(['ladle']));
+    const t0 = new BoutSim(cfg(['towel']));
+    const t1 = new BoutSim(cfg(['towel'], { towel: 1 }));
+    const win = (s: BoutSim) => { for (let i = 0; i < 60 * 60; i++) { s.update(1 / 60); const h = s.hazards.find((h) => h.kind === 'sweat'); if (h) return h.windowMs; } return 0; };
+    expect(win(t0)).toBeGreaterThan(win(bare));
+    expect(win(t1)).toBeGreaterThan(win(t0));
+  });
+  it('frond cools you and needs to recharge', () => {
+    const sim = new BoutSim(cfg(['frond']));
+    sim.heat = 50;
+    sim.send({ type: 'frond', at: 'self' });
+    step(sim, 0.05);
+    expect(sim.heat).toBeLessThan(46);
+    const h = sim.heat;
+    sim.send({ type: 'frond', at: 'self' });
+    step(sim, 0.05);
+    expect(sim.heat).toBeGreaterThanOrEqual(h);
+  });
+  it('hourglass speeds his clock', () => {
+    const a = new BoutSim(cfg(['hourglass']));
+    const b = new BoutSim(cfg([]));
+    a.send({ type: 'hourglass' });
+    step(a, 6);
+    step(b, 6);
+    expect(a.oppH).toBeGreaterThan(b.oppH);
+  });
+  it('yoga in sync slows heat; it blocks reactions', () => {
+    const y = new BoutSim(cfg(['yoga']));
+    const n = new BoutSim(cfg([]));
+    y.send({ type: 'yoga' });
+    for (let i = 0; i < 60 * 12; i++) { y.setBreath(y.breathPhase === 'in'); y.update(1 / 60); n.update(1 / 60); }
+    expect(y.yoga.on).toBe(true);
+    expect(y.heat).toBeLessThan(n.heat * 0.6);
+    y.send({ type: 'towel' });
+    step(y, 0.05);
+    expect(y.cd.towel).toBe(0);
+  });
+  it('title defense keeps him in longer', () => {
+    let a = 0, b = 0;
+    for (let s = 1; s < 40; s++) {
+      a += new BoutSim({ ...cfg([]), seed: s }).drawnExitGameS;
+      b += new BoutSim({ ...cfg([], {}, 1), seed: s }).drawnExitGameS;
+    }
+    expect(b).toBeGreaterThan(a * 1.1);
+  });
+  it('upgrades help a struggling player', () => {
+    const N = 150;
+    const rate = (loadout: ItemId[], tiers: BoutConfig['tiers']) => {
+      let w = 0;
+      for (let i = 1; i <= N; i++) if (playBout({ ...cfg(loadout, tiers), seed: i }, SKILLS.weak, i).outcome === 'win') w++;
+      return w / N;
+    };
+    const base = rate(['towel', 'ladle'], {});
+    const geared = rate(['towel', 'ladle', 'frond'], { towel: 1, ladle: 1 });
+    expect(geared).toBeGreaterThan(base);
+  });
+});

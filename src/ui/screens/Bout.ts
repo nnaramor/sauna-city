@@ -1,43 +1,42 @@
 import type { Application } from 'pixi.js';
 import { loadBundle } from '../../render/AssetLoader';
 import { BoutScene } from '../../render/BoutScene';
-import { BRODY } from '../../data/opponents/brody';
+import { OPPONENTS } from '../../data/opponents';
 import { VENUES } from '../../data/venues';
+import type { OpponentId } from '../../data/types';
 import { wantAwake } from '../../platform/wakeLock';
-import { showResult } from './Result';
-import type { ItemId } from '../../data/types';
+import { save, applyResult } from '../../save/store';
 
 let current: BoutScene | null = null;
 
-/** Phase 2: always Brody with Towel + Ladle. Phase 3 adds the locker room and loadouts. */
-export async function startBout(app: Application, difficulty = 0) {
+/** Run a bout with the saved loadout, then return to the locker room with the result. */
+export async function startBout(app: Application, oppId: OpponentId, titleDefense = false) {
+  const opp = OPPONENTS[oppId];
+  if (!opp) return;
   const ui = document.getElementById('ui')!;
   ui.innerHTML = `<div class="screen loading"><div class="spinner"></div><div>Heating up…</div></div>`;
-  await loadBundle({ characters: ['brody', 'player'], venue: 'gym' });
+  await loadBundle({ characters: [oppId, 'player'], venue: opp.venue });
   ui.innerHTML = '';
   document.getElementById('stage')!.classList.remove('dim');
   wantAwake(true);
-  const loadout: ItemId[] = ['towel', 'ladle'];
   current?.destroy();
   current = new BoutScene(
     app,
     ui,
-    { opponent: BRODY, venue: VENUES.gym, difficulty, seed: (Math.random() * 2 ** 31) | 0, loadout },
-    (result) => {
+    {
+      opponent: opp,
+      venue: VENUES[opp.venue],
+      difficulty: titleDefense ? 1 : 0,
+      seed: (Math.random() * 2 ** 31) | 0,
+      loadout: [...save.loadout],
+      tiers: { ...save.inventory },
+    },
+    async (result) => {
       wantAwake(false);
-      showResult(result, BRODY, {
-        rematch: () => {
-          current?.destroy();
-          current = null;
-          void startBout(app, difficulty);
-        },
-        title: async () => {
-          current?.destroy();
-          current = null;
-          const { showTitle } = await import('./Title');
-          showTitle(app);
-        },
-      });
+      const applied = applyResult(oppId, result, titleDefense);
+      current?.destroy();
+      current = null;
+      (await import('./Locker')).showLocker(app, oppId, { result, applied, titleDefense });
     },
   );
   // Handle for automated tests and debugging from the console.

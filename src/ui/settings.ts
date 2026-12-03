@@ -1,48 +1,25 @@
 /**
- * Settings. Phase 2 keeps them in localStorage; Phase 3 moves them into the IndexedDB save.
+ * Settings live in the save (src/save). `settings` is a stable object the rest of the game
+ * reads every frame; it is refreshed whenever the save changes (load, import).
  */
-export interface Settings {
-  control: 'tilt' | 'drag';
-  tiltSensitivity: number; // 0.5 .. 2
-  haptics: boolean;
-  sound: boolean;
-  reducedMotion: boolean;
-  practice: boolean;
+import { defaultSettings, type SettingsV1 } from '../save/schema';
+import { save, commit, onSaveChange } from '../save/store';
+
+export type Settings = SettingsV1;
+
+export const settings: Settings = defaultSettings();
+
+export function syncSettingsFromSave() {
+  Object.assign(settings, save.settings);
 }
-
-const KEY = 'ss.settings.v1';
-const DEFAULTS: Settings = {
-  control: 'tilt',
-  tiltSensitivity: 1,
-  haptics: true,
-  sound: true,
-  reducedMotion: false,
-  practice: false,
-};
-
-function load(): Settings {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) return { ...DEFAULTS, ...JSON.parse(raw) };
-  } catch {
-    /* private mode or blocked storage */
-  }
-  const s = { ...DEFAULTS };
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) s.reducedMotion = true;
-  return s;
-}
-
-export const settings: Settings = load();
+onSaveChange(syncSettingsFromSave);
 
 export function saveSettings() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(settings));
-  } catch {
-    /* ignore */
-  }
+  save.settings = { ...settings };
+  void commit();
 }
 
-/** Small per-device memory (hint counters etc.). */
+/** Small per-device memory (hint counters etc.). Not part of the save on purpose. */
 export function memGet(key: string, def = 0): number {
   try {
     return Number(localStorage.getItem('ss.mem.' + key) ?? def) || def;

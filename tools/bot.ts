@@ -59,11 +59,21 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
         schedule({ type: 'dodge', side }, react() * 0.8);
       } else if (e.type === 'moveRecover' && (e.move.whiffed || e.move.def.alwaysPunishable)) {
         if (sim.heat < skill.ladleHeatCap) schedule({ type: 'ladle' }, react());
+        else if (sim.has('frond')) schedule({ type: 'frond', at: 'him' }, react());
       } else if (e.type === 'loylyReady') {
         schedule({ type: 'loyly' }, 1.5);
       }
     }
     if (!sim.move && sim.heat < 45 && rng.chance(skill.ladleRandom / 60)) schedule({ type: 'ladle' }, 0);
+    if (sim.has('frond') && sim.cd.frond <= 0 && sim.heat > 35) schedule({ type: 'frond', at: 'self' }, react());
+    if (sim.has('hourglass') && sim.cd.hourglass <= 0 && sim.t > 5) schedule({ type: 'hourglass' }, react());
+    // yoga: pose during quiet stretches, breathe in rhythm, bail when something starts
+    if (sim.has('yoga')) {
+      const quiet = !sim.move && sim.hazards.length === 0;
+      if (!sim.yoga.on && quiet && sim.heat > 25 && rng.chance(0.5 / 60)) sim.send({ type: 'yoga' });
+      if (sim.yoga.on && (!quiet || sim.yoga.t > 9)) sim.send({ type: 'yoga' });
+      sim.setBreath(sim.breathPhase === 'in' ? !rng.chance(skill.miss) : rng.chance(skill.miss));
+    }
   }
   return { ...scoreBout(sim), sim };
 }

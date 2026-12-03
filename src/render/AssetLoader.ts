@@ -38,7 +38,8 @@ export interface AssetManifest {
   fx: Record<string, FrameEntry>;
 }
 
-const BASE = import.meta.env.BASE_URL + 'assets/';
+export const ASSET_BASE = import.meta.env.BASE_URL + 'assets/';
+const BASE = ASSET_BASE;
 let manifest: AssetManifest | null = null;
 const textures = new Map<string, Texture>();
 
