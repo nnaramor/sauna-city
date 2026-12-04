@@ -43,7 +43,7 @@ Per opponent (append to base; these push the silhouette away from the shared bod
 - **Ivan:** `barrel chest, hairy chest, thick brown beard, pointed white felt banya hat, birch venik in one hand, red-striped towel, grinning`
 - **Kumoyama:** `enormous round sumo wrestler, twice as wide as the others, topknot, hands on knees, purple-striped towel, impassive calm face`
 - **Urho Usva:** `stocky Finnish man, blond handlebar mustache, white felt sauna hat, blue-striped towel, wooden bucket, goofy toothy grin`
-- **Rob:** `bald round head poking out of a quilted silver steam tent zipped to the neck, one arm out holding a gallon water jug, huge grin`
+- **Rob:** `older bald man with grey stubble and a white goatee, head poking out of a square quilted silver steam tent zipped to the neck, sitting inside, one arm out holding a gallon water jug, huge grin or tongue sticking out`
 
 Venues (base: `saunacity style, empty sauna interior, front view of the back wall, upper bench across the middle, no people, portrait 9:17`):
 - **gym:** `strip-mall gym sauna, cheap pine panels, digital thermometer, hand-lettered NO DEADLIFTS IN THE SAUNA sign, bluetooth speaker, shaker bottle`

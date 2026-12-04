@@ -12,7 +12,7 @@ Title → player creator (first run) → spinning globe map → locker room (opp
 
 - **US Circuit:** 1 Brody (Miami gym), 2 Devin (Austin biohack lab), 3 Sage (NorCal hot springs), 4 Estelle (NYC Lower East Side schvitz)
 - **World Circuit:** 5 Ivan (Moscow banya), 6 Kumoyama (Tokyo sento), 7 Urho Usva, the champion (Finnish smoke sauna, three rounds with an ice-hole plunge between)
-- **Secret:** Rob, unlocked after the champion with the passcode SAUNA CITY BABY. His invitation arrives as a text message with a photo. He's on a screened back porch in North Carolina, zipped into a $49 quilted silver steam tent with only his bald head out.
+- **Secret:** Rob, unlocked after the champion with the passcode SAUNA CITY BABY. His invitation arrives as a text message with a photo. He's on a screened back porch in North Carolina, sitting zipped into a $49 quilted silver steam tent, a square box about as tall as it is wide, with only his bald head out. He's older, with grey stubble and a white goatee. His signature is sticking his tongue out.
 
 Beaten venues can be replayed as Rematch or Title Defense (harder, +25% Sweat Equity). Currency is **Sweat Equity (SE)**, earned by time survived.
 
@@ -42,7 +42,7 @@ Each opponent: venue, personality, signature moves, the tell you read. Moves and
 | 5 | **Ivan** | Birch & Stone Banya, back room, Moscow | Banya master, felt hat, birch venik, beard | Venik flurry (short and long), wafts steam down at you | Chatty when comfortable, hums when it hurts, then goes quiet |
 | 6 | **Kumoyama** | Kumo-no-Yu bathhouse, Tokyo | Sumo wrestler, topknot | Stomp (bench shake), tsuppari palm flurry, an enormous exhale across the room, **totonou** (blissful calm: no tells at all) | Very subtle sweat |
 | 7 | **Urho Usva** (the champion; internal id `pekka`) | Lakeside Smoke Sauna, by the ice hole | Goofy, relentless Finn, felt hat, mustache | Big löyly from a whole bucket, stokes the stove, a long Finnish silence (don't fidget), vihta flurry, stomp. Three rounds with a cold plunge between; how long he stays in the ice tells you how long he'll last next round | Tells come late |
-| S | **Rob** | The Back Porch, North Carolina | Bald, enormous grin, quilted silver steam tent, gallon jug | Turns the fan off, "SAUNA CITY, BABY!" hype, drinks from the jug (cools himself), steamer hose comes loose, a long porch story | Tells barely move. He never wants to leave. |
+| S | **Rob** | The Back Porch, North Carolina | Older, bald, grey stubble, enormous grin, square quilted silver steam tent, gallon jug | Turns the fan off, "SAUNA CITY, BABY!" hype (tongue out), drinks from the jug (cools himself), steamer hose comes loose, a long porch story | Tells barely move. He never wants to leave. |
 
 Sample voice (keep this register: deadpan, specific, short):
 - Brody: "Two hundred grams of protein before noon." / breaking: "Is the door… always that far?"

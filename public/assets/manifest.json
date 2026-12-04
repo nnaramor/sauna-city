@@ -4172,9 +4172,9 @@
           "y": -205
         },
         "callout": {
-          "part": "head",
+          "part": "torso",
           "x": 0,
-          "y": 80
+          "y": -20
         },
         "drip": {
           "part": "head",
@@ -4186,7 +4186,7 @@
         "aura": {
           "part": null,
           "x": 0,
-          "y": -241
+          "y": -106
         }
       },
       "parts": {
@@ -4200,10 +4200,10 @@
           "frames": {
             "default": {
               "src": "characters/rob/legs.svg",
-              "w": 486,
+              "w": 498,
               "h": 236,
               "anchor": [
-                0.42,
+                0.418,
                 0.059
               ]
             }
@@ -4219,11 +4219,11 @@
           "frames": {
             "default": {
               "src": "characters/rob/torso.svg",
-              "w": 392,
-              "h": 448,
+              "w": 408,
+              "h": 220,
               "anchor": [
                 0.5,
-                0.879
+                0.755
               ]
             }
           }
@@ -4239,20 +4239,20 @@
           "frames": {
             "light": {
               "src": "characters/rob/sweatBody_light.svg",
-              "w": 330,
-              "h": 266,
+              "w": 324,
+              "h": 175,
               "anchor": [
                 0.5,
-                1.229
+                0.903
               ]
             },
             "heavy": {
               "src": "characters/rob/sweatBody_heavy.svg",
-              "w": 330,
-              "h": 266,
+              "w": 324,
+              "h": 175,
               "anchor": [
                 0.5,
-                1.229
+                0.903
               ]
             }
           }
@@ -4261,7 +4261,7 @@
           "parent": "torso",
           "pivot": [
             178,
-            318
+            503
           ],
           "z": 4,
           "hidden": true,
@@ -4281,7 +4281,7 @@
           "parent": "upperArmL",
           "pivot": [
             178,
-            466
+            651
           ],
           "z": 5,
           "hidden": true,
@@ -4301,7 +4301,7 @@
           "parent": "torso",
           "pivot": [
             422,
-            318
+            503
           ],
           "z": 4,
           "hidden": true,
@@ -4321,7 +4321,7 @@
           "parent": "upperArmR",
           "pivot": [
             422,
-            466
+            651
           ],
           "z": 5,
           "hidden": true,
@@ -4341,7 +4341,7 @@
           "parent": "torso",
           "pivot": [
             300,
-            270
+            455
           ],
           "z": 7,
           "frames": {
@@ -4360,7 +4360,7 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            455
           ],
           "z": 8,
           "alpha": 0,
@@ -4380,7 +4380,7 @@
           "parent": "head",
           "pivot": [
             300,
-            176
+            361
           ],
           "z": 9,
           "frames": {
@@ -4453,7 +4453,7 @@
           "parent": "head",
           "pivot": [
             300,
-            146
+            331
           ],
           "z": 10,
           "frames": {
@@ -4499,80 +4499,89 @@
           "parent": "head",
           "pivot": [
             300,
-            236
+            421
           ],
           "z": 10,
           "frames": {
             "smirk": {
               "src": "characters/rob/mouth_smirk.svg",
-              "w": 116,
-              "h": 57,
+              "w": 129,
+              "h": 125,
               "anchor": [
-                0.5,
-                0.491
+                0.496,
+                0.24
               ]
             },
             "talk": {
               "src": "characters/rob/mouth_talk.svg",
-              "w": 116,
-              "h": 57,
+              "w": 129,
+              "h": 125,
               "anchor": [
-                0.5,
-                0.491
+                0.496,
+                0.24
               ]
             },
             "grunt": {
               "src": "characters/rob/mouth_grunt.svg",
-              "w": 116,
-              "h": 57,
+              "w": 129,
+              "h": 125,
               "anchor": [
-                0.5,
-                0.491
+                0.496,
+                0.24
               ]
             },
             "o": {
               "src": "characters/rob/mouth_o.svg",
-              "w": 116,
-              "h": 57,
+              "w": 129,
+              "h": 125,
               "anchor": [
-                0.5,
-                0.491
+                0.496,
+                0.24
               ]
             },
             "hum": {
               "src": "characters/rob/mouth_hum.svg",
-              "w": 116,
-              "h": 57,
+              "w": 129,
+              "h": 125,
               "anchor": [
-                0.5,
-                0.491
+                0.496,
+                0.24
               ]
             },
             "flat": {
               "src": "characters/rob/mouth_flat.svg",
-              "w": 116,
-              "h": 57,
+              "w": 129,
+              "h": 125,
               "anchor": [
-                0.5,
-                0.491
+                0.496,
+                0.24
               ]
             },
             "grin": {
               "src": "characters/rob/mouth_grin.svg",
-              "w": 116,
-              "h": 57,
+              "w": 129,
+              "h": 125,
               "anchor": [
-                0.5,
-                0.491
+                0.496,
+                0.24
               ]
             },
             "blow": {
               "src": "characters/rob/mouth_blow.svg",
-              "w": 116,
-              "h": 57,
+              "w": 129,
+              "h": 125,
               "anchor": [
-                0.5,
-                0.491
+                0.496,
+                0.24
+              ]
+            },
+            "tongue": {
+              "src": "characters/rob/mouth_tongue.svg",
+              "w": 129,
+              "h": 125,
+              "anchor": [
+                0.496,
+                0.24
               ]
             }
           }
@@ -4581,7 +4590,7 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            455
           ],
           "z": 12,
           "alpha": 0,
@@ -4610,7 +4619,7 @@
           "parent": "forearmR",
           "pivot": [
             422,
-            466
+            651
           ],
           "z": 6,
           "hidden": true,

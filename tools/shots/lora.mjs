@@ -15,7 +15,7 @@ const WHO = {
   ivan: 'barrel-chested Russian banya master with a thick neck and a wide stance, thick beard, pointed felt hat, red-striped towel',
   kumoyama: 'enormous round sumo wrestler twice as wide as the others, short thick limbs, hands resting on his knees, topknot, purple-striped towel',
   pekka: 'stocky Finnish man with a low centre of gravity and short thick limbs, blond mustache and felt hat, blue-striped towel',
-  rob: 'bald grinning man zipped into a quilted silver steam tent, only his head out',
+  rob: 'older bald man with grey stubble and a white goatee, sitting zipped into a square quilted silver steam tent, only his head out',
 };
 const STATE = {
   neutral: 'confident smirk',

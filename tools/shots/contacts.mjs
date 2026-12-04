@@ -2,7 +2,7 @@
 // 00-contact-mid.jpg, 00-contact-plates.jpg, 00-contact-lockers.jpg.
 //   node tools/shots/contacts.mjs [dir=polish-kit/screenshots]
 import { chromium } from './pw.mjs';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const dir = resolve(process.argv[2] ?? 'polish-kit/screenshots');
@@ -19,7 +19,7 @@ try {
     const W = 300;
     const html = `<html><body style="margin:0;background:#1a0f0a;font:12px -apple-system,sans-serif;color:#fff4e2">
 <div style="display:grid;grid-template-columns:repeat(${cols},${W}px);gap:0">${list
-      .map((f) => `<div><div style="padding:3px 4px">${f}</div><img src="file://${join(dir, f)}" style="width:${W}px;display:block"></div>`)
+      .map((f) => `<div><div style="padding:3px 4px">${f}</div><img src="data:image/${f.endsWith('.png') ? 'png' : 'jpeg'};base64,${readFileSync(join(dir, f)).toString('base64')}" style="width:${W}px;display:block"></div>`)
       .join('')}</div></body></html>`;
     const page = await browser.newPage({ viewport: { width: cols * W, height: 400 } });
     await page.setContent(html, { waitUntil: 'load' });

@@ -104,7 +104,8 @@ function propPart(p, fist, elbow, k, side) {
  * Draw a character from its skeleton.
  * L (look): skin, skinSh, skinHi, towel, stripe, hairColor, browColor, hair, beard, hat (head
  * space), overFace/headTop {box, body} (head space), mouths, props [{id, hand, box, body, z}],
- * torsoExtra(g), legsExtra(g), chair(g) (a layer behind him), armsHidden, chestHair.
+ * torsoExtra(g), legsExtra(g), chair(g) (a layer behind him), armsHidden, chestHair, mouthBox
+ * (head space, for a mouth frame that reaches past the usual box).
  */
 export function body(book, id, L) {
   const sk = loadSkeleton(id);
@@ -249,7 +250,7 @@ ${L.legsExtra ? L.legsExtra(g) : ''}`;
     { id: 'flush', parent: 'head', z: 8, alpha: 0, frames: { default: { box: HS.box(FACE_BOX), body: HS.g(flush) } } },
     { id: 'eyes', parent: 'head', z: 9, frames: frames(eyes, [222, 148, 156, 56]) },
     { id: 'brows', parent: 'head', z: 10, frames: frames(brows, [224, 120, 152, 44]) },
-    { id: 'mouth', parent: 'head', z: 10, frames: frames(mouths, [246, 208, 108, 56]) },
+    { id: 'mouth', parent: 'head', z: 10, frames: frames(mouths, L.mouthBox ?? [246, 208, 108, 56]) },
     { id: 'sweatHead', parent: 'head', z: 12, alpha: 0, frames: { light: { box: HS.box([184, 116, 232, 182]), body: HS.g(sweatHeadLight) }, heavy: { box: HS.box([184, 116, 232, 182]), body: HS.g(sweatHeadHeavy) } } },
   );
   if (L.armsHidden) for (const p of parts) if (/^(upper|fore)arm/i.test(p.id) && L.armsHidden.includes(p.id.slice(-1))) p.hidden = true;
