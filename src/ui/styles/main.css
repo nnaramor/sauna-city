@@ -2060,6 +2060,7 @@ button {
 @keyframes pin-pulse { 50% { box-shadow: -2px 3px 0 rgba(0, 0, 0, 0.35), 0 0 0 7px rgba(255, 210, 63, 0.45); } }
 .pin.sel .pin-head { outline: 3px solid #ffd23f; outline-offset: 2px; }
 .pin-flag { position: absolute; left: 30px; top: -10px; }
+.pin-crown { position: absolute; left: 11px; top: -15px; transform: rotate(-8deg); filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35)); }
 .circuits { display: flex; gap: 8px; width: min(100% - 32px, 420px); }
 .circ {
   flex: 1; appearance: none; border: 3px solid var(--ink); border-radius: 12px; background: #fff3dc; color: var(--ink);
