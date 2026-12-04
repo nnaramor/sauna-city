@@ -229,7 +229,70 @@ async function main() {
   (window as unknown as { rigReady: boolean }).rigReady = true;
 }
 
-main().catch((e) => {
+/**
+ * LoRA renders (?mode=lora): each opponent at rest in seven face / heat states, 2×, transparent,
+ * cropped to the body with a margin. Results land in window.loraImages as PNG data URLs.
+ */
+const STATES: Record<string, { eyes: string; brows: string; mouth: string; sweat?: 'light' | 'heavy'; flush?: number }> = {
+  neutral: { eyes: 'open', brows: 'neutral', mouth: 'smirk' },
+  talking: { eyes: 'side', brows: 'neutral', mouth: 'talk' },
+  warming: { eyes: 'down', brows: 'neutral', mouth: 'flat' },
+  cooking: { eyes: 'squint', brows: 'worried', mouth: 'grunt', sweat: 'light', flush: 0.6 },
+  breaking: { eyes: 'wide', brows: 'worried', mouth: 'o', sweat: 'heavy', flush: 1 },
+  calm: { eyes: 'closed', brows: 'neutral', mouth: 'hum' },
+  angry: { eyes: 'squint', brows: 'angry', mouth: 'grin' },
+};
+
+async function lora() {
+  const app = new Application();
+  await app.init({ width: 10, height: 10, backgroundAlpha: 0, antialias: true, resolution: 1, preference: 'webgl' });
+  const m = await loadBundle({ characters: ids, venue: 'gym' });
+  const out: Record<string, string> = {};
+  const RES = 2;
+  for (const id of ids) {
+    const entry = m.characters[id];
+    for (const [state, st] of Object.entries(STATES)) {
+      const { rig, wrap } = build(id, m, { label: state, clip: null, t: 0 });
+      if (!rig.hasFrame('mouth', st.mouth)) st.mouth = 'flat';
+      rig.setFrame('eyes', st.eyes);
+      rig.setFrame('brows', st.brows);
+      rig.setFrame('mouth', st.mouth);
+      if (st.sweat) {
+        rig.setFrame('sweatHead', st.sweat);
+        rig.setFrame('sweatBody', st.sweat);
+        rig.setAlpha('sweatHead', st.sweat === 'heavy' ? 1 : 0.7);
+        rig.setAlpha('sweatBody', st.sweat === 'heavy' ? 1 : 0.6);
+      }
+      rig.setAlpha('flush', st.flush ?? 0);
+      void entry;
+      const rt = RenderTexture.create({ width: BOX.w, height: BOX.h, resolution: RES });
+      app.renderer.render({ container: wrap, target: rt, clear: true });
+      const canvas = app.renderer.extract.canvas(rt) as HTMLCanvasElement;
+      // crop to the opaque pixels + a margin
+      const ctx = canvas.getContext('2d')!;
+      const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let x0 = width, y0 = height, x1 = 0, y1 = 0;
+      for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (data[(y * width + x) * 4 + 3] > 8) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+      const pad = 50;
+      const cw = x1 - x0 + 1 + pad * 2, ch = y1 - y0 + 1 + pad * 2;
+      const c2 = document.createElement('canvas');
+      c2.width = cw;
+      c2.height = ch;
+      c2.getContext('2d')!.drawImage(canvas, x0 - pad, y0 - pad, cw, ch, 0, 0, cw, ch);
+      out[`${id}_${state}`] = c2.toDataURL('image/png');
+      rt.destroy(true);
+    }
+  }
+  (window as unknown as { loraImages: unknown }).loraImages = out;
+  (window as unknown as { rigReady: boolean }).rigReady = true;
+}
+
+(q.get('mode') === 'lora' ? lora() : main()).catch((e) => {
   document.body.textContent = String(e?.stack ?? e);
   (window as unknown as { rigReady: boolean }).rigReady = true;
 });

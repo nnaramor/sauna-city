@@ -1,7 +1,7 @@
 # Local LoRA / image generation guide
 
 ## The constraint that decides the workflow
-An image model makes whole pictures. The game needs **separate parts** (torso, upper arm, forearm, head, 7 eyes, 4 brows, 8 mouths, overlays) with transparent backgrounds, each at a fixed aspect ratio with its pivot in a fixed spot (`assets.csv`: w, h, anchor). And all eight opponents share one skeleton so they can share animation clips. So the generated image is never the deliverable; it's the **reference you cut parts from**. Plan for a cut-and-clean step after every generation.
+An image model makes whole pictures. The game needs **separate parts** (torso, upper arm, forearm, head, 7 eyes, 4 brows, 8 mouths, overlays) with transparent backgrounds, each at a fixed aspect ratio with its pivot in a fixed spot (`assets.csv`: w, h, anchor). Each opponent has his own skeleton (proportions, joints, rest pose) but the same part names, so animation clips are shared; limbs are drawn upright along the bone and posed by the rig (`assets.csv` `pivot`, `rest_rad`). So the generated image is never the deliverable; it's the **reference you cut parts from**. Plan for a cut-and-clean step after every generation.
 
 Three ways to get from generations to game art, cheapest first:
 
@@ -24,7 +24,7 @@ Three ways to get from generations to game art, cheapest first:
 - the player full body × 4 face states
 - 8 empty venue backdrops
 
-Two caveats about this set. It teaches the **current** look, which is the point if you want consistency with what's there, but it also teaches the stiffness: every opponent has the same pose and body. Down-weight it (LoRA strength 0.6–0.8) and push silhouettes in the prompt. And the character PNGs have transparent backgrounds; most trainers flatten alpha to black. Flatten to a light neutral before training:
+Two caveats about this set. It teaches the **current** look, which is the point if you want consistency with what's there, but it also teaches the stiffness of cutout vectors. The opponents now have distinct silhouettes (see the captions), so it no longer teaches one shared body. Down-weight it (LoRA strength 0.6–0.8) and push silhouettes in the prompt. And the character PNGs have transparent backgrounds; most trainers flatten alpha to black. Flatten to a light neutral before training:
 `for f in *.png; do magick "$f" -background '#efe8dc' -flatten "flat/$f"; done` (skip `venue_*`, already opaque).
 
 Starting settings for SDXL-class models (adjust for Flux or whatever you run): rank 16–32, ~1500–2500 steps at batch 1 for ~70 images, learning rate 1e-4 (UNet), captions as provided, flip augmentation **off** (left/right matters for the rig).

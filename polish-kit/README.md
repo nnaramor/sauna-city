@@ -1,6 +1,6 @@
 # Polish kit
 
-Everything to take Sauna City to other tools. Built from build 5c73b3e.
+Everything to take Sauna City to other tools. Built from build 5c73b3e; character art, part sheets, `assets.csv`, bout and locker screenshots and the opponent LoRA images regenerated for the per-opponent skeletons.
 
 | File | Use it for |
 |---|---|
@@ -13,4 +13,13 @@ Everything to take Sauna City to other tools. Built from build 5c73b3e.
 | `part-sheets/` | Every rig part and expression frame per character, venue and fx, with sizes and anchors |
 | `lora-training-set/` | 68 images rendered from the game with `saunacity style` captions |
 
-Regenerate the screenshots: `npx vite --port 5173`, then the Playwright scripts used for this kit (not committed; ask Claude to rerun).
+Regenerate (each script starts its own Vite server; needs Playwright with Chromium):
+- `node tools/shots/bouts.mjs` — bout a-start / b-mid / c-hot / clean plate per opponent
+- `node tools/shots/lockers.mjs` — locker rooms (and Rob's text invite)
+- `node tools/shots/contacts.mjs` — the `00-contact-mid/plates/lockers` overview sheets
+- `node tools/shots/contact-sheet.mjs` — `00-contact-skeletons.png`: every opponent at rest, full heat and the extreme frame of each move, with an automatic joint-gap / floating-overlay check
+- `node tools/shots/partsheets.mjs` — `part-sheets/`
+- `node tools/shots/assets-csv.mjs` — `assets.csv` (purpose/priority columns are carried over)
+- `node tools/shots/lora.mjs` — opponent images + captions in `lora-training-set/`
+
+Menu, map, title and shop screenshots, and the player and venue LoRA images, were not regenerated: nothing they show changed.

@@ -16,12 +16,12 @@ const rotAbout = (a: number, x: number, y: number): Mat => {
   return [c, s, -s, c, x - c * x + s * y, y - s * x - c * y];
 };
 
-/** Head-and-shoulders crop: square, about 2.1 head-heights wide, head near the top. */
+/** Head-and-shoulders crop, scaled by his head size (neck to crown, from his skeleton's bubble socket). */
 function defaultCrop(c: CharacterEntry): [number, number, number, number] {
   const head = c.parts.head;
+  const crown = c.sockets?.bubble?.y ?? -205;
   if (!head) return [40, 60, 520, 520];
-  const h = Object.values(head.frames)[0].h;
-  const size = Math.round(h * 2.13);
+  const size = Math.round((520 / 205) * Math.abs(crown));
   return [Math.round(head.pivot[0] - size / 2), Math.round(head.pivot[1] - size * 0.404), size, size];
 }
 
