@@ -12,34 +12,50 @@ const TOWEL = '#f4efe6';
 const TOWEL_SH = '#ddd3c2';
 const STRIPE = '#e0a030';
 
+// Your back from behind: traps sloping off the neck into rounded shoulders, the upper arms hanging
+// at the sides, shoulder blades and spine. The neck is its own part so it can bend with the head.
 const back = `
-<path d="M-60 600 L -60 380 C 20 318, 170 290, 262 284 L 458 284 C 550 290, 700 318, 780 380 L 780 600 Z" fill="${S}" ${STROKE}/>
-<path d="M458 284 C 550 290, 700 318, 780 380 L 780 600 L 600 600 C 640 520, 620 420, 520 340 Z" fill="${SS}" opacity="0.8"/>
-<path d="M360 330 L 360 600" ${THIN} opacity="0.35" fill="none"/>
-<path d="M250 420 C 280 470, 300 520, 310 600 M470 420 C 440 470, 420 520, 410 600" ${THIN} opacity="0.3" fill="none"/>`;
+<path d="M0 600 C -6 540, 6 488, 40 462 C 80 434, 130 424, 180 418 C 240 410, 290 392, 306 364 L 414 364 C 430 392, 480 410, 540 418 C 590 424, 640 434, 680 462 C 714 488, 726 540, 720 600 Z" fill="${S}" ${STROKE}/>
+<path d="M540 418 C 590 424, 640 434, 680 462 C 714 488, 726 540, 720 600 L 650 600 C 656 540, 640 488, 590 452 C 566 436, 540 428, 500 420 Z" fill="${SS}" opacity="0.8"/>
+<path d="M414 364 C 430 392, 480 410, 540 418 L 500 424 C 460 412, 430 396, 414 380 Z" fill="${SS}" opacity="0.6"/>
+<path d="M360 420 C 358 470, 362 530, 360 600" ${THIN} opacity="0.3" fill="none"/>
+<path d="M266 456 C 244 494, 240 540, 254 590 M454 456 C 476 494, 480 540, 466 590" ${THIN} opacity="0.3" fill="none"/>
+<path d="M262 468 C 220 456, 180 452, 146 462 M458 468 C 500 456, 540 452, 574 462" ${THIN} opacity="0.22" fill="none"/>
+<path d="M58 516 C 92 538, 108 568, 112 600 M662 516 C 628 538, 612 568, 608 600" ${THIN} opacity="0.4" fill="none"/>`;
 
-// Hand towel draped over the left shoulder (it's your Towel item).
-const drape = `
-<path d="M60 360 C 120 320, 200 300, 262 296 L 250 400 C 190 410, 110 430, 40 470 Z" fill="${TOWEL}" ${STROKE}/>
-<path d="M54 384 C 120 346, 196 326, 258 322 L 256 340 C 196 344, 122 364, 50 402 Z" fill="${STRIPE}"/>
-<path d="M40 470 L 30 600 L 140 600 L 160 432 Z" fill="${TOWEL}" ${STROKE}/>`;
+// Neck: drawn from under the skull down into the traps. Its pivot sits where it meets the traps, and
+// the bout shears it so its top stays under the head as the head sways.
+const neck = `
+<path d="M316 262 L 404 262 L 405 340 C 406 366, 414 380, 428 394 L 434 450 L 286 450 L 292 394 C 306 380, 314 366, 315 340 Z" fill="${S}"/>
+<path d="M380 300 L 404 300 L 405 340 C 406 360, 410 374, 418 386 C 404 380, 392 360, 380 300 Z" fill="${SS}" opacity="0.7"/>
+<path d="M322 318 C 340 332, 380 332, 398 318 L 398 338 C 380 348, 340 348, 322 338 Z" fill="${SS}" opacity="0.55"/>
+<path d="M316 270 C 316 320, 315 360, 300 386 M404 270 C 404 320, 405 360, 420 386" ${STROKE} fill="none"/>`;
 
-// Towel wrap (creator: "towel wrap"): its top edge runs across the shoulder blades.
+// Wrap (creator: "towel wrap"): tucked under the arms, its top edge across the shoulder blades.
 const wrap = `
-<path d="M-60 470 C 100 452, 260 446, 360 446 C 460 446, 620 452, 780 470 L 780 600 L -60 600 Z" fill="${TOWEL}" ${STROKE}/>
-<path d="M-60 492 C 100 474, 260 468, 360 468 C 460 468, 620 474, 780 492 L 780 510 C 620 492, 460 486, 360 486 C 260 486, 100 492, -60 510 Z" fill="${STRIPE}"/>
-<path d="M520 452 C 540 500, 546 550, 540 600" ${THIN} fill="none" opacity="0.45"/>
-<path d="M520 452 L 560 456 L 552 520 Z" fill="${TOWEL_SH}"/>`;
+<path d="M100 520 C 200 500, 300 494, 360 494 C 420 494, 520 500, 620 520 L 626 600 L 94 600 Z" fill="${TOWEL}" ${STROKE}/>
+<path d="M98 540 C 200 520, 300 514, 360 514 C 420 514, 520 520, 622 540 L 623 556 C 520 536, 420 530, 360 530 C 300 530, 200 536, 99 556 Z" fill="${STRIPE}"/>
+<path d="M500 500 C 516 530, 520 566, 516 600" ${THIN} fill="none" opacity="0.45"/>
+<path d="M500 500 L 534 504 L 528 552 Z" fill="${TOWEL_SH}"/>`;
 
+// Hand towel over the left shoulder (it's your Towel item): a fold on top, the rest hanging down your back.
+const drape = `
+<path d="M164 436 L 286 404 L 274 600 L 158 600 Z" fill="${TOWEL}" ${STROKE}/>
+<path d="M165 470 L 283 440 L 282 458 L 165 488 Z" fill="${STRIPE}"/>
+<path d="M226 420 C 230 480, 232 540, 228 600" ${THIN} fill="none" opacity="0.35"/>
+<path d="M300 352 C 268 382, 200 404, 124 416 C 116 426, 116 440, 124 446 C 200 438, 270 420, 314 384 C 316 372, 310 358, 300 352 Z" fill="${TOWEL}" ${STROKE}/>
+<path d="M136 432 C 200 424, 260 408, 300 378" ${THIN} fill="none" opacity="0.4"/>`;
+
+// Back of the head (skull and ears; the neck is a separate part). The outline stops where the neck
+// comes out, so the head reads as sitting on the neck rather than as a ball.
 const head = `
-<path d="M318 300 L 402 300 L 410 380 L 310 380 Z" fill="${S}" ${STROKE}/>
-<path d="M330 320 L 392 320 L 396 366 L 326 366 Z" fill="${SS}" opacity="0.6"/>
 <ellipse cx="258" cy="214" rx="20" ry="32" fill="${S}" ${STROKE}/>
 <ellipse cx="462" cy="214" rx="20" ry="32" fill="${S}" ${STROKE}/>
 <path d="M260 214 C 256 214, 254 200, 262 196" ${THIN} fill="none"/>
 <path d="M460 214 C 464 214, 466 200, 458 196" ${THIN} fill="none"/>
-<path d="M360 70 C 430 70, 470 120, 470 196 C 470 270, 430 330, 360 330 C 290 330, 250 270, 250 196 C 250 120, 290 70, 360 70 Z" fill="${S}" ${STROKE}/>
-<path d="M440 110 C 466 150, 470 230, 440 290 C 420 316, 392 328, 360 330 C 420 300, 446 240, 446 190 C 446 160, 444 130, 440 110 Z" fill="${SS}" opacity="0.8"/>`;
+<path d="M360 70 C 430 70, 470 120, 470 196 C 470 260, 440 304, 404 322 C 390 328, 376 330, 360 330 C 344 330, 330 328, 316 322 C 280 304, 250 260, 250 196 C 250 120, 290 70, 360 70 Z" fill="${S}"/>
+<path d="M316 322 C 280 304, 250 260, 250 196 C 250 120, 290 70, 360 70 C 430 70, 470 120, 470 196 C 470 260, 440 304, 404 322" ${STROKE} fill="none"/>
+<path d="M440 110 C 466 150, 470 230, 440 290 C 428 306, 416 316, 404 322 C 432 296, 446 240, 446 190 C 446 160, 444 130, 440 110 Z" fill="${SS}" opacity="0.8"/>`;
 
 // Bald heads get a little shine (untinted, only shown when bald).
 const shine = `<ellipse cx="320" cy="118" rx="34" ry="18" fill="#fff" opacity="0.45" transform="rotate(-20 320 118)"/>`;
@@ -63,7 +79,7 @@ const hairFrames = {
   ponytail: `<path d="${skull}" fill="${H}" ${STROKE}/><path d="M336 280 C 320 340, 322 410, 344 470 C 352 486, 372 486, 378 470 C 398 410, 400 340, 384 280 Z" fill="${H}" ${STROKE}/><rect x="334" y="270" width="52" height="26" rx="10" fill="#e0405a" ${THIN}/><path d="M290 160 C 320 120, 400 120, 430 160 M352 320 C 350 380, 352 430, 360 466" stroke="${HS}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
 };
 
-const sweat = drop(300, 350, 1.3) + drop(430, 380, 1.1) + drop(200, 420, 1.4) + drop(540, 430, 1.2) + drop(360, 470, 1.0);
+const sweat = drop(300, 470, 1.3) + drop(440, 446, 1.1) + drop(110, 480, 1.4) + drop(590, 470, 1.2) + drop(380, 520, 1.0) + drop(348, 384, 0.9);
 
 // Towel arm: skin (tinted) with the hand towel as an untinted child.
 const armL = `
@@ -91,17 +107,18 @@ export function player(book) {
     origin: [0, 0],
     scale: 1,
     parts: [
-      { id: 'back', parent: null, pivot: [360, 420], z: 0, tint: 'skin', frames: { default: { box: [-66, 276, 852, 330], body: back } } },
-      { id: 'sweat', parent: 'back', pivot: [360, 420], z: 1, alpha: 0, frames: { default: { box: [170, 320, 400, 180], body: sweat } } },
-      { id: 'wrap', parent: 'back', pivot: [360, 420], z: 2, hidden: true, frames: { default: { box: [-66, 440, 852, 166], body: wrap } } },
-      { id: 'drape', parent: 'back', pivot: [360, 420], z: 3, frames: { default: { box: [24, 290, 244, 316], body: drape } } },
-      { id: 'head', parent: 'back', pivot: [360, 340], z: 4, tint: 'skin', frames: { default: { box: [232, 62, 256, 324], body: head } } },
-      { id: 'shine', parent: 'head', pivot: [360, 340], z: 5, hidden: true, frames: { default: { box: [276, 90, 90, 56], body: shine } } },
-      { id: 'hair', parent: 'head', pivot: [360, 340], z: 6, tint: 'hair', frames: Object.fromEntries(Object.entries(hairFrames).map(([k, b]) => [k, { box: HAIR_BOX, body: b }])) },
-      { id: 'armL', parent: null, pivot: [80, 630], z: 7, tint: 'skin', frames: { default: { box: [30, 318, 230, 334], body: armL } } },
-      { id: 'towelHand', parent: 'armL', pivot: [80, 630], z: 8, frames: { default: { box: [150, 262, 152, 140], body: towelHand } } },
-      { id: 'armR', parent: null, pivot: [640, 630], z: 7, tint: 'skin', frames: { default: { box: [470, 240, 216, 410], body: armR } } },
-      { id: 'ladle', parent: 'armR', pivot: [640, 630], z: 6, frames: { default: { box: [546, 24, 220, 220], body: ladle } } },
+      { id: 'back', parent: null, pivot: [360, 420], z: 0, tint: 'skin', frames: { default: { box: [-12, 372, 744, 234], body: `<g transform="translate(0,22)">${back}</g>` } } },
+      { id: 'neck', parent: 'back', pivot: [360, 394], z: 1, tint: 'skin', frames: { default: { box: [280, 256, 160, 200], body: neck } } },
+      { id: 'sweat', parent: 'back', pivot: [360, 420], z: 2, alpha: 0, frames: { default: { box: [90, 360, 520, 180], body: sweat } } },
+      { id: 'wrap', parent: 'back', pivot: [360, 420], z: 3, hidden: true, frames: { default: { box: [88, 488, 544, 118], body: wrap } } },
+      { id: 'drape', parent: 'back', pivot: [360, 420], z: 4, frames: { default: { box: [110, 366, 212, 240], body: `<g transform="translate(0,22)">${drape}</g>` } } },
+      { id: 'head', parent: 'back', pivot: [360, 380], z: 5, tint: 'skin', frames: { default: { box: [232, 62, 256, 274], body: head } } },
+      { id: 'shine', parent: 'head', pivot: [360, 380], z: 6, hidden: true, frames: { default: { box: [276, 90, 90, 56], body: shine } } },
+      { id: 'hair', parent: 'head', pivot: [360, 380], z: 7, tint: 'hair', frames: Object.fromEntries(Object.entries(hairFrames).map(([k, b]) => [k, { box: HAIR_BOX, body: b }])) },
+      { id: 'armL', parent: null, pivot: [80, 630], z: 8, tint: 'skin', frames: { default: { box: [30, 318, 230, 334], body: armL } } },
+      { id: 'towelHand', parent: 'armL', pivot: [80, 630], z: 9, frames: { default: { box: [150, 262, 152, 140], body: towelHand } } },
+      { id: 'armR', parent: null, pivot: [640, 630], z: 8, tint: 'skin', frames: { default: { box: [470, 240, 216, 410], body: armR } } },
+      { id: 'ladle', parent: 'armR', pivot: [640, 630], z: 7, frames: { default: { box: [546, 24, 220, 220], body: ladle } } },
     ],
   });
 }

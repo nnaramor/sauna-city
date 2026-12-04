@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="852" height="330" viewBox="-66 276 852 330">
-<path d="M-60 600 L -60 380 C 20 318, 170 290, 262 284 L 458 284 C 550 290, 700 318, 780 380 L 780 600 Z" fill="#ffffff" stroke="#2b1a14" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M458 284 C 550 290, 700 318, 780 380 L 780 600 L 600 600 C 640 520, 620 420, 520 340 Z" fill="#d4d4d4" opacity="0.8"/>
-<path d="M360 330 L 360 600" stroke="#2b1a14" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.35" fill="none"/>
-<path d="M250 420 C 280 470, 300 520, 310 600 M470 420 C 440 470, 420 520, 410 600" stroke="#2b1a14" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.3" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="234" viewBox="-12 372 744 234"><g transform="translate(0,22)">
+<path d="M0 600 C -6 540, 6 488, 40 462 C 80 434, 130 424, 180 418 C 240 410, 290 392, 306 364 L 414 364 C 430 392, 480 410, 540 418 C 590 424, 640 434, 680 462 C 714 488, 726 540, 720 600 Z" fill="#ffffff" stroke="#2b1a14" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M540 418 C 590 424, 640 434, 680 462 C 714 488, 726 540, 720 600 L 650 600 C 656 540, 640 488, 590 452 C 566 436, 540 428, 500 420 Z" fill="#d4d4d4" opacity="0.8"/>
+<path d="M414 364 C 430 392, 480 410, 540 418 L 500 424 C 460 412, 430 396, 414 380 Z" fill="#d4d4d4" opacity="0.6"/>
+<path d="M360 420 C 358 470, 362 530, 360 600" stroke="#2b1a14" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.3" fill="none"/>
+<path d="M266 456 C 244 494, 240 540, 254 590 M454 456 C 476 494, 480 540, 466 590" stroke="#2b1a14" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.3" fill="none"/>
+<path d="M262 468 C 220 456, 180 452, 146 462 M458 468 C 500 456, 540 452, 574 462" stroke="#2b1a14" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.22" fill="none"/>
+<path d="M58 516 C 92 538, 108 568, 112 600 M662 516 C 628 538, 612 568, 608 600" stroke="#2b1a14" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.4" fill="none"/></g></svg>

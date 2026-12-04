@@ -93,7 +93,7 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
 
     el.querySelector('#back')!.addEventListener('click', async () => (await import('./Map')).showMap(app));
     el.querySelector('#gear')!.addEventListener('click', () => showSettings(render));
-    void playerPic(save.player, 'full').then((pic) => el.querySelector('.you-pic')?.prepend(pic));
+    void playerPic(save.player).then((pic) => el.querySelector('.you-pic')?.prepend(pic));
     for (const id of ['#look', '#you']) el.querySelector(id)!.addEventListener('click', () => showCreator(() => showLocker(app, oppId)));
     el.querySelector('#shop')!.addEventListener('click', () => showShop(render));
     el.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) =>

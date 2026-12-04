@@ -6,22 +6,23 @@ import { haptic } from '../../platform/haptics';
 const ui = () => document.getElementById('ui')!;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-/** A DOM picture of the player in a given look: 'full' (3/4 rear, whole body) or 'back' (the bout's view). */
-export function playerPic(look: Appearance, view: 'full' | 'back' = 'full', face = 'open') {
+/** Crops (character space [x, y, w, h]) for the player's back, as seen in the bout. */
+export const BACK_CROP = {
+  /** Shoulders edge to edge: the look builder. */
+  wide: [20, 0, 680, 590],
+  /** Head and shoulders: the locker card and results. */
+  bust: [130, 30, 460, 560],
+} as const;
+
+/** A DOM picture of the player in a given look: your back, as you see it in the sauna. */
+export function playerPic(look: Appearance, crop: readonly [number, number, number, number] = BACK_CROP.bust) {
   const bald = look.hair === 'bald';
-  const tint = { skin: look.skin, hair: look.hairColor };
-  if (view === 'back')
-    return portrait('player', {
-      crop: [-40, 40, 800, 560],
-      tint,
-      frames: { hair: look.hair },
-      visible: { hair: !bald, shine: bald, wrap: look.body === 'f', sweat: false },
-    });
-  return portrait('playerFull', {
-    crop: [100, 0, 440, 700],
-    tint,
-    frames: { hair: look.hair, torso: look.body, towel: look.body === 'f' ? 'wrap' : 'waist', face },
-    visible: { hair: !bald, flipflops: true },
+  return portrait('player', {
+    crop: [...crop],
+    tint: { skin: look.skin, hair: look.hairColor },
+    frames: { hair: look.hair },
+    // Arms rest out of frame in the bout; leave them (and the ladle and towel in hand) out here too.
+    visible: { hair: !bald, shine: bald, wrap: look.body === 'f', sweat: false, armL: false, armR: false, towelHand: false, ladle: false },
   });
 }
 
@@ -43,7 +44,7 @@ export function showCreator(done: () => void, opts: { first?: boolean } = {}) {
         <div></div>
       </header>
       <div class="creator-body scroll">
-        <div class="creator-stage"><div class="cr-full"></div><div class="cr-back"><div class="cr-back-pic"></div><span>In the sauna</span></div></div>
+        <div class="creator-stage"><div class="cr-back"></div></div>
         <div class="cr-group"><div class="cr-label">BODY</div>
           <div class="chips">
             <button class="chip ${look.body === 'm' ? 'on' : ''}" data-body="m">Waist towel</button>
@@ -57,8 +58,7 @@ export function showCreator(done: () => void, opts: { first?: boolean } = {}) {
       </div>
       <div class="locker-foot"><button class="btn primary big" id="ok">LOOKS GOOD</button></div>`;
     const g = ++gen;
-    void playerPic(look, 'full').then((p) => g === gen && el.querySelector('.cr-full')?.append(p));
-    void playerPic(look, 'back').then((p) => g === gen && el.querySelector('.cr-back-pic')?.append(p));
+    void playerPic(look, BACK_CROP.wide).then((p) => g === gen && el.querySelector('.cr-back')?.append(p));
 
     const pick = (sel: string, fn: (v: string) => void) =>
       el.querySelectorAll<HTMLButtonElement>(sel).forEach((b) =>

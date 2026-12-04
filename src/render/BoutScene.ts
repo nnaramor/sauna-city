@@ -1070,10 +1070,12 @@ export class BoutScene {
     const sim = this.sim;
     this.playerAnim.update(dt * 1000);
     // balance: your head drifts with the sim
-    this.playerAnim.add('head', { x: sim.head.x * 70, y: sim.head.y * 40, rot: sim.head.x * 0.22 });
-    this.playerAnim.add('back', { rot: sim.head.x * 0.03 });
+    // (Part of the sway goes to your shoulders so the head tilts on its neck instead of sliding.)
+    this.playerAnim.add('head', { x: sim.head.x * 22, y: sim.head.y * 28, rot: sim.head.x * 0.3 });
+    this.playerAnim.add('back', { x: sim.head.x * 30, y: sim.head.y * 12, rot: sim.head.x * 0.03 });
     if (sim.stunS > 0) this.playerAnim.add('head', { rot: Math.sin(this.time * 9) * 0.12 });
     this.player.applyPose(this.playerAnim.pose);
+    this.bendNeck();
     this.player.setAlpha('sweat', smooth(40, 90, sim.heat));
     // dodge lean
     const target = sim.dodgeS > 0 ? (sim.dodgeSide === 'L' ? -1 : 1) : 0;
@@ -1084,6 +1086,23 @@ export class BoutScene {
     const lt = sim.lie.on ? 1 : 0;
     this.lieK += (lt - this.lieK) * (1 - Math.exp(-dt / (TUNING.lie.toggleS / 3)));
     this.player.root.y = PLAYER_Y + this.lieK * 760;
+  }
+
+  /**
+   * Shear the neck (pivot where it meets the traps) so its top stays under the skull wherever the
+   * head's pose has put it. The base stays flat on the shoulders.
+   */
+  private bendNeck() {
+    const neck = this.player.node('neck');
+    const head = this.player.node('head');
+    if (!neck || !head) return;
+    // Character space: head pivot y 380, neck pivot y 394, neck top (under the skull) y 280.
+    const L = 394 - 280;
+    const d = 280 - 380;
+    const dx = head.x - neck.x - d * Math.sin(head.rotation);
+    const dy = head.y - neck.y + d * Math.cos(head.rotation);
+    neck.skew.x = Math.atan2(-dx, -dy);
+    neck.scale.y = Math.hypot(dx, dy) / L;
   }
 
   // ------------------------------------------------------------------ hazards

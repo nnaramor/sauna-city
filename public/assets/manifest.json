@@ -435,11 +435,31 @@
           "frames": {
             "default": {
               "src": "characters/player/back.svg",
-              "w": 852,
-              "h": 330,
+              "w": 744,
+              "h": 234,
               "anchor": [
                 0.5,
-                0.436
+                0.205
+              ]
+            }
+          }
+        },
+        "neck": {
+          "parent": "back",
+          "pivot": [
+            360,
+            394
+          ],
+          "z": 1,
+          "tint": "skin",
+          "frames": {
+            "default": {
+              "src": "characters/player/neck.svg",
+              "w": 160,
+              "h": 200,
+              "anchor": [
+                0.5,
+                0.69
               ]
             }
           }
@@ -450,16 +470,16 @@
             360,
             420
           ],
-          "z": 1,
+          "z": 2,
           "alpha": 0,
           "frames": {
             "default": {
               "src": "characters/player/sweat.svg",
-              "w": 400,
+              "w": 520,
               "h": 180,
               "anchor": [
-                0.475,
-                0.556
+                0.519,
+                0.333
               ]
             }
           }
@@ -470,16 +490,16 @@
             360,
             420
           ],
-          "z": 2,
+          "z": 3,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/player/wrap.svg",
-              "w": 852,
-              "h": 166,
+              "w": 544,
+              "h": 118,
               "anchor": [
                 0.5,
-                -0.12
+                -0.576
               ]
             }
           }
@@ -490,15 +510,15 @@
             360,
             420
           ],
-          "z": 3,
+          "z": 4,
           "frames": {
             "default": {
               "src": "characters/player/drape.svg",
-              "w": 244,
-              "h": 316,
+              "w": 212,
+              "h": 240,
               "anchor": [
-                1.377,
-                0.411
+                1.179,
+                0.225
               ]
             }
           }
@@ -507,18 +527,18 @@
           "parent": "back",
           "pivot": [
             360,
-            340
+            380
           ],
-          "z": 4,
+          "z": 5,
           "tint": "skin",
           "frames": {
             "default": {
               "src": "characters/player/head.svg",
               "w": 256,
-              "h": 324,
+              "h": 274,
               "anchor": [
                 0.5,
-                0.858
+                1.161
               ]
             }
           }
@@ -527,9 +547,9 @@
           "parent": "head",
           "pivot": [
             360,
-            340
+            380
           ],
-          "z": 5,
+          "z": 6,
           "hidden": true,
           "frames": {
             "default": {
@@ -538,7 +558,7 @@
               "h": 56,
               "anchor": [
                 0.933,
-                4.464
+                5.179
               ]
             }
           }
@@ -547,9 +567,9 @@
           "parent": "head",
           "pivot": [
             360,
-            340
+            380
           ],
-          "z": 6,
+          "z": 7,
           "tint": "hair",
           "frames": {
             "buzz": {
@@ -558,7 +578,7 @@
               "h": 476,
               "anchor": [
                 0.5,
-                0.681
+                0.765
               ]
             },
             "short": {
@@ -567,7 +587,7 @@
               "h": 476,
               "anchor": [
                 0.5,
-                0.681
+                0.765
               ]
             },
             "long": {
@@ -576,7 +596,7 @@
               "h": 476,
               "anchor": [
                 0.5,
-                0.681
+                0.765
               ]
             },
             "bun": {
@@ -585,7 +605,7 @@
               "h": 476,
               "anchor": [
                 0.5,
-                0.681
+                0.765
               ]
             },
             "curly": {
@@ -594,7 +614,7 @@
               "h": 476,
               "anchor": [
                 0.5,
-                0.681
+                0.765
               ]
             },
             "ponytail": {
@@ -603,7 +623,7 @@
               "h": 476,
               "anchor": [
                 0.5,
-                0.681
+                0.765
               ]
             }
           }
@@ -614,7 +634,7 @@
             80,
             630
           ],
-          "z": 7,
+          "z": 8,
           "tint": "skin",
           "frames": {
             "default": {
@@ -634,7 +654,7 @@
             80,
             630
           ],
-          "z": 8,
+          "z": 9,
           "frames": {
             "default": {
               "src": "characters/player/towelHand.svg",
@@ -653,7 +673,7 @@
             640,
             630
           ],
-          "z": 7,
+          "z": 8,
           "tint": "skin",
           "frames": {
             "default": {
@@ -673,7 +693,7 @@
             640,
             630
           ],
-          "z": 6,
+          "z": 7,
           "frames": {
             "default": {
               "src": "characters/player/ladle.svg",
