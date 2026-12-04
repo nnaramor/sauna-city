@@ -1,5 +1,5 @@
 import { Container, Sprite } from 'pixi.js';
-import type { CharacterEntry, FrameEntry } from '../AssetLoader';
+import type { CharacterEntry, FrameEntry, SocketEntry } from '../AssetLoader';
 import { tex } from '../AssetLoader';
 import type { Pose } from './Animator';
 
@@ -9,6 +9,7 @@ interface RigPart {
   sprite: Sprite;
   baseX: number;
   baseY: number;
+  baseRot: number;
   baseAlpha: number;
   frames: Record<string, FrameEntry>;
   frame: string;
@@ -22,9 +23,13 @@ interface RigPart {
 export class Rig {
   readonly root = new Container();
   readonly parts = new Map<string, RigPart>();
+  private readonly tScale: number;
+  private readonly sockets: Record<string, SocketEntry>;
 
   constructor(entry: CharacterEntry) {
     this.root.scale.set(entry.scale);
+    this.tScale = entry.tScale ?? 1;
+    this.sockets = entry.sockets ?? {};
     this.root.sortableChildren = true;
     const ids = Object.keys(entry.parts);
     // create
@@ -44,12 +49,14 @@ export class Rig {
         sprite,
         baseX: p.pivot[0] - parentPivot[0],
         baseY: p.pivot[1] - parentPivot[1],
+        baseRot: p.rest ?? 0,
         baseAlpha: p.alpha ?? 1,
         frames: p.frames,
         frame: '',
         tint: p.tint,
       };
       node.position.set(part.baseX, part.baseY);
+      node.rotation = part.baseRot;
       node.alpha = part.baseAlpha;
       node.visible = !p.hidden;
       this.parts.set(id, part);
@@ -98,19 +105,33 @@ export class Rig {
     return this.parts.get(id)?.node;
   }
 
-  /** Apply an animation pose (offsets from rest). */
+  /**
+   * A named socket (fist, bubble anchor, …) as a container and a point in its local space.
+   * `jitter` in 0..1 picks a point inside the socket's spread (w × h), if it has one.
+   */
+  socket(name: string, jitter?: [number, number]): { node: Container; x: number; y: number } | undefined {
+    const s = this.sockets[name];
+    if (!s) return undefined;
+    const node = s.part ? this.parts.get(s.part)?.node : this.root;
+    if (!node) return undefined;
+    const jx = jitter && s.w ? (jitter[0] - 0.5) * s.w : 0;
+    const jy = jitter && s.h ? (jitter[1] - 0.5) * s.h : 0;
+    return { node, x: s.x + jx, y: s.y + jy };
+  }
+
+  /** Apply an animation pose (offsets from rest: x/y scaled by tScale, rot added to rest). */
   applyPose(pose: Pose) {
     for (const part of this.parts.values()) {
       const o = pose.get(part.id);
       const n = part.node;
       if (!o) {
         n.position.set(part.baseX, part.baseY);
-        n.rotation = 0;
+        n.rotation = part.baseRot;
         n.scale.set(1, 1);
         continue;
       }
-      n.position.set(part.baseX + o.x, part.baseY + o.y);
-      n.rotation = o.rot;
+      n.position.set(part.baseX + o.x * this.tScale, part.baseY + o.y * this.tScale);
+      n.rotation = part.baseRot + o.rot;
       n.scale.set(o.sx, o.sy);
     }
   }

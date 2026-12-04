@@ -7,6 +7,41 @@
         600
       ],
       "scale": 1,
+      "tScale": 1,
+      "sockets": {
+        "fistL": {
+          "part": "forearmL",
+          "x": 38,
+          "y": 122
+        },
+        "fistR": {
+          "part": "forearmR",
+          "x": -38,
+          "y": 122
+        },
+        "bubble": {
+          "part": "head",
+          "x": 0,
+          "y": -205
+        },
+        "callout": {
+          "part": "head",
+          "x": 0,
+          "y": 80
+        },
+        "drip": {
+          "part": "head",
+          "x": 0,
+          "y": -20,
+          "w": 140,
+          "h": 40
+        },
+        "aura": {
+          "part": null,
+          "x": 0,
+          "y": -240
+        }
+      },
       "parts": {
         "legs": {
           "parent": null,

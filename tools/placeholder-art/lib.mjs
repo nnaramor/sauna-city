@@ -30,7 +30,8 @@ export class Book {
 
   /**
    * Add a rigged character.
-   * def: { origin:[x,y], scale, parts: [{ id, parent, pivot:[x,y], z, frames: { name: { box:[x,y,w,h], body, defs? } } }] }
+   * def: { origin:[x,y], scale, tScale?, sockets?, parts: [{ id, parent, pivot:[x,y], z, rest?, frames: { name: { box:[x,y,w,h], body, defs? } } }] }
+   * Build opponents through skeleton.mjs `rigged()`, which fills pivots, rests and sockets from the skeleton.
    */
   character(id, def) {
     const parts = {};
@@ -54,10 +55,17 @@ export class Book {
         ...(p.hidden ? { hidden: true } : {}),
         ...(p.tint ? { tint: p.tint } : {}),
         ...(p.alpha !== undefined ? { alpha: p.alpha } : {}),
+        ...(p.rest ? { rest: p.rest } : {}),
         frames,
       };
     }
-    this.manifest.characters[id] = { origin: def.origin, scale: def.scale ?? 1, parts };
+    this.manifest.characters[id] = {
+      origin: def.origin,
+      scale: def.scale ?? 1,
+      ...(def.tScale !== undefined ? { tScale: def.tScale } : {}),
+      ...(def.sockets ? { sockets: def.sockets } : {}),
+      parts,
+    };
   }
 
   /** Static venue sprite: placed at pos (scene coords) using its anchor. */
