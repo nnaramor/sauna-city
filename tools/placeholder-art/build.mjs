@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url';
 import { Book } from './lib.mjs';
 import { brody } from './brody.mjs';
 import { player } from './player.mjs';
-import { playerFull } from './playerFull.mjs';
 import { gym } from './gym.mjs';
 import { fx, fx4, fxRoom, fxLizard } from './fx.mjs';
 import { devin, ivan, kumoyama, pekka } from './opponents.mjs';
@@ -20,7 +19,6 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '../../public/assets'
 const book = new Book();
 brody(book);
 player(book);
-playerFull(book);
 gym(book);
 fx(book);
 fx4(book);

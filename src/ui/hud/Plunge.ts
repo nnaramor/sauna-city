@@ -2,6 +2,7 @@ import type { BoutSim } from '../../sim/BoutSim';
 import { TUNING } from '../../config/tuning';
 import { NAMES } from '../../config/names';
 import { portrait } from '../portrait';
+import { playerPic, BACK_CROP } from '../screens/Creator';
 import { save } from '../../save/store';
 import { haptic } from '../../platform/haptics';
 import { audio } from '../../audio/AudioEngine';
@@ -37,7 +38,7 @@ export class Plunge {
         <div class="pl-tip"></div>
       </div>
       <div class="pl-hole">
-        <div class="pl-dip pl-him edge"></div><div class="pl-dip pl-you edge"></div>
+        <div class="pl-dip pl-him"></div><div class="pl-dip pl-you edge"></div>
         <div class="pl-water"></div>
       </div>
       <div class="pl-meters">
@@ -58,7 +59,7 @@ export class Plunge {
     this.first = round === 1;
     this.tip.innerHTML = this.first
       ? `Press and hold to get in; let go to climb out. Too short and you start hot; too long and you shiver. Watch ${name}: <b>the longer he stays in, the longer he'll last next round.</b>`
-      : `Press and hold to get in. ${name} goes in with you.`;
+      : `Press and hold to get in. ${name}'s clock starts when you do.`;
     const press = (on: boolean) => (e: Event) => {
       e.preventDefault();
       if (this.hold.disabled) return;
@@ -70,20 +71,13 @@ export class Plunge {
     parent.append(this.el);
 
     void portrait('pekka', { crop: [70, 20, 460, 460] }).then((p) => this.him.append(p));
-    const look = save.player;
-    void portrait('playerFull', {
-      crop: [140, 0, 260, 300],
-      tint: { skin: look.skin, hair: look.hairColor },
-      frames: { hair: look.hair, torso: look.body, face: 'open' },
-      visible: { hair: look.hair !== 'bald' },
-    }).then((p) => this.you.append(p));
+    void playerPic(save.player, BACK_CROP.full, { body: true }).then((p) => this.you.append(p));
   }
 
   /** You pressed: both of you drop into the hole and the clock starts. */
   in() {
     this.el.classList.remove('ready');
     this.you.classList.remove('edge');
-    this.him.classList.remove('edge');
     this.hold.setAttribute('aria-label', 'Hold to stay in');
     this.hold.innerHTML = 'HOLD<br><small>to stay in</small>';
     if (this.first) this.tip.innerHTML = `Let go to climb out. Watch ${NAMES.opponents.pekka}: <b>the longer he stays in, the longer he'll last next round.</b>`;
@@ -111,7 +105,7 @@ export class Plunge {
     this.el.classList.toggle('grab', pl.youIn && pl.t < TUNING.plunge.graceS && !s.hold.pressed);
     const name = NAMES.opponents.pekka;
     this.hisLine.innerHTML = pl.waiting
-      ? `${name} waits at the edge for you.`
+      ? `${name} is in, waiting for you.`
       : pl.himIn
       ? `${name}: <b>${pl.t.toFixed(1)} s</b> in the ice`
       : `${name} climbed out after <b>${pl.hisS.toFixed(1)} s</b>`;

@@ -12,6 +12,8 @@ export const BACK_CROP = {
   wide: [20, 0, 680, 590],
   /** Head and shoulders: the locker card and results. */
   bust: [130, 30, 460, 560],
+  /** Head to knees: standing in the ice hole. */
+  full: [-12, 20, 744, 1440],
 } as const;
 
 /** Mix two #rrggbb colours: t = 0 gives a, 1 gives b. */
@@ -22,16 +24,18 @@ function mix(a: string, b: string, t: number) {
 
 /**
  * A DOM picture of the player in a given look: your back, as you see it in the sauna.
- * `cooked` (passed out): skin flushed red and dripping sweat.
+ * `cooked` (passed out): skin flushed red and dripping sweat. `body`: the rest of you below the
+ * shoulders (back, butt, legs), without the hand towel: for the ice hole.
  */
-export function playerPic(look: Appearance, crop: readonly [number, number, number, number] = BACK_CROP.bust, cooked = false) {
+export function playerPic(look: Appearance, crop: readonly [number, number, number, number] = BACK_CROP.bust, opts: { cooked?: boolean; body?: boolean } = {}) {
+  const { cooked = false, body = false } = opts;
   const bald = look.hair === 'bald';
   return portrait('player', {
     crop: [...crop],
     tint: { skin: cooked ? mix(look.skin, '#e8553f', 0.45) : look.skin, hair: look.hairColor },
     frames: { hair: look.hair },
     // Arms rest out of frame in the bout; leave them (and the ladle and towel in hand) out here too.
-    visible: { hair: !bald, shine: bald, wrap: look.body === 'f', sweat: cooked, armL: false, armR: false, towelHand: false, ladle: false },
+    visible: { hair: !bald, shine: bald, wrap: look.body === 'f', sweat: cooked, lower: body, lowerArms: body, lowerWrap: body && look.body === 'f', drape: !body, armL: false, armR: false, towelHand: false, ladle: false },
   });
 }
 
