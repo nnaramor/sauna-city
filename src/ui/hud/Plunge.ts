@@ -7,9 +7,9 @@ import { haptic } from '../../platform/haptics';
 import { audio } from '../../audio/AudioEngine';
 
 /**
- * Pekka's ice hole between rounds. A DOM scene over the bout: you and him up to the neck
- * in the lake. Hold the button to stay in; let go to climb out. His time in the ice is the
- * tell for how long he'll last next round.
+ * Pekka's ice hole between rounds. A DOM scene over the bout: you and him at the edge of the
+ * hole, then up to the neck in the lake. Press and hold to get in; let go to climb out. His
+ * time in the ice is the tell for how long he'll last next round.
  */
 export class Plunge {
   readonly el = document.createElement('div');
@@ -22,6 +22,7 @@ export class Plunge {
   private hold: HTMLButtonElement;
   private card: HTMLElement;
   private youOutAt = -1;
+  private first: boolean;
   private gone = false;
 
   constructor(parent: HTMLElement, private sim: BoutSim, round: number) {
@@ -36,14 +37,14 @@ export class Plunge {
         <div class="pl-tip"></div>
       </div>
       <div class="pl-hole">
-        <div class="pl-dip pl-him"></div><div class="pl-dip pl-you"></div>
+        <div class="pl-dip pl-him edge"></div><div class="pl-dip pl-you edge"></div>
         <div class="pl-water"></div>
       </div>
       <div class="pl-meters">
         <div class="pl-meter"><span>YOUR HEAT</span><div class="pl-bar"><i></i></div><b>0%</b></div>
         <div class="pl-his"></div>
       </div>
-      <button class="pl-hold" aria-label="Hold to stay in">HOLD<br><small>to stay in</small></button>
+      <button class="pl-hold" disabled aria-label="Get ready">GET<br><small>ready…</small></button>
       <div class="pl-card"></div>`;
     const q = (s: string) => this.el.querySelector(s) as HTMLElement;
     this.heatFill = q('.pl-bar i');
@@ -54,12 +55,13 @@ export class Plunge {
     this.him = q('.pl-him');
     this.card = q('.pl-card');
     this.hold = q('.pl-hold') as HTMLButtonElement;
-    const first = round === 1;
-    this.tip.innerHTML = first
-      ? `Let go to climb out. Too short and you start hot; too long and you shiver. Watch ${name}: <b>the longer he stays in, the longer he'll last next round.</b>`
-      : `Hold to stay in. Watch how long ${name} stays under.`;
+    this.first = round === 1;
+    this.tip.innerHTML = this.first
+      ? `Press and hold to get in; let go to climb out. Too short and you start hot; too long and you shiver. Watch ${name}: <b>the longer he stays in, the longer he'll last next round.</b>`
+      : `Press and hold to get in. ${name} goes in with you.`;
     const press = (on: boolean) => (e: Event) => {
       e.preventDefault();
+      if (this.hold.disabled) return;
       sim.setBreath(on);
       this.hold.classList.toggle('down', on);
     };
@@ -75,6 +77,17 @@ export class Plunge {
       frames: { hair: look.hair, torso: look.body, face: 'open' },
       visible: { hair: look.hair !== 'bald' },
     }).then((p) => this.you.append(p));
+  }
+
+  /** You pressed: both of you drop into the hole and the clock starts. */
+  in() {
+    this.el.classList.remove('ready');
+    this.you.classList.remove('edge');
+    this.him.classList.remove('edge');
+    this.hold.setAttribute('aria-label', 'Hold to stay in');
+    this.hold.innerHTML = 'HOLD<br><small>to stay in</small>';
+    if (this.first) this.tip.innerHTML = `Let go to climb out. Watch ${NAMES.opponents.pekka}: <b>the longer he stays in, the longer he'll last next round.</b>`;
+    else this.tip.innerHTML = `Hold to stay in. Watch how long ${NAMES.opponents.pekka} stays under.`;
     audio.splat();
     setTimeout(() => audio.splat(), 260);
     haptic('hit');
@@ -84,13 +97,22 @@ export class Plunge {
     if (this.gone) return;
     const s = this.sim;
     const pl = s.plunge;
+    if (pl.waiting && this.hold.disabled && pl.waitT >= TUNING.plunge.armS) {
+      // The scene is set: wake the button up.
+      this.hold.disabled = false;
+      this.hold.setAttribute('aria-label', 'Hold to get in');
+      this.hold.innerHTML = 'HOLD<br><small>to get in</small>';
+      this.el.classList.add('ready');
+    }
     this.heatFill.style.transform = `scaleX(${s.heat / 100})`;
     this.heatPct.textContent = `${Math.floor(s.heat)}%`;
     const cold = pl.youIn && s.heat <= TUNING.plunge.coldHeat;
     this.el.classList.toggle('cold', cold);
     this.el.classList.toggle('grab', pl.youIn && pl.t < TUNING.plunge.graceS && !s.hold.pressed);
     const name = NAMES.opponents.pekka;
-    this.hisLine.innerHTML = pl.himIn
+    this.hisLine.innerHTML = pl.waiting
+      ? `${name} waits at the edge for you.`
+      : pl.himIn
       ? `${name}: <b>${pl.t.toFixed(1)} s</b> in the ice`
       : `${name} climbed out after <b>${pl.hisS.toFixed(1)} s</b>`;
     if (cold) this.tip.innerHTML = `<b class="pl-shiver">Shivering!</b> You're losing time. Let go.`;

@@ -1884,6 +1884,10 @@ button {
 .pl-you { right: 12%; width: 30%; animation-delay: -1.2s; }
 .pl-dip .portrait { width: 100%; }
 .pl-dip.out { transform: translateY(-60%) scale(0.85); opacity: 0; animation: none; }
+/* At the edge of the hole, before you press to get in: standing up out of the water. */
+.pl-dip.edge { transform: translateY(-48%) scale(0.92); animation: none; }
+.plunge.ready .pl-hold { animation: pl-pulse 0.5s ease-in-out infinite; }
+.pl-hold:disabled { opacity: 0.55; }
 @keyframes pl-bob { 50% { transform: translateY(5%); } }
 .plunge.cold .pl-you { animation: pl-shake 0.12s linear infinite; filter: saturate(0.5) hue-rotate(170deg) brightness(1.05); }
 @keyframes pl-shake { 25% { transform: translate(-3px, 1px); } 75% { transform: translate(3px, -1px); } }

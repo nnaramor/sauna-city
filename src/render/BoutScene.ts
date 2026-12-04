@@ -763,6 +763,9 @@ export class BoutScene {
         audio.door();
         this.plungeUi = new Plunge(this.hud.el.parentElement!, sim, e.round);
         break;
+      case 'plungeIn':
+        this.plungeUi?.in();
+        break;
       case 'plungeOut':
         this.plungeUi?.out(e.who);
         break;

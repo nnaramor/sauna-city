@@ -20,8 +20,14 @@ describe("Pekka's Finnish cycle", () => {
     endRound(s);
     expect(s.phase).toBe('plunge');
     expect(s.ended).toBe(false);
-    // hold on through the grace and a couple of seconds: Heat drops
+    // at the edge, nothing happens until you press
+    for (let i = 0; i < 60 * 3; i++) s.update(1 / 60);
+    expect(s.plunge.waiting).toBe(true);
+    expect(s.heat).toBeCloseTo(60, 1);
+    // press and hold through the grace and a couple of seconds: Heat drops
     s.setBreath(true);
+    s.update(1 / 60);
+    expect(s.plunge.youIn).toBe(true);
     for (let i = 0; i < 120; i++) s.update(1 / 60);
     expect(s.heat).toBeLessThan(60 - TUNING.plunge.coolPerS * 1.5);
     s.setBreath(false);
@@ -30,10 +36,29 @@ describe("Pekka's Finnish cycle", () => {
     expect(s.phase).toBe('sauna');
     expect(s.heat).toBeGreaterThan(20); // Heat carries over
     endRound(s);
+    for (let i = 0; i < 60; i++) s.update(1 / 60);
+    s.setBreath(true);
+    s.update(1 / 60);
+    s.setBreath(false);
     for (let i = 0; i < 60 * 25; i++) s.update(1 / 60);
     expect(s.round).toBe(3);
     endRound(s);
     expect(s.outcome).toBe('win');
+  });
+
+  it('a press carried over from the sauna, or made before the scene is set, does not drop you in', () => {
+    const s = mk();
+    s.setBreath(true);
+    endRound(s);
+    expect(s.plunge.waiting).toBe(true);
+    s.setBreath(true);
+    for (let i = 0; i < 30; i++) s.update(1 / 60);
+    expect(s.plunge.waiting).toBe(true);
+    s.setBreath(false);
+    for (let i = 0; i < 60; i++) s.update(1 / 60);
+    s.setBreath(true);
+    s.update(1 / 60);
+    expect(s.plunge.youIn).toBe(true);
   });
 
   it("his plunge time tracks how long he'll last next round", () => {
@@ -55,6 +80,7 @@ describe("Pekka's Finnish cycle", () => {
     const s = mk();
     s.heat = 20;
     endRound(s);
+    for (let i = 0; i < 60; i++) s.update(1 / 60);
     s.setBreath(true);
     for (let i = 0; i < 60 * 10; i++) s.update(1 / 60);
     s.setBreath(false);
