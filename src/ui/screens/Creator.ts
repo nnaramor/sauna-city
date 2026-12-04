@@ -14,15 +14,24 @@ export const BACK_CROP = {
   bust: [130, 30, 460, 560],
 } as const;
 
-/** A DOM picture of the player in a given look: your back, as you see it in the sauna. */
-export function playerPic(look: Appearance, crop: readonly [number, number, number, number] = BACK_CROP.bust) {
+/** Mix two #rrggbb colours: t = 0 gives a, 1 gives b. */
+function mix(a: string, b: string, t: number) {
+  const ch = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+  return '#' + [0, 1, 2].map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * t).toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * A DOM picture of the player in a given look: your back, as you see it in the sauna.
+ * `cooked` (passed out): skin flushed red and dripping sweat.
+ */
+export function playerPic(look: Appearance, crop: readonly [number, number, number, number] = BACK_CROP.bust, cooked = false) {
   const bald = look.hair === 'bald';
   return portrait('player', {
     crop: [...crop],
-    tint: { skin: look.skin, hair: look.hairColor },
+    tint: { skin: cooked ? mix(look.skin, '#e8553f', 0.45) : look.skin, hair: look.hairColor },
     frames: { hair: look.hair },
     // Arms rest out of frame in the bout; leave them (and the ladle and towel in hand) out here too.
-    visible: { hair: !bald, shine: bald, wrap: look.body === 'f', sweat: false, armL: false, armR: false, towelHand: false, ladle: false },
+    visible: { hair: !bald, shine: bald, wrap: look.body === 'f', sweat: cooked, armL: false, armR: false, towelHand: false, ladle: false },
   });
 }
 

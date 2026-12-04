@@ -557,6 +557,8 @@ button {
   border-right: 4px solid var(--ink);
   border-bottom: 4px solid var(--ink);
   transform: translateX(-50%) rotate(45deg) skew(10deg, 10deg);
+  /* Under the text (the bubble's transform makes it the stacking context), over the bubble's border. */
+  z-index: -1;
 }
 .bubble.show {
   opacity: 1;
