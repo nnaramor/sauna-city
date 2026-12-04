@@ -1135,38 +1135,39 @@
         600
       ],
       "scale": 1,
+      "tScale": 0.95,
       "sockets": {
         "fistL": {
           "part": "forearmL",
-          "x": 36.099999999999994,
-          "y": 115.90000000000009
+          "x": 0,
+          "y": 118
         },
         "fistR": {
           "part": "forearmR",
-          "x": -36.099999999999994,
-          "y": 115.90000000000009
+          "x": 0,
+          "y": 118
         },
         "bubble": {
           "part": "head",
           "x": 0,
-          "y": -205
+          "y": -200.9
         },
         "callout": {
           "part": "head",
           "x": 0,
-          "y": 80
+          "y": 78.4
         },
         "drip": {
           "part": "head",
           "x": 0,
-          "y": -20,
-          "w": 140,
-          "h": 40
+          "y": -19.6,
+          "w": 137,
+          "h": 39
         },
         "aura": {
           "part": null,
           "x": 0,
-          "y": -240
+          "y": -219
         }
       },
       "parts": {
@@ -1180,11 +1181,11 @@
           "frames": {
             "default": {
               "src": "characters/devin/legs.svg",
-              "w": 282,
-              "h": 248,
+              "w": 280,
+              "h": 235,
               "anchor": [
                 0.5,
-                0.065
+                0.034
               ]
             }
           }
@@ -1199,11 +1200,11 @@
           "frames": {
             "default": {
               "src": "characters/devin/torso.svg",
-              "w": 340,
-              "h": 482,
+              "w": 294,
+              "h": 438,
               "anchor": [
                 0.5,
-                0.83
+                0.836
               ]
             }
           }
@@ -1219,20 +1220,20 @@
           "frames": {
             "light": {
               "src": "characters/devin/sweatBody_light.svg",
-              "w": 336,
-              "h": 432,
+              "w": 219,
+              "h": 233,
               "anchor": [
-                0.5,
-                0.847
+                0.502,
+                1.24
               ]
             },
             "heavy": {
               "src": "characters/devin/sweatBody_heavy.svg",
-              "w": 336,
-              "h": 432,
+              "w": 219,
+              "h": 233,
               "anchor": [
-                0.5,
-                0.847
+                0.502,
+                1.24
               ]
             }
           }
@@ -1240,18 +1241,19 @@
         "upperArmL": {
           "parent": "torso",
           "pivot": [
-            188.39999999999998,
-            302
+            194,
+            338
           ],
           "z": 4,
+          "rest": -0.06,
           "frames": {
             "default": {
               "src": "characters/devin/upperArmL.svg",
-              "w": 134,
-              "h": 212,
+              "w": 82,
+              "h": 217,
               "anchor": [
-                0.645,
-                0.184
+                0.5,
+                0.189
               ]
             }
           }
@@ -1259,18 +1261,19 @@
         "forearmL": {
           "parent": "upperArmL",
           "pivot": [
-            142.79999999999998,
-            438.79999999999995
+            194,
+            478
           ],
           "z": 5,
+          "rest": -0.2,
           "frames": {
             "default": {
               "src": "characters/devin/forearmL.svg",
-              "w": 144,
-              "h": 199,
+              "w": 62,
+              "h": 177,
               "anchor": [
-                0.283,
-                0.185
+                0.5,
+                0.158
               ]
             }
           }
@@ -1278,18 +1281,19 @@
         "upperArmR": {
           "parent": "torso",
           "pivot": [
-            411.6,
-            302
+            406,
+            338
           ],
           "z": 4,
+          "rest": 0.06,
           "frames": {
             "default": {
               "src": "characters/devin/upperArmR.svg",
-              "w": 134,
-              "h": 212,
+              "w": 82,
+              "h": 217,
               "anchor": [
-                0.355,
-                0.184
+                0.5,
+                0.189
               ]
             }
           }
@@ -1297,18 +1301,19 @@
         "forearmR": {
           "parent": "upperArmR",
           "pivot": [
-            457.20000000000005,
-            438.79999999999995
+            406,
+            478
           ],
           "z": 5,
+          "rest": 0.2,
           "frames": {
             "default": {
               "src": "characters/devin/forearmR.svg",
-              "w": 144,
-              "h": 199,
+              "w": 62,
+              "h": 177,
               "anchor": [
-                0.717,
-                0.185
+                0.5,
+                0.158
               ]
             }
           }
@@ -1317,17 +1322,18 @@
           "parent": "torso",
           "pivot": [
             300,
-            270
+            300
           ],
           "z": 7,
+          "rest": 0.04,
           "frames": {
             "default": {
               "src": "characters/devin/head.svg",
-              "w": 312,
-              "h": 352,
+              "w": 295,
+              "h": 335,
               "anchor": [
-                0.5,
-                0.813
+                0.498,
+                0.821
               ]
             }
           }
@@ -1336,18 +1342,18 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            300
           ],
           "z": 8,
           "alpha": 0,
           "frames": {
             "default": {
               "src": "characters/devin/flush.svg",
-              "w": 232,
-              "h": 244,
+              "w": 205,
+              "h": 174,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.845
               ]
             }
           }
@@ -1356,71 +1362,71 @@
           "parent": "head",
           "pivot": [
             300,
-            176
+            207.9
           ],
           "z": 9,
           "frames": {
             "open": {
               "src": "characters/devin/eyes_open.svg",
-              "w": 156,
+              "w": 154,
               "h": 56,
               "anchor": [
                 0.5,
-                0.5
+                0.498
               ]
             },
             "side": {
               "src": "characters/devin/eyes_side.svg",
-              "w": 156,
+              "w": 154,
               "h": 56,
               "anchor": [
                 0.5,
-                0.5
+                0.498
               ]
             },
             "down": {
               "src": "characters/devin/eyes_down.svg",
-              "w": 156,
+              "w": 154,
               "h": 56,
               "anchor": [
                 0.5,
-                0.5
+                0.498
               ]
             },
             "closed": {
               "src": "characters/devin/eyes_closed.svg",
-              "w": 156,
+              "w": 154,
               "h": 56,
               "anchor": [
                 0.5,
-                0.5
+                0.498
               ]
             },
             "calm": {
               "src": "characters/devin/eyes_calm.svg",
-              "w": 156,
+              "w": 154,
               "h": 56,
               "anchor": [
                 0.5,
-                0.5
+                0.498
               ]
             },
             "squint": {
               "src": "characters/devin/eyes_squint.svg",
-              "w": 156,
+              "w": 154,
               "h": 56,
               "anchor": [
                 0.5,
-                0.5
+                0.498
               ]
             },
             "wide": {
               "src": "characters/devin/eyes_wide.svg",
-              "w": 156,
+              "w": 154,
               "h": 56,
               "anchor": [
                 0.5,
-                0.5
+                0.498
               ]
             }
           }
@@ -1429,44 +1435,44 @@
           "parent": "head",
           "pivot": [
             300,
-            146
+            178.5
           ],
           "z": 10,
           "frames": {
             "neutral": {
               "src": "characters/devin/brows_neutral.svg",
-              "w": 152,
-              "h": 40,
+              "w": 150,
+              "h": 45,
               "anchor": [
                 0.5,
-                0.55
+                0.567
               ]
             },
             "angry": {
               "src": "characters/devin/brows_angry.svg",
-              "w": 152,
-              "h": 40,
+              "w": 150,
+              "h": 45,
               "anchor": [
                 0.5,
-                0.55
+                0.567
               ]
             },
             "worried": {
               "src": "characters/devin/brows_worried.svg",
-              "w": 152,
-              "h": 40,
+              "w": 150,
+              "h": 45,
               "anchor": [
                 0.5,
-                0.55
+                0.567
               ]
             },
             "raised": {
               "src": "characters/devin/brows_raised.svg",
-              "w": 152,
-              "h": 40,
+              "w": 150,
+              "h": 45,
               "anchor": [
                 0.5,
-                0.55
+                0.567
               ]
             }
           }
@@ -1475,80 +1481,80 @@
           "parent": "head",
           "pivot": [
             300,
-            236
+            266.7
           ],
           "z": 10,
           "frames": {
             "smirk": {
               "src": "characters/devin/mouth_smirk.svg",
-              "w": 108,
+              "w": 107,
               "h": 56,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.495
               ]
             },
             "talk": {
               "src": "characters/devin/mouth_talk.svg",
-              "w": 108,
+              "w": 107,
               "h": 56,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.495
               ]
             },
             "grunt": {
               "src": "characters/devin/mouth_grunt.svg",
-              "w": 108,
+              "w": 107,
               "h": 56,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.495
               ]
             },
             "o": {
               "src": "characters/devin/mouth_o.svg",
-              "w": 108,
+              "w": 107,
               "h": 56,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.495
               ]
             },
             "hum": {
               "src": "characters/devin/mouth_hum.svg",
-              "w": 108,
+              "w": 107,
               "h": 56,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.495
               ]
             },
             "flat": {
               "src": "characters/devin/mouth_flat.svg",
-              "w": 108,
+              "w": 107,
               "h": 56,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.495
               ]
             },
             "grin": {
               "src": "characters/devin/mouth_grin.svg",
-              "w": 108,
+              "w": 107,
               "h": 56,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.495
               ]
             },
             "blow": {
               "src": "characters/devin/mouth_blow.svg",
-              "w": 108,
+              "w": 107,
               "h": 56,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.495
               ]
             }
           }
@@ -1557,27 +1563,27 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            300
           ],
           "z": 12,
           "alpha": 0,
           "frames": {
             "light": {
               "src": "characters/devin/sweatHead_light.svg",
-              "w": 232,
-              "h": 244,
+              "w": 229,
+              "h": 180,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.839
               ]
             },
             "heavy": {
               "src": "characters/devin/sweatHead_heavy.svg",
-              "w": 232,
-              "h": 244,
+              "w": 229,
+              "h": 180,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.839
               ]
             }
           }
@@ -1586,17 +1592,17 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            300
           ],
           "z": 11,
           "frames": {
             "default": {
               "src": "characters/devin/overFace.svg",
-              "w": 210,
+              "w": 207,
               "h": 60,
               "anchor": [
-                0.495,
-                2
+                0.493,
+                1.967
               ]
             }
           }
@@ -1604,19 +1610,19 @@
         "phone": {
           "parent": "forearmL",
           "pivot": [
-            142.79999999999998,
-            438.79999999999995
+            194,
+            478
           ],
           "z": 6,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/devin/phone.svg",
-              "w": 77,
-              "h": 98,
+              "w": 75,
+              "h": 95,
               "anchor": [
-                0.036,
-                -0.635
+                0.507,
+                -0.695
               ]
             }
           }
@@ -1624,19 +1630,19 @@
         "mister": {
           "parent": "forearmR",
           "pivot": [
-            457.20000000000005,
-            438.79999999999995
+            406,
+            478
           ],
           "z": 6,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/devin/mister.svg",
-              "w": 69,
-              "h": 136,
+              "w": 68,
+              "h": 132,
               "anchor": [
-                1.09,
-                -0.134
+                0.559,
+                -0.174
               ]
             }
           }
@@ -1649,16 +1655,17 @@
         600
       ],
       "scale": 1,
+      "tScale": 1.05,
       "sockets": {
         "fistL": {
           "part": "forearmL",
-          "x": 39.900000000000006,
-          "y": 128.0999999999999
+          "x": 0,
+          "y": 126
         },
         "fistR": {
           "part": "forearmR",
-          "x": -39.900000000000006,
-          "y": 128.0999999999999
+          "x": 0,
+          "y": 126
         },
         "bubble": {
           "part": "head",
@@ -1680,7 +1687,7 @@
         "aura": {
           "part": null,
           "x": 0,
-          "y": -240
+          "y": -239
         }
       },
       "parts": {
@@ -1694,11 +1701,11 @@
           "frames": {
             "default": {
               "src": "characters/ivan/legs.svg",
-              "w": 349,
-              "h": 248,
+              "w": 448,
+              "h": 239,
               "anchor": [
-                0.501,
-                0.065
+                0.5,
+                0.033
               ]
             }
           }
@@ -1713,11 +1720,11 @@
           "frames": {
             "default": {
               "src": "characters/ivan/torso.svg",
-              "w": 420,
-              "h": 482,
+              "w": 444,
+              "h": 466,
               "anchor": [
                 0.5,
-                0.83
+                0.845
               ]
             }
           }
@@ -1733,20 +1740,20 @@
           "frames": {
             "light": {
               "src": "characters/ivan/sweatBody_light.svg",
-              "w": 416,
-              "h": 432,
+              "w": 361,
+              "h": 263,
               "anchor": [
-                0.5,
-                0.847
+                0.501,
+                1.24
               ]
             },
             "heavy": {
               "src": "characters/ivan/sweatBody_heavy.svg",
-              "w": 416,
-              "h": 432,
+              "w": 361,
+              "h": 263,
               "anchor": [
-                0.5,
-                0.847
+                0.501,
+                1.24
               ]
             }
           }
@@ -1754,18 +1761,19 @@
         "upperArmL": {
           "parent": "torso",
           "pivot": [
-            161.11999999999998,
-            302
+            118,
+            322
           ],
           "z": 4,
+          "rest": 0.06,
           "frames": {
             "default": {
               "src": "characters/ivan/upperArmL.svg",
-              "w": 147,
-              "h": 233,
+              "w": 116,
+              "h": 256,
               "anchor": [
-                0.647,
-                0.18
+                0.5,
+                0.227
               ]
             }
           }
@@ -1773,18 +1781,19 @@
         "forearmL": {
           "parent": "upperArmL",
           "pivot": [
-            110.71999999999997,
-            453.20000000000005
+            118,
+            470
           ],
           "z": 5,
+          "rest": -0.14,
           "frames": {
             "default": {
               "src": "characters/ivan/forearmL.svg",
-              "w": 157,
-              "h": 218,
+              "w": 78,
+              "h": 203,
               "anchor": [
-                0.285,
-                0.184
+                0.5,
+                0.187
               ]
             }
           }
@@ -1792,18 +1801,19 @@
         "upperArmR": {
           "parent": "torso",
           "pivot": [
-            438.88,
-            302
+            482,
+            322
           ],
           "z": 4,
+          "rest": -0.06,
           "frames": {
             "default": {
               "src": "characters/ivan/upperArmR.svg",
-              "w": 147,
-              "h": 233,
+              "w": 116,
+              "h": 256,
               "anchor": [
-                0.353,
-                0.18
+                0.5,
+                0.227
               ]
             }
           }
@@ -1811,18 +1821,19 @@
         "forearmR": {
           "parent": "upperArmR",
           "pivot": [
-            489.28000000000003,
-            453.20000000000005
+            482,
+            470
           ],
           "z": 5,
+          "rest": 0.14,
           "frames": {
             "default": {
               "src": "characters/ivan/forearmR.svg",
-              "w": 157,
-              "h": 218,
+              "w": 78,
+              "h": 203,
               "anchor": [
-                0.715,
-                0.184
+                0.5,
+                0.187
               ]
             }
           }
@@ -1831,17 +1842,17 @@
           "parent": "torso",
           "pivot": [
             300,
-            270
+            272
           ],
           "z": 7,
           "frames": {
             "default": {
               "src": "characters/ivan/head.svg",
-              "w": 312,
-              "h": 352,
+              "w": 301,
+              "h": 341,
               "anchor": [
-                0.5,
-                0.813
+                0.498,
+                0.821
               ]
             }
           }
@@ -1850,18 +1861,18 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            272
           ],
           "z": 8,
           "alpha": 0,
           "frames": {
             "default": {
               "src": "characters/ivan/flush.svg",
-              "w": 232,
-              "h": 244,
+              "w": 209,
+              "h": 177,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.847
               ]
             }
           }
@@ -1870,71 +1881,71 @@
           "parent": "head",
           "pivot": [
             300,
-            176
+            178
           ],
           "z": 9,
           "frames": {
             "open": {
               "src": "characters/ivan/eyes_open.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "side": {
               "src": "characters/ivan/eyes_side.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "down": {
               "src": "characters/ivan/eyes_down.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "closed": {
               "src": "characters/ivan/eyes_closed.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "calm": {
               "src": "characters/ivan/eyes_calm.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "squint": {
               "src": "characters/ivan/eyes_squint.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "wide": {
               "src": "characters/ivan/eyes_wide.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             }
           }
@@ -1943,44 +1954,44 @@
           "parent": "head",
           "pivot": [
             300,
-            146
+            148
           ],
           "z": 10,
           "frames": {
             "neutral": {
               "src": "characters/ivan/brows_neutral.svg",
-              "w": 152,
-              "h": 40,
+              "w": 153,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             },
             "angry": {
               "src": "characters/ivan/brows_angry.svg",
-              "w": 152,
-              "h": 40,
+              "w": 153,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             },
             "worried": {
               "src": "characters/ivan/brows_worried.svg",
-              "w": 152,
-              "h": 40,
+              "w": 153,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             },
             "raised": {
               "src": "characters/ivan/brows_raised.svg",
-              "w": 152,
-              "h": 40,
+              "w": 153,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             }
           }
@@ -1989,80 +2000,80 @@
           "parent": "head",
           "pivot": [
             300,
-            236
+            238
           ],
           "z": 10,
           "frames": {
             "smirk": {
               "src": "characters/ivan/mouth_smirk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "talk": {
               "src": "characters/ivan/mouth_talk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "grunt": {
               "src": "characters/ivan/mouth_grunt.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "o": {
               "src": "characters/ivan/mouth_o.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "hum": {
               "src": "characters/ivan/mouth_hum.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "flat": {
               "src": "characters/ivan/mouth_flat.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "grin": {
               "src": "characters/ivan/mouth_grin.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "blow": {
               "src": "characters/ivan/mouth_blow.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             }
           }
@@ -2071,27 +2082,27 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            272
           ],
           "z": 12,
           "alpha": 0,
           "frames": {
             "light": {
               "src": "characters/ivan/sweatHead_light.svg",
-              "w": 232,
-              "h": 244,
+              "w": 233,
+              "h": 183,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.842
               ]
             },
             "heavy": {
               "src": "characters/ivan/sweatHead_heavy.svg",
-              "w": 232,
-              "h": 244,
+              "w": 233,
+              "h": 183,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.842
               ]
             }
           }
@@ -2099,8 +2110,8 @@
         "venik": {
           "parent": "forearmR",
           "pivot": [
-            489.28000000000003,
-            453.20000000000005
+            482,
+            470
           ],
           "z": 6,
           "hidden": true,
@@ -2110,8 +2121,8 @@
               "w": 159,
               "h": 275,
               "anchor": [
-                0.756,
-                -0.367
+                0.503,
+                -0.36
               ]
             }
           }
@@ -2584,16 +2595,17 @@
         600
       ],
       "scale": 1,
+      "tScale": 0.95,
       "sockets": {
         "fistL": {
           "part": "forearmL",
-          "x": 39.900000000000006,
-          "y": 128.0999999999999
+          "x": 0,
+          "y": 110
         },
         "fistR": {
           "part": "forearmR",
-          "x": -39.900000000000006,
-          "y": 128.0999999999999
+          "x": 0,
+          "y": 110
         },
         "bubble": {
           "part": "head",
@@ -2615,7 +2627,7 @@
         "aura": {
           "part": null,
           "x": 0,
-          "y": -240
+          "y": -194
         }
       },
       "parts": {
@@ -2629,11 +2641,11 @@
           "frames": {
             "default": {
               "src": "characters/pekka/legs.svg",
-              "w": 336,
-              "h": 248,
+              "w": 472,
+              "h": 239,
               "anchor": [
                 0.5,
-                0.065
+                0.033
               ]
             }
           }
@@ -2648,11 +2660,11 @@
           "frames": {
             "default": {
               "src": "characters/pekka/torso.svg",
-              "w": 406,
-              "h": 482,
+              "w": 502,
+              "h": 404,
               "anchor": [
                 0.5,
-                0.83
+                0.822
               ]
             }
           }
@@ -2668,20 +2680,20 @@
           "frames": {
             "light": {
               "src": "characters/pekka/sweatBody_light.svg",
-              "w": 401,
-              "h": 432,
+              "w": 351,
+              "h": 226,
               "anchor": [
-                0.501,
-                0.847
+                0.499,
+                1.204
               ]
             },
             "heavy": {
               "src": "characters/pekka/sweatBody_heavy.svg",
-              "w": 401,
-              "h": 432,
+              "w": 351,
+              "h": 226,
               "anchor": [
-                0.501,
-                0.847
+                0.499,
+                1.204
               ]
             }
           }
@@ -2689,18 +2701,19 @@
         "upperArmL": {
           "parent": "torso",
           "pivot": [
-            166.07999999999998,
-            302
+            138,
+            370
           ],
           "z": 4,
+          "rest": -0.08,
           "frames": {
             "default": {
               "src": "characters/pekka/upperArmL.svg",
-              "w": 147,
-              "h": 233,
+              "w": 110,
+              "h": 228,
               "anchor": [
-                0.647,
-                0.18
+                0.5,
+                0.241
               ]
             }
           }
@@ -2708,18 +2721,19 @@
         "forearmL": {
           "parent": "upperArmL",
           "pivot": [
-            115.67999999999998,
-            453.20000000000005
+            138,
+            494
           ],
           "z": 5,
+          "rest": -0.18,
           "frames": {
             "default": {
               "src": "characters/pekka/forearmL.svg",
-              "w": 157,
-              "h": 218,
+              "w": 76,
+              "h": 186,
               "anchor": [
-                0.285,
-                0.184
+                0.5,
+                0.204
               ]
             }
           }
@@ -2727,18 +2741,19 @@
         "upperArmR": {
           "parent": "torso",
           "pivot": [
-            433.92,
-            302
+            462,
+            370
           ],
           "z": 4,
+          "rest": 0.08,
           "frames": {
             "default": {
               "src": "characters/pekka/upperArmR.svg",
-              "w": 147,
-              "h": 233,
+              "w": 110,
+              "h": 228,
               "anchor": [
-                0.353,
-                0.18
+                0.5,
+                0.241
               ]
             }
           }
@@ -2746,18 +2761,19 @@
         "forearmR": {
           "parent": "upperArmR",
           "pivot": [
-            484.32000000000005,
-            453.20000000000005
+            462,
+            494
           ],
           "z": 5,
+          "rest": 0.18,
           "frames": {
             "default": {
               "src": "characters/pekka/forearmR.svg",
-              "w": 157,
-              "h": 218,
+              "w": 76,
+              "h": 186,
               "anchor": [
-                0.715,
-                0.184
+                0.5,
+                0.204
               ]
             }
           }
@@ -2766,17 +2782,17 @@
           "parent": "torso",
           "pivot": [
             300,
-            270
+            334
           ],
           "z": 7,
           "frames": {
             "default": {
               "src": "characters/pekka/head.svg",
-              "w": 312,
-              "h": 352,
+              "w": 301,
+              "h": 341,
               "anchor": [
-                0.5,
-                0.813
+                0.498,
+                0.821
               ]
             }
           }
@@ -2785,18 +2801,18 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            334
           ],
           "z": 8,
           "alpha": 0,
           "frames": {
             "default": {
               "src": "characters/pekka/flush.svg",
-              "w": 232,
-              "h": 244,
+              "w": 209,
+              "h": 177,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.847
               ]
             }
           }
@@ -2805,71 +2821,71 @@
           "parent": "head",
           "pivot": [
             300,
-            176
+            240
           ],
           "z": 9,
           "frames": {
             "open": {
               "src": "characters/pekka/eyes_open.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "side": {
               "src": "characters/pekka/eyes_side.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "down": {
               "src": "characters/pekka/eyes_down.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "closed": {
               "src": "characters/pekka/eyes_closed.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "calm": {
               "src": "characters/pekka/eyes_calm.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "squint": {
               "src": "characters/pekka/eyes_squint.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "wide": {
               "src": "characters/pekka/eyes_wide.svg",
-              "w": 156,
-              "h": 56,
+              "w": 157,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             }
           }
@@ -2878,44 +2894,44 @@
           "parent": "head",
           "pivot": [
             300,
-            146
+            210
           ],
           "z": 10,
           "frames": {
             "neutral": {
               "src": "characters/pekka/brows_neutral.svg",
-              "w": 152,
-              "h": 40,
+              "w": 153,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             },
             "angry": {
               "src": "characters/pekka/brows_angry.svg",
-              "w": 152,
-              "h": 40,
+              "w": 153,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             },
             "worried": {
               "src": "characters/pekka/brows_worried.svg",
-              "w": 152,
-              "h": 40,
+              "w": 153,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             },
             "raised": {
               "src": "characters/pekka/brows_raised.svg",
-              "w": 152,
-              "h": 40,
+              "w": 153,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             }
           }
@@ -2924,80 +2940,80 @@
           "parent": "head",
           "pivot": [
             300,
-            236
+            300
           ],
           "z": 10,
           "frames": {
             "smirk": {
               "src": "characters/pekka/mouth_smirk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "talk": {
               "src": "characters/pekka/mouth_talk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "grunt": {
               "src": "characters/pekka/mouth_grunt.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "o": {
               "src": "characters/pekka/mouth_o.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "hum": {
               "src": "characters/pekka/mouth_hum.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "flat": {
               "src": "characters/pekka/mouth_flat.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "grin": {
               "src": "characters/pekka/mouth_grin.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             },
             "blow": {
               "src": "characters/pekka/mouth_blow.svg",
-              "w": 108,
-              "h": 56,
+              "w": 109,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.495,
+                0.491
               ]
             }
           }
@@ -3006,27 +3022,27 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            334
           ],
           "z": 12,
           "alpha": 0,
           "frames": {
             "light": {
               "src": "characters/pekka/sweatHead_light.svg",
-              "w": 232,
-              "h": 244,
+              "w": 233,
+              "h": 183,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.842
               ]
             },
             "heavy": {
               "src": "characters/pekka/sweatHead_heavy.svg",
-              "w": 232,
-              "h": 244,
+              "w": 233,
+              "h": 183,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.842
               ]
             }
           }
@@ -3035,17 +3051,17 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            334
           ],
           "z": 11,
           "frames": {
             "default": {
               "src": "characters/pekka/overFace.svg",
-              "w": 148,
-              "h": 54,
+              "w": 149,
+              "h": 55,
               "anchor": [
-                0.5,
-                1.407
+                0.497,
+                1.382
               ]
             }
           }
@@ -3053,19 +3069,19 @@
         "venik": {
           "parent": "forearmR",
           "pivot": [
-            484.32000000000005,
-            453.20000000000005
+            462,
+            494
           ],
           "z": 6,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/pekka/venik.svg",
-              "w": 159,
-              "h": 275,
+              "w": 152,
+              "h": 262,
               "anchor": [
-                0.757,
-                -0.367
+                0.5,
+                -0.321
               ]
             }
           }
@@ -3073,19 +3089,19 @@
         "bucket": {
           "parent": "forearmR",
           "pivot": [
-            484.32000000000005,
-            453.20000000000005
+            462,
+            494
           ],
           "z": 6,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/pekka/bucket.svg",
-              "w": 159,
-              "h": 191,
+              "w": 152,
+              "h": 182,
               "anchor": [
-                0.757,
-                -0.528
+                0.5,
+                -0.462
               ]
             }
           }
@@ -3093,19 +3109,19 @@
         "log": {
           "parent": "forearmR",
           "pivot": [
-            484.32000000000005,
-            453.20000000000005
+            462,
+            494
           ],
           "z": 6,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/pekka/log.svg",
-              "w": 180,
-              "h": 96,
+              "w": 172,
+              "h": 92,
               "anchor": [
-                0.724,
-                -0.831
+                0.5,
+                -0.696
               ]
             }
           }
@@ -3118,38 +3134,39 @@
         600
       ],
       "scale": 1,
+      "tScale": 1.05,
       "sockets": {
         "fistL": {
           "part": "forearmL",
-          "x": 38,
-          "y": 122
+          "x": 0,
+          "y": 140
         },
         "fistR": {
           "part": "forearmR",
-          "x": -38,
-          "y": 122
+          "x": 0,
+          "y": 140
         },
         "bubble": {
           "part": "head",
           "x": 0,
-          "y": -205
+          "y": -194.7
         },
         "callout": {
           "part": "head",
           "x": 0,
-          "y": 80
+          "y": 76
         },
         "drip": {
           "part": "head",
           "x": 0,
-          "y": -20,
-          "w": 140,
-          "h": 40
+          "y": -19,
+          "w": 133,
+          "h": 38
         },
         "aura": {
           "part": null,
           "x": 0,
-          "y": -240
+          "y": -266
         }
       },
       "parts": {
@@ -3163,11 +3180,11 @@
           "frames": {
             "default": {
               "src": "characters/sage/legs.svg",
-              "w": 297,
-              "h": 248,
+              "w": 288,
+              "h": 235,
               "anchor": [
-                0.502,
-                0.065
+                0.5,
+                0.034
               ]
             }
           }
@@ -3179,14 +3196,15 @@
             600
           ],
           "z": 2,
+          "rest": -0.06,
           "frames": {
             "default": {
               "src": "characters/sage/torso.svg",
-              "w": 358,
-              "h": 482,
+              "w": 290,
+              "h": 502,
               "anchor": [
                 0.5,
-                0.83
+                0.857
               ]
             }
           }
@@ -3202,20 +3220,20 @@
           "frames": {
             "light": {
               "src": "characters/sage/sweatBody_light.svg",
-              "w": 354,
-              "h": 432,
+              "w": 217,
+              "h": 253,
               "anchor": [
-                0.5,
-                0.847
+                0.502,
+                1.245
               ]
             },
             "heavy": {
               "src": "characters/sage/sweatBody_heavy.svg",
-              "w": 354,
-              "h": 432,
+              "w": 217,
+              "h": 253,
               "anchor": [
-                0.5,
-                0.847
+                0.502,
+                1.245
               ]
             }
           }
@@ -3223,18 +3241,19 @@
         "upperArmL": {
           "parent": "torso",
           "pivot": [
-            182.2,
-            302
+            188,
+            308
           ],
           "z": 4,
+          "rest": 0.2,
           "frames": {
             "default": {
               "src": "characters/sage/upperArmL.svg",
-              "w": 140,
-              "h": 222,
+              "w": 76,
+              "h": 238,
               "anchor": [
-                0.644,
-                0.18
+                0.5,
+                0.16
               ]
             }
           }
@@ -3242,18 +3261,19 @@
         "forearmL": {
           "parent": "upperArmL",
           "pivot": [
-            134.2,
-            446
+            188,
+            474
           ],
           "z": 5,
+          "rest": -0.08,
           "frames": {
             "default": {
               "src": "characters/sage/forearmL.svg",
-              "w": 150,
-              "h": 208,
+              "w": 60,
+              "h": 197,
               "anchor": [
-                0.281,
-                0.183
+                0.5,
+                0.137
               ]
             }
           }
@@ -3261,18 +3281,19 @@
         "upperArmR": {
           "parent": "torso",
           "pivot": [
-            417.8,
-            302
+            412,
+            308
           ],
           "z": 4,
+          "rest": -0.12,
           "frames": {
             "default": {
               "src": "characters/sage/upperArmR.svg",
-              "w": 140,
-              "h": 222,
+              "w": 76,
+              "h": 238,
               "anchor": [
-                0.356,
-                0.18
+                0.5,
+                0.16
               ]
             }
           }
@@ -3280,18 +3301,19 @@
         "forearmR": {
           "parent": "upperArmR",
           "pivot": [
-            465.8,
-            446
+            412,
+            474
           ],
           "z": 5,
+          "rest": 0.2,
           "frames": {
             "default": {
               "src": "characters/sage/forearmR.svg",
-              "w": 150,
-              "h": 208,
+              "w": 60,
+              "h": 197,
               "anchor": [
-                0.719,
-                0.183
+                0.5,
+                0.137
               ]
             }
           }
@@ -3300,17 +3322,18 @@
           "parent": "torso",
           "pivot": [
             300,
-            270
+            236
           ],
           "z": 7,
+          "rest": 0.11,
           "frames": {
             "default": {
               "src": "characters/sage/head.svg",
-              "w": 312,
-              "h": 352,
+              "w": 286,
+              "h": 324,
               "anchor": [
                 0.5,
-                0.813
+                0.821
               ]
             }
           }
@@ -3319,18 +3342,18 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            236
           ],
           "z": 8,
           "alpha": 0,
           "frames": {
             "default": {
               "src": "characters/sage/flush.svg",
-              "w": 232,
-              "h": 244,
+              "w": 199,
+              "h": 169,
               "anchor": [
-                0.5,
-                0.902
+                0.497,
+                0.846
               ]
             }
           }
@@ -3339,71 +3362,71 @@
           "parent": "head",
           "pivot": [
             300,
-            176
+            146.7
           ],
           "z": 9,
           "frames": {
             "open": {
               "src": "characters/sage/eyes_open.svg",
-              "w": 156,
-              "h": 56,
+              "w": 150,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "side": {
               "src": "characters/sage/eyes_side.svg",
-              "w": 156,
-              "h": 56,
+              "w": 150,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "down": {
               "src": "characters/sage/eyes_down.svg",
-              "w": 156,
-              "h": 56,
+              "w": 150,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "closed": {
               "src": "characters/sage/eyes_closed.svg",
-              "w": 156,
-              "h": 56,
+              "w": 150,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "calm": {
               "src": "characters/sage/eyes_calm.svg",
-              "w": 156,
-              "h": 56,
+              "w": 150,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "squint": {
               "src": "characters/sage/eyes_squint.svg",
-              "w": 156,
-              "h": 56,
+              "w": 150,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "wide": {
               "src": "characters/sage/eyes_wide.svg",
-              "w": 156,
-              "h": 56,
+              "w": 150,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             }
           }
@@ -3412,44 +3435,44 @@
           "parent": "head",
           "pivot": [
             300,
-            146
+            118.2
           ],
           "z": 10,
           "frames": {
             "neutral": {
               "src": "characters/sage/brows_neutral.svg",
-              "w": 152,
-              "h": 40,
+              "w": 146,
+              "h": 43,
               "anchor": [
                 0.5,
-                0.55
+                0.586
               ]
             },
             "angry": {
               "src": "characters/sage/brows_angry.svg",
-              "w": 152,
-              "h": 40,
+              "w": 146,
+              "h": 43,
               "anchor": [
                 0.5,
-                0.55
+                0.586
               ]
             },
             "worried": {
               "src": "characters/sage/brows_worried.svg",
-              "w": 152,
-              "h": 40,
+              "w": 146,
+              "h": 43,
               "anchor": [
                 0.5,
-                0.55
+                0.586
               ]
             },
             "raised": {
               "src": "characters/sage/brows_raised.svg",
-              "w": 152,
-              "h": 40,
+              "w": 146,
+              "h": 43,
               "anchor": [
                 0.5,
-                0.55
+                0.586
               ]
             }
           }
@@ -3458,80 +3481,80 @@
           "parent": "head",
           "pivot": [
             300,
-            236
+            203.7
           ],
           "z": 10,
           "frames": {
             "smirk": {
               "src": "characters/sage/mouth_smirk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 104,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "talk": {
               "src": "characters/sage/mouth_talk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 104,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "grunt": {
               "src": "characters/sage/mouth_grunt.svg",
-              "w": 108,
-              "h": 56,
+              "w": 104,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "o": {
               "src": "characters/sage/mouth_o.svg",
-              "w": 108,
-              "h": 56,
+              "w": 104,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "hum": {
               "src": "characters/sage/mouth_hum.svg",
-              "w": 108,
-              "h": 56,
+              "w": 104,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "flat": {
               "src": "characters/sage/mouth_flat.svg",
-              "w": 108,
-              "h": 56,
+              "w": 104,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "grin": {
               "src": "characters/sage/mouth_grin.svg",
-              "w": 108,
-              "h": 56,
+              "w": 104,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             },
             "blow": {
               "src": "characters/sage/mouth_blow.svg",
-              "w": 108,
-              "h": 56,
+              "w": 104,
+              "h": 55,
               "anchor": [
                 0.5,
-                0.5
+                0.485
               ]
             }
           }
@@ -3540,27 +3563,27 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            236
           ],
           "z": 12,
           "alpha": 0,
           "frames": {
             "light": {
               "src": "characters/sage/sweatHead_light.svg",
-              "w": 232,
-              "h": 244,
+              "w": 222,
+              "h": 174,
               "anchor": [
                 0.5,
-                0.902
+                0.845
               ]
             },
             "heavy": {
               "src": "characters/sage/sweatHead_heavy.svg",
-              "w": 232,
-              "h": 244,
+              "w": 222,
+              "h": 174,
               "anchor": [
                 0.5,
-                0.902
+                0.845
               ]
             }
           }
@@ -3568,19 +3591,19 @@
         "dreamcatcher": {
           "parent": "forearmL",
           "pivot": [
-            134.2,
-            446
+            188,
+            474
           ],
           "z": 6,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/sage/dreamcatcher.svg",
-              "w": 132,
-              "h": 212,
+              "w": 126,
+              "h": 202,
               "anchor": [
-                0.214,
-                -0.453
+                0.5,
+                -0.569
               ]
             }
           }
@@ -3588,19 +3611,19 @@
         "incense": {
           "parent": "forearmR",
           "pivot": [
-            465.8,
-            446
+            412,
+            474
           ],
           "z": 6,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/sage/incense.svg",
-              "w": 92,
-              "h": 192,
+              "w": 88,
+              "h": 183,
               "anchor": [
-                0.922,
-                0.177
+                0.5,
+                0.049
               ]
             }
           }
@@ -4131,16 +4154,17 @@
         600
       ],
       "scale": 1.04,
+      "tScale": 1,
       "sockets": {
         "fistL": {
           "part": "forearmL",
-          "x": 38,
-          "y": 122
+          "x": 0,
+          "y": 126
         },
         "fistR": {
           "part": "forearmR",
-          "x": -38,
-          "y": 122
+          "x": 0,
+          "y": 126
         },
         "bubble": {
           "part": "head",
@@ -4156,13 +4180,13 @@
           "part": "head",
           "x": 0,
           "y": -20,
-          "w": 140,
+          "w": 148,
           "h": 40
         },
         "aura": {
           "part": null,
           "x": 0,
-          "y": -240
+          "y": -241
         }
       },
       "parts": {
@@ -4215,20 +4239,20 @@
           "frames": {
             "light": {
               "src": "characters/rob/sweatBody_light.svg",
-              "w": 372,
-              "h": 432,
+              "w": 330,
+              "h": 266,
               "anchor": [
                 0.5,
-                0.847
+                1.229
               ]
             },
             "heavy": {
               "src": "characters/rob/sweatBody_heavy.svg",
-              "w": 372,
-              "h": 432,
+              "w": 330,
+              "h": 266,
               "anchor": [
                 0.5,
-                0.847
+                1.229
               ]
             }
           }
@@ -4236,18 +4260,19 @@
         "upperArmL": {
           "parent": "torso",
           "pivot": [
-            176,
-            302
+            178,
+            318
           ],
           "z": 4,
+          "hidden": true,
           "frames": {
             "default": {
               "src": "characters/rob/upperArmL.svg",
-              "w": 140,
-              "h": 222,
+              "w": 88,
+              "h": 231,
               "anchor": [
-                0.643,
-                0.18
+                0.5,
+                0.19
               ]
             }
           }
@@ -4255,19 +4280,19 @@
         "forearmL": {
           "parent": "upperArmL",
           "pivot": [
-            128,
-            446
+            178,
+            466
           ],
           "z": 5,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/rob/forearmL.svg",
-              "w": 150,
-              "h": 208,
+              "w": 68,
+              "h": 190,
               "anchor": [
-                0.28,
-                0.183
+                0.5,
+                0.158
               ]
             }
           }
@@ -4275,18 +4300,19 @@
         "upperArmR": {
           "parent": "torso",
           "pivot": [
-            424,
-            302
+            422,
+            318
           ],
           "z": 4,
+          "hidden": true,
           "frames": {
             "default": {
               "src": "characters/rob/upperArmR.svg",
-              "w": 140,
-              "h": 222,
+              "w": 88,
+              "h": 231,
               "anchor": [
-                0.357,
-                0.18
+                0.5,
+                0.19
               ]
             }
           }
@@ -4294,19 +4320,19 @@
         "forearmR": {
           "parent": "upperArmR",
           "pivot": [
-            472,
-            446
+            422,
+            466
           ],
           "z": 5,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/rob/forearmR.svg",
-              "w": 150,
-              "h": 208,
+              "w": 68,
+              "h": 190,
               "anchor": [
-                0.72,
-                0.183
+                0.5,
+                0.158
               ]
             }
           }
@@ -4321,11 +4347,11 @@
           "frames": {
             "default": {
               "src": "characters/rob/head.svg",
-              "w": 330,
-              "h": 352,
+              "w": 319,
+              "h": 341,
               "anchor": [
-                0.5,
-                0.813
+                0.498,
+                0.821
               ]
             }
           }
@@ -4341,11 +4367,11 @@
           "frames": {
             "default": {
               "src": "characters/rob/flush.svg",
-              "w": 232,
-              "h": 244,
+              "w": 222,
+              "h": 177,
               "anchor": [
                 0.5,
-                0.902
+                0.847
               ]
             }
           }
@@ -4360,65 +4386,65 @@
           "frames": {
             "open": {
               "src": "characters/rob/eyes_open.svg",
-              "w": 156,
-              "h": 56,
+              "w": 167,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "side": {
               "src": "characters/rob/eyes_side.svg",
-              "w": 156,
-              "h": 56,
+              "w": 167,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "down": {
               "src": "characters/rob/eyes_down.svg",
-              "w": 156,
-              "h": 56,
+              "w": 167,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "closed": {
               "src": "characters/rob/eyes_closed.svg",
-              "w": 156,
-              "h": 56,
+              "w": 167,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "calm": {
               "src": "characters/rob/eyes_calm.svg",
-              "w": 156,
-              "h": 56,
+              "w": 167,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "squint": {
               "src": "characters/rob/eyes_squint.svg",
-              "w": 156,
-              "h": 56,
+              "w": 167,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             },
             "wide": {
               "src": "characters/rob/eyes_wide.svg",
-              "w": 156,
-              "h": 56,
+              "w": 167,
+              "h": 57,
               "anchor": [
-                0.5,
-                0.5
+                0.497,
+                0.491
               ]
             }
           }
@@ -4433,38 +4459,38 @@
           "frames": {
             "neutral": {
               "src": "characters/rob/brows_neutral.svg",
-              "w": 152,
-              "h": 40,
+              "w": 163,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             },
             "angry": {
               "src": "characters/rob/brows_angry.svg",
-              "w": 152,
-              "h": 40,
+              "w": 163,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             },
             "worried": {
               "src": "characters/rob/brows_worried.svg",
-              "w": 152,
-              "h": 40,
+              "w": 163,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             },
             "raised": {
               "src": "characters/rob/brows_raised.svg",
-              "w": 152,
-              "h": 40,
+              "w": 163,
+              "h": 45,
               "anchor": [
-                0.5,
-                0.55
+                0.497,
+                0.578
               ]
             }
           }
@@ -4479,74 +4505,74 @@
           "frames": {
             "smirk": {
               "src": "characters/rob/mouth_smirk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 116,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "talk": {
               "src": "characters/rob/mouth_talk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 116,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "grunt": {
               "src": "characters/rob/mouth_grunt.svg",
-              "w": 108,
-              "h": 56,
+              "w": 116,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "o": {
               "src": "characters/rob/mouth_o.svg",
-              "w": 108,
-              "h": 56,
+              "w": 116,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "hum": {
               "src": "characters/rob/mouth_hum.svg",
-              "w": 108,
-              "h": 56,
+              "w": 116,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "flat": {
               "src": "characters/rob/mouth_flat.svg",
-              "w": 108,
-              "h": 56,
+              "w": 116,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "grin": {
               "src": "characters/rob/mouth_grin.svg",
-              "w": 108,
-              "h": 56,
+              "w": 116,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "blow": {
               "src": "characters/rob/mouth_blow.svg",
-              "w": 108,
-              "h": 56,
+              "w": 116,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             }
           }
@@ -4562,20 +4588,20 @@
           "frames": {
             "light": {
               "src": "characters/rob/sweatHead_light.svg",
-              "w": 232,
-              "h": 244,
+              "w": 247,
+              "h": 183,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.842
               ]
             },
             "heavy": {
               "src": "characters/rob/sweatHead_heavy.svg",
-              "w": 232,
-              "h": 244,
+              "w": 247,
+              "h": 183,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.842
               ]
             }
           }
@@ -4583,8 +4609,8 @@
         "jug": {
           "parent": "forearmR",
           "pivot": [
-            472,
-            446
+            422,
+            466
           ],
           "z": 6,
           "hidden": true,
@@ -4594,8 +4620,8 @@
               "w": 104,
               "h": 162,
               "anchor": [
-                0.865,
-                -0.469
+                0.5,
+                -0.494
               ]
             }
           }

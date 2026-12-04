@@ -1,5 +1,4 @@
 import { INK, STROKE, THIN } from './lib.mjs';
-import { humanoid } from './humanoid.mjs';
 import { body } from './body.mjs';
 import { planks, floor, benchUpper, benchLower, stones, glow, woodBucket, thermo } from './venues.mjs';
 
@@ -9,9 +8,9 @@ import { planks, floor, benchUpper, benchLower, stones, glow, woodBucket, thermo
 export function sage(book) {
   const hair = '#8a5a2e';
   const hairBack = `<path d="M206 150 C 190 220, 196 300, 214 360 C 230 330, 236 280, 232 220 Z M394 150 C 410 220, 404 300, 386 360 C 370 330, 364 280, 368 220 Z" fill="${hair}" ${STROKE}/>`;
-  humanoid(book, 'sage', {
+  // Skeleton: skeletons/sage.json. Lanky, slouched back, head cocked.
+  body(book, 'sage', {
     skin: '#eab48c', skinSh: '#cf946c', skinHi: '#ffd8b8',
-    wide: 0.95, armScale: 1,
     towel: '#7a3fb0', stripe: '#ffb21f',
     hairColor: hair, browColor: '#6b4226',
     hair:
@@ -20,14 +19,13 @@ export function sage(book) {
       // tie-dye headband
       `<path d="M206 128 C 250 112, 350 112, 394 128 L 392 146 C 350 130, 250 130, 208 146 Z" fill="#ff5ab4" ${STROKE}/><circle cx="250" cy="126" r="5" fill="#ffd23a"/><circle cx="300" cy="121" r="5" fill="#46c3ff"/><circle cx="350" cy="126" r="5" fill="#7ad04a"/>`,
     beard: `<path d="M224 214 C 228 280, 260 330, 300 334 C 340 330, 372 280, 376 214 C 360 248, 336 262, 300 262 C 264 262, 240 248, 224 214 Z" fill="${hair}" ${STROKE}/>`,
-    // bead necklace + a peace pendant
-    torsoExtra:
-      `<path d="M246 262 C 252 320, 348 320, 354 262" fill="none" stroke="#5a3a22" stroke-width="3"/>` +
+    // bead necklace + a peace pendant, hung from the base of his neck
+    torsoExtra: (g) => `<g transform="translate(0 ${g.top - 252})">` + (`<path d="M246 262 C 252 320, 348 320, 354 262" fill="none" stroke="#5a3a22" stroke-width="3"/>` +
       Array.from({ length: 9 }, (_, i) => {
         const a = Math.PI * (0.1 + (i / 8) * 0.8);
         return `<circle cx="${(300 - Math.cos(a) * 54).toFixed(0)}" cy="${(272 + Math.sin(a) * 36).toFixed(0)}" r="6" fill="${['#ff5ab4', '#ffd23a', '#46c3ff', '#7ad04a'][i % 4]}" ${THIN}/>`;
       }).join('') +
-      `<circle cx="300" cy="320" r="14" fill="#f4efe6" ${STROKE}/><path d="M300 306 L 300 334 M300 320 L 290 330 M300 320 L 310 330" stroke="${INK}" stroke-width="3"/>`,
+      `<circle cx="300" cy="320" r="14" fill="#f4efe6" ${STROKE}/><path d="M300 306 L 300 334 M300 320 L 290 330 M300 320 L 310 330" stroke="${INK}" stroke-width="3"/>`) + '</g>',
     props: [
       // dreamcatcher (his tell: he fans himself with it when he's cooking)
       {

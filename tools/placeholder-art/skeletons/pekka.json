@@ -1,0 +1,106 @@
+{
+  "id": "pekka",
+  "about": "Urho Usva. Stocky, low centre of gravity: short torso that widens to the hips, short neck, short thick arms and legs, head sitting low.",
+  "origin": [
+    300,
+    600
+  ],
+  "scale": 1,
+  "tScale": 0.95,
+  "head": {
+    "scale": 1.0
+  },
+  "joints": {
+    "hip": [
+      300,
+      600
+    ],
+    "neck": [
+      300,
+      334
+    ],
+    "shoulderL": [
+      138,
+      370
+    ],
+    "elbowL": [
+      138,
+      494
+    ],
+    "fistL": [
+      138,
+      604
+    ],
+    "kneeL": [
+      204,
+      704
+    ],
+    "footL": [
+      194,
+      806
+    ]
+  },
+  "rest": {
+    "upperArmL": -0.08,
+    "forearmL": -0.18
+  },
+  "body": {
+    "torso": {
+      "neckW": 96,
+      "style": "belly",
+      "pecs": 0.26,
+      "bellyFold": 0.78,
+      "outline": [
+        [
+          64,
+          322
+        ],
+        [
+          148,
+          338
+        ],
+        [
+          176,
+          372
+        ],
+        [
+          190,
+          430
+        ],
+        [
+          206,
+          500
+        ],
+        [
+          214,
+          560
+        ],
+        [
+          202,
+          606
+        ]
+      ]
+    },
+    "arms": {
+      "upper": [
+        36,
+        30
+      ],
+      "fore": [
+        30,
+        26
+      ],
+      "fist": 30,
+      "bulge": 0.12,
+      "prop": 1.0
+    },
+    "legs": {
+      "lapW": 218,
+      "lapBottom": 712,
+      "shinW": 36,
+      "footW": 44,
+      "footH": 17
+    },
+    "sweatScale": 1.05
+  }
+}

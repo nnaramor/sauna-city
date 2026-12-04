@@ -252,7 +252,7 @@ ${L.legsExtra ? L.legsExtra(g) : ''}`;
     { id: 'mouth', parent: 'head', z: 10, frames: frames(mouths, [246, 208, 108, 56]) },
     { id: 'sweatHead', parent: 'head', z: 12, alpha: 0, frames: { light: { box: HS.box([184, 116, 232, 182]), body: HS.g(sweatHeadLight) }, heavy: { box: HS.box([184, 116, 232, 182]), body: HS.g(sweatHeadHeavy) } } },
   );
-  if (L.armsHidden) for (const p of parts) if (/^(upper|fore)arm/.test(p.id) && L.armsHidden.includes(p.id.slice(-1))) p.hidden = true;
+  if (L.armsHidden) for (const p of parts) if (/^(upper|fore)arm/i.test(p.id) && L.armsHidden.includes(p.id.slice(-1))) p.hidden = true;
   if (L.overFace) parts.push({ id: 'overFace', parent: 'head', z: 11, frames: { default: { box: HS.box(L.overFace.box), body: HS.g(L.overFace.body) } } });
   if (L.headTop) parts.push({ id: 'headTop', parent: 'head', z: 11, frames: { default: { box: HS.box(L.headTop.box), body: HS.g(L.headTop.body) } } });
   const k = A.prop ?? 1;

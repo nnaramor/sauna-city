@@ -1,0 +1,93 @@
+{
+  "id": "rob",
+  "about": "Zipped into his quilted steam tent, head out. The tent keeps the shape it always had; one arm (his right) comes out through the side when he does anything.",
+  "origin": [
+    300,
+    600
+  ],
+  "scale": 1.04,
+  "tScale": 1,
+  "head": {
+    "scale": 1.0,
+    "wide": 1.06
+  },
+  "joints": {
+    "hip": [
+      300,
+      600
+    ],
+    "neck": [
+      300,
+      270
+    ],
+    "shoulderL": [
+      178,
+      318
+    ],
+    "elbowL": [
+      178,
+      466
+    ],
+    "fistL": [
+      178,
+      592
+    ],
+    "kneeL": [
+      238,
+      704
+    ],
+    "footL": [
+      222,
+      806
+    ]
+  },
+  "rest": {},
+  "body": {
+    "torso": {
+      "neckW": 64,
+      "style": "slim",
+      "outline": [
+        [
+          60,
+          262
+        ],
+        [
+          150,
+          290
+        ],
+        [
+          180,
+          330
+        ],
+        [
+          180,
+          420
+        ],
+        [
+          180,
+          604
+        ]
+      ]
+    },
+    "arms": {
+      "upper": [
+        27,
+        22
+      ],
+      "fore": [
+        22,
+        18
+      ],
+      "fist": 26,
+      "bulge": 0.06,
+      "prop": 1.0
+    },
+    "legs": {
+      "lapW": 180,
+      "shinW": 30,
+      "footW": 40,
+      "footH": 16
+    },
+    "sweatScale": 1.15
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ivan",
+  "about": "Barrel chest, thick neck, wide stance: chest widest up high, shoulders set wide, knees and feet planted far apart.",
+  "origin": [
+    300,
+    600
+  ],
+  "scale": 1,
+  "tScale": 1.05,
+  "head": {
+    "scale": 1.0
+  },
+  "joints": {
+    "hip": [
+      300,
+      600
+    ],
+    "neck": [
+      300,
+      272
+    ],
+    "shoulderL": [
+      118,
+      322
+    ],
+    "elbowL": [
+      118,
+      470
+    ],
+    "fistL": [
+      118,
+      596
+    ],
+    "kneeL": [
+      192,
+      702
+    ],
+    "footL": [
+      160,
+      806
+    ]
+  },
+  "rest": {
+    "upperArmL": 0.06,
+    "forearmL": -0.14
+  },
+  "body": {
+    "torso": {
+      "neckW": 106,
+      "style": "barrel",
+      "pecs": 0.26,
+      "outline": [
+        [
+          66,
+          262
+        ],
+        [
+          170,
+          282
+        ],
+        [
+          204,
+          322
+        ],
+        [
+          212,
+          382
+        ],
+        [
+          198,
+          452
+        ],
+        [
+          170,
+          522
+        ],
+        [
+          160,
+          604
+        ]
+      ]
+    },
+    "arms": {
+      "upper": [
+        38,
+        30
+      ],
+      "fore": [
+        30,
+        25
+      ],
+      "fist": 31,
+      "bulge": 0.14,
+      "prop": 1.05
+    },
+    "legs": {
+      "lapW": 206,
+      "lapBottom": 706,
+      "shinW": 32,
+      "footW": 44,
+      "footH": 17
+    },
+    "sweatScale": 1.1
+  }
+}

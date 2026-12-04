@@ -1,14 +1,14 @@
 import { INK, STROKE, THIN } from './lib.mjs';
-import { humanoid, PROPS } from './humanoid.mjs';
+import { PROPS } from './props.mjs';
 import { body } from './body.mjs';
 
-// The Phase 4 cast. Same rig as Brody; looks and props differ.
+// Devin, Ivan, Kumoyama and Urho Usva (pekka). Each body comes from skeletons/<id>.json;
+// these are their looks and props.
 
 export function devin(book) {
   const hair = '#6b4a2e';
-  humanoid(book, 'devin', {
+  body(book, 'devin', {
     skin: '#f2c19a', skinSh: '#dba27a', skinHi: '#ffe0c4',
-    wide: 0.9, armScale: 0.95,
     towel: '#2a2f3a', stripe: '#59e1ff',
     hairColor: hair,
     hair: `<path d="M214 130 C 206 70, 270 44, 320 52 C 370 58, 398 90, 386 132 C 370 100, 330 84, 290 96 C 270 102, 250 98, 236 88 C 228 104, 222 116, 214 130 Z" fill="${hair}" ${STROKE}/><path d="M290 96 C 320 70, 360 72, 380 96" stroke="#8a6440" stroke-width="5" fill="none" stroke-linecap="round"/>`,
@@ -27,9 +27,9 @@ export function devin(book) {
 
 export function ivan(book) {
   const hair = '#8a5a32';
-  humanoid(book, 'ivan', {
+  body(book, 'ivan', {
     skin: '#f0b08a', skinSh: '#d8906a', skinHi: '#ffd4b4',
-    wide: 1.12, armScale: 1.05, belly: false, chestHair: '#7a4a28',
+    chestHair: '#7a4a28',
     towel: '#f2ece0', stripe: '#c4271f',
     hairColor: hair,
     beard: `<path d="M212 196 C 214 260, 250 312, 300 314 C 350 312, 386 260, 388 196 C 372 240, 340 258, 300 258 C 260 258, 228 240, 212 196 Z" fill="${hair}" ${STROKE}/><path d="M250 270 C 270 300, 330 300, 350 270" stroke="#6b4226" stroke-width="4" fill="none"/>`,
@@ -53,9 +53,8 @@ export function kumoyama(book) {
 
 export function pekka(book) {
   const hair = '#e8c35a';
-  humanoid(book, 'pekka', {
+  body(book, 'pekka', {
     skin: '#f7c8b0', skinSh: '#e3a48a', skinHi: '#ffe8dc',
-    wide: 1.08, armScale: 1.05, belly: true,
     towel: '#ffffff', stripe: '#2f6fd6',
     hairColor: hair, browColor: '#c79a2e',
     hair: `<path d="M212 150 C 204 110, 220 92, 240 96 M388 150 C 396 110, 380 92, 360 96" stroke="${hair}" stroke-width="14" fill="none" stroke-linecap="round"/>`,
@@ -66,7 +65,8 @@ export function pekka(book) {
       box: [226, 194, 148, 54],
       body: `<path d="M300 206 C 280 198, 248 200, 236 220 C 248 236, 274 236, 300 222 C 326 236, 352 236, 364 220 C 352 200, 320 198, 300 206 Z" fill="${hair}" ${STROKE}/>`,
     },
-    torsoExtra: `<ellipse cx="222" cy="300" rx="22" ry="12" fill="#ff8a7a" opacity="0.35"/><ellipse cx="378" cy="300" rx="22" ry="12" fill="#ff8a7a" opacity="0.35"/>`,
+    // sunburnt shoulders
+    torsoExtra: (g) => [g.J.shoulderL, g.J.shoulderR].map(([x, y]) => `<ellipse cx="${x + (x < 300 ? 70 : -70)}" cy="${y - 18}" rx="24" ry="12" fill="#ff8a7a" opacity="0.35"/>`).join(''),
     props: [
       { id: 'venik', hand: 'R', ...PROPS.venik, z: 6 },
       { id: 'bucket', hand: 'R', ...PROPS.bucket, z: 6 },

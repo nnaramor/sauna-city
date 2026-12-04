@@ -1,0 +1,105 @@
+{
+  "id": "sage",
+  "about": "Lanky: long torso and long arms. Relaxed slouch: leans back and to one side, head cocked, arms loose and wide, feet splayed.",
+  "origin": [
+    300,
+    600
+  ],
+  "scale": 1,
+  "tScale": 1.05,
+  "head": {
+    "scale": 0.95
+  },
+  "joints": {
+    "hip": [
+      300,
+      600
+    ],
+    "neck": [
+      300,
+      236
+    ],
+    "shoulderL": [
+      188,
+      308
+    ],
+    "elbowL": [
+      188,
+      474
+    ],
+    "fistL": [
+      188,
+      614
+    ],
+    "kneeL": [
+      234,
+      702
+    ],
+    "footL": [
+      206,
+      806
+    ]
+  },
+  "rest": {
+    "torso": -0.06,
+    "head": 0.11,
+    "upperArmL": 0.2,
+    "forearmL": -0.08,
+    "upperArmR": -0.12,
+    "forearmR": 0.2
+  },
+  "body": {
+    "torso": {
+      "neckW": 52,
+      "style": "slim",
+      "pecs": 0.28,
+      "outline": [
+        [
+          40,
+          272
+        ],
+        [
+          100,
+          288
+        ],
+        [
+          124,
+          320
+        ],
+        [
+          114,
+          400
+        ],
+        [
+          102,
+          490
+        ],
+        [
+          110,
+          604
+        ]
+      ]
+    },
+    "arms": {
+      "upper": [
+        23,
+        19
+      ],
+      "fore": [
+        19,
+        15
+      ],
+      "fist": 22,
+      "bulge": 0.05,
+      "prop": 0.95
+    },
+    "legs": {
+      "lapW": 126,
+      "lapBottom": 704,
+      "shinW": 21,
+      "footW": 32,
+      "footH": 13
+    },
+    "sweatScale": 1
+  }
+}

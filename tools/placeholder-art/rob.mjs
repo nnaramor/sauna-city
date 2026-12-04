@@ -1,5 +1,5 @@
 import { INK, STROKE, THIN } from './lib.mjs';
-import { humanoid } from './humanoid.mjs';
+import { body } from './body.mjs';
 
 // Rob, zipped into a quilted silver steam tent with only his head out, and his screened back
 // porch in North Carolina. Drawn from scratch in the game's style.
@@ -47,9 +47,9 @@ ${Array.from({ length: 7 }, (_, i) => { const t = i / 6; const x = 492 + 60 * Ma
 <rect x="472" y="684" width="28" height="34" rx="6" fill="#d8dce2" ${THIN}/>`;
 
   const skin = '#f2c6a2';
-  humanoid(book, 'rob', {
+  // Skeleton: skeletons/rob.json. The tent is his body; one arm comes out of it.
+  body(book, 'rob', {
     skin, skinSh: '#d9a681', skinHi: '#fff0e0',
-    scale: 1.04, headWide: 1.06,
     towel: SILVER, stripe: ZIP,
     browColor: '#8a6a4a',
     // bald, with a good shine and a little fringe of stubble over the ears
@@ -57,11 +57,11 @@ ${Array.from({ length: 7 }, (_, i) => { const t = i / 6; const x = 492 + 60 * Ma
       `<ellipse cx="262" cy="92" rx="34" ry="16" fill="#fff" opacity="0.75" transform="rotate(-20 262 92)"/><ellipse cx="318" cy="78" rx="10" ry="6" fill="#fff" opacity="0.6"/>` +
       `<path d="M212 150 C 212 176, 216 196, 222 206 M388 150 C 388 176, 384 196, 378 206" stroke="#b89a7a" stroke-width="10" stroke-linecap="round" opacity="0.6" fill="none"/>`,
     beard: `<path d="M236 236 C 250 276, 280 290, 300 290 C 320 290, 350 276, 364 236" fill="none" stroke="#c9a888" stroke-width="5" stroke-dasharray="2 6" stroke-linecap="round"/>`,
-    torsoBody: top,
+    torsoBody: () => top,
     torsoBox: [104, 206, 392, 448],
-    legsBody: bottom,
+    legsBody: () => bottom,
     legsBox: [96, 586, 486, 236],
-    armsHidden: true,
+    armsHidden: ['L', 'R'],
     // He never stops grinning: the "neutral" mouths are all smiles.
     mouths: {
       smirk: `<path d="M256 224 C 280 232, 320 232, 344 224 C 340 252, 318 262, 300 262 C 282 262, 260 252, 256 224 Z" fill="#fff" ${STROKE}/><path d="M262 238 C 286 244, 314 244, 338 238" ${THIN} fill="none"/>`,
