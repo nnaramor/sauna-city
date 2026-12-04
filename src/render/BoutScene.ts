@@ -5,7 +5,7 @@ import { scoreBout, type BoutResult } from '../sim/score';
 import { ASSET_BASE, getManifest, tex, type FrameEntry } from './AssetLoader';
 import { Rig } from './rig/Rig';
 import { Animator, mirrorClip } from './rig/Animator';
-import { clipsFor, MIRROR_ON_R } from './clips/moves';
+import { clipsFor, MIRROR_ON_R, restOf } from './clips/moves';
 import type { Clip } from './rig/Animator';
 import { PLAYER_CLIPS } from './clips/player';
 import { Steam, makeNoiseTexture } from './fx/Steam';
@@ -207,7 +207,7 @@ export class BoutScene {
 
     // ---- characters
     const ce = m.characters[cfg.opponent.id];
-    this.clips = clipsFor(cfg.opponent.id);
+    this.clips = clipsFor(cfg.opponent.id, restOf(ce));
     this.hiddenParts = Object.entries(ce.parts).filter(([, p]) => p.hidden).map(([id]) => id);
     this.brody = new Rig(ce);
     this.brody.root.position.set(SEAT.x, SEAT.y);

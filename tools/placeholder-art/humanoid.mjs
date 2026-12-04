@@ -175,7 +175,16 @@ ${ring ? `<path d="M176 574 C 182 576, 190 578, 194 582" stroke="${ring}" stroke
     const box = [Math.floor(x0 - 6), Math.floor(fist[1] + by * AS - 6), Math.ceil(bw * AS + 12), Math.ceil(bh * AS + 12)];
     parts.push({ id: p.id, parent: p.hand === 'L' ? 'forearmL' : 'forearmR', pivot: p.hand === 'L' ? ELBOW_L : mirrorPt(ELBOW_L), z: p.z ?? 6, hidden: true, frames: { default: { box, body: g } } });
   }
-  book.character(id, { origin: [300, 600], scale: L.scale ?? 1, parts });
+  const fl = [FIST_L[0] - ELBOW_L[0], FIST_L[1] - ELBOW_L[1]];
+  const sockets = {
+    fistL: { part: 'forearmL', x: fl[0], y: fl[1] },
+    fistR: { part: 'forearmR', x: -fl[0], y: fl[1] },
+    bubble: { part: 'head', x: 0, y: -205 },
+    callout: { part: 'head', x: 0, y: 80 },
+    drip: { part: 'head', x: 0, y: -20, w: 140, h: 40 },
+    aura: { part: null, x: 0, y: -240 },
+  };
+  book.character(id, { origin: [300, 600], scale: L.scale ?? 1, sockets, parts });
   return { fistL: FIST_L, fistR: mirrorPt(FIST_L) };
 }
 

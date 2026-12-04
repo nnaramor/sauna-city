@@ -1,0 +1,28 @@
+{
+  "id": "estelle",
+  "about": "Tiny: about half the others' seated height. Sits in her white plastic chair (a layer behind her), hands in her lap, feet dangling well above the bench.",
+  "origin": [300, 600],
+  "scale": 1,
+  "tScale": 0.55,
+  "head": { "scale": 0.72, "wide": 1.04 },
+  "joints": {
+    "hip": [300, 600],
+    "neck": [300, 452],
+    "shoulderL": [224, 494],
+    "elbowL": [224, 562],
+    "fistL": [224, 624],
+    "kneeL": [264, 652],
+    "footL": [260, 724]
+  },
+  "reach": { "L": [276, 606] },
+  "body": {
+    "torso": {
+      "neckW": 40,
+      "style": "slim",
+      "outline": [[34, 470], [70, 482], [90, 504], [92, 540], [96, 604]]
+    },
+    "arms": { "upper": [17, 14], "fore": [14, 12], "fist": 15, "bulge": 0.06, "prop": 0.62 },
+    "legs": { "lapW": 94, "lapBottom": 652, "shinW": 17, "footW": 23, "footH": 10 },
+    "sweatScale": 0.75
+  }
+}

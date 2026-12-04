@@ -1,5 +1,6 @@
 import { INK, STROKE, THIN } from './lib.mjs';
 import { humanoid, PROPS } from './humanoid.mjs';
+import { body } from './body.mjs';
 
 // The Phase 4 cast. Same rig as Brody; looks and props differ.
 
@@ -40,9 +41,10 @@ export function ivan(book) {
 
 export function kumoyama(book) {
   const hair = '#1d1a22';
-  humanoid(book, 'kumoyama', {
+  // Skeleton: skeletons/kumoyama.json. His tell is very subtle sweat, so drops stay small.
+  body(book, 'kumoyama', {
     skin: '#f3c39a', skinSh: '#dba47c', skinHi: '#ffe2c8',
-    wide: 1.42, armScale: 1.25, belly: true, headWide: 1.12, sweatSize: 0.6,
+    sweatSize: 0.8,
     towel: '#e8e4f0', stripe: '#4b3a8a',
     hairColor: hair,
     hair: `<path d="M210 140 C 200 80, 250 60, 300 60 C 350 60, 400 80, 390 140 C 370 112, 340 104, 300 104 C 260 104, 230 112, 210 140 Z" fill="${hair}" ${STROKE}/><path d="M270 62 C 270 30, 330 30, 330 62 C 324 50, 276 50, 270 62 Z" fill="${hair}" ${STROKE}/><path d="M282 34 C 290 14, 310 14, 318 34 Z" fill="${hair}" ${STROKE}/><path d="M240 80 C 270 70, 330 70, 360 80" stroke="#3a3444" stroke-width="5" fill="none"/>`,

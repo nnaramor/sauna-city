@@ -58,8 +58,46 @@ export function loadSkeleton(id) {
     if (m && !(m in rest) && !(raw.reach && raw.reach[m.slice(-1)])) rest[m] = -v;
   }
   for (const k of Object.keys(rest)) if (rest[k] === 0) delete rest[k];
-  return { ...raw, joints, rest, tScale: raw.tScale ?? 1, scale: raw.scale ?? 1, origin: raw.origin ?? [300, 600] };
+  const sk = { ...raw, joints, rest, tScale: raw.tScale ?? 1, scale: raw.scale ?? 1, origin: raw.origin ?? [300, 600] };
+  // Bodies drawn by body.mjs place the shared head (drawn around neck (300, 270), as Brody's)
+  // at the neck with a scale; face joints and head sockets follow from that.
+  if (raw.head) {
+    const H = headSpace(sk).pt;
+    const hs = raw.head.scale ?? 1, hw = raw.head.wide ?? 1;
+    joints.headTop ??= H([300, 56]);
+    joints.eyes ??= H([300, 176]);
+    joints.brows ??= H([300, 146]);
+    joints.mouth ??= H([300, 236]);
+    sk.sockets = {
+      bubble: { part: 'head', at: H([300, 65]) },
+      callout: { part: 'head', at: H([300, 350]) },
+      drip: { part: 'head', at: H([300, 250]), size: [Math.round(140 * hs * hw), Math.round(40 * hs)] },
+      aura: { part: null, at: [300, Math.round(joints.neck[1] + 0.27 * (joints.hip[1] - joints.neck[1]))] },
+      ...(raw.sockets ?? {}),
+    };
+  }
+  return sk;
 }
+
+/**
+ * Head space: the shared head and face frames are drawn around neck (300, 270) at Brody's size.
+ * This maps them onto a skeleton's neck with its head scale (and extra width). Line widths are
+ * compensated so outlines stay at the style's 6 / 3.5 units on any head size.
+ */
+export function headSpace(sk) {
+  const n = sk.joints.neck;
+  const hs = sk.head?.scale ?? 1, hw = sk.head?.wide ?? 1;
+  const sx = hs * hw, sy = hs;
+  const k = 1 / Math.sqrt(sx * sy);
+  const fixStroke = (body) => (Math.abs(k - 1) < 0.02 ? body : body.replace(/stroke-width="([\d.]+)"/g, (_, w) => `stroke-width="${(Number(w) * k).toFixed(2)}"`));
+  return {
+    sx, sy,
+    pt: ([x, y]) => [r1(n[0] + (x - 300) * sx), r1(n[1] + (y - 270) * sy)],
+    box: ([x, y, w, h]) => [Math.floor(n[0] + (x - 300) * sx), Math.floor(n[1] + (y - 270) * sy), Math.ceil(w * sx) + 1, Math.ceil(h * sy) + 1],
+    g: (body) => `<g transform="translate(${n[0]} ${n[1]}) scale(${r3(sx)} ${r3(sy)}) translate(-300 -270)">${fixStroke(body)}</g>`,
+  };
+}
+const r1 = (v) => Math.round(v * 10) / 10;
 
 const ang = ([x, y]) => Math.atan2(y, x);
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];

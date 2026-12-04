@@ -12,7 +12,7 @@ import { Application, Container, Graphics, RenderTexture, Sprite, Text } from 'p
 import { loadBundle } from '../../src/render/AssetLoader';
 import { Rig } from '../../src/render/rig/Rig';
 import { Animator, type Clip } from '../../src/render/rig/Animator';
-import { clipsFor } from '../../src/render/clips/moves';
+import * as moves from '../../src/render/clips/moves';
 import { OPPONENTS } from '../../src/data/opponents';
 import type { OpponentId } from '../../src/data/types';
 import { NAMES } from '../../src/config/names';
@@ -76,8 +76,9 @@ function extremeClip(c: Clip | undefined, label: string): Cell | null {
   return best;
 }
 
-function cellsFor(id: OpponentId): Cell[] {
-  const clips = clipsFor(id);
+function cellsFor(id: OpponentId, m: Awaited<ReturnType<typeof loadBundle>>): Cell[] {
+  // works on builds before restOf existed too (for before/after diffs)
+  const clips = 'restOf' in moves ? moves.clipsFor(id, (moves as any).restOf(m.characters[id])) : moves.clipsFor(id);
   const cols = q.get('cols')?.split(',') ?? ['rest', 'hot', 'moves', 'glance', 'hit', 'flex'];
   const out: Cell[] = [];
   for (const col of cols) {
@@ -127,7 +128,7 @@ async function main() {
   await app.init({ width: 100, height: 100, background: '#efe8dc', antialias: true, resolution: 1, preference: 'webgl' });
   const rowsH = ids.length * (CELL_H + 30);
   const m = await loadBundle({ characters: ids, venue: 'gym' });
-  const rows = ids.map((id) => ({ id, cells: cellsFor(id) }));
+  const rows = ids.map((id) => ({ id, cells: cellsFor(id, m) }));
   const maxCols = Math.max(...rows.map((r) => r.cells.length));
   app.renderer.resize(130 + maxCols * CELL_W, rowsH + 10);
   document.getElementById('stage')!.appendChild(app.canvas);

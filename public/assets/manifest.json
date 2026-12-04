@@ -1135,6 +1135,40 @@
         600
       ],
       "scale": 1,
+      "sockets": {
+        "fistL": {
+          "part": "forearmL",
+          "x": 36.099999999999994,
+          "y": 115.90000000000009
+        },
+        "fistR": {
+          "part": "forearmR",
+          "x": -36.099999999999994,
+          "y": 115.90000000000009
+        },
+        "bubble": {
+          "part": "head",
+          "x": 0,
+          "y": -205
+        },
+        "callout": {
+          "part": "head",
+          "x": 0,
+          "y": 80
+        },
+        "drip": {
+          "part": "head",
+          "x": 0,
+          "y": -20,
+          "w": 140,
+          "h": 40
+        },
+        "aura": {
+          "part": null,
+          "x": 0,
+          "y": -240
+        }
+      },
       "parts": {
         "legs": {
           "parent": null,
@@ -1615,6 +1649,40 @@
         600
       ],
       "scale": 1,
+      "sockets": {
+        "fistL": {
+          "part": "forearmL",
+          "x": 39.900000000000006,
+          "y": 128.0999999999999
+        },
+        "fistR": {
+          "part": "forearmR",
+          "x": -39.900000000000006,
+          "y": 128.0999999999999
+        },
+        "bubble": {
+          "part": "head",
+          "x": 0,
+          "y": -205
+        },
+        "callout": {
+          "part": "head",
+          "x": 0,
+          "y": 80
+        },
+        "drip": {
+          "part": "head",
+          "x": 0,
+          "y": -20,
+          "w": 140,
+          "h": 40
+        },
+        "aura": {
+          "part": null,
+          "x": 0,
+          "y": -240
+        }
+      },
       "parts": {
         "legs": {
           "parent": null,
@@ -2056,6 +2124,41 @@
         600
       ],
       "scale": 1,
+      "tScale": 1.25,
+      "sockets": {
+        "fistL": {
+          "part": "forearmL",
+          "x": 0,
+          "y": 156
+        },
+        "fistR": {
+          "part": "forearmR",
+          "x": 0,
+          "y": 156
+        },
+        "bubble": {
+          "part": "head",
+          "x": 0,
+          "y": -205
+        },
+        "callout": {
+          "part": "head",
+          "x": 0,
+          "y": 80
+        },
+        "drip": {
+          "part": "head",
+          "x": 0,
+          "y": -20,
+          "w": 157,
+          "h": 40
+        },
+        "aura": {
+          "part": null,
+          "x": 0,
+          "y": -201
+        }
+      },
       "parts": {
         "legs": {
           "parent": null,
@@ -2067,11 +2170,11 @@
           "frames": {
             "default": {
               "src": "characters/kumoyama/legs.svg",
-              "w": 438,
-              "h": 248,
+              "w": 560,
+              "h": 237,
               "anchor": [
                 0.5,
-                0.065
+                0.034
               ]
             }
           }
@@ -2086,11 +2189,11 @@
           "frames": {
             "default": {
               "src": "characters/kumoyama/torso.svg",
-              "w": 529,
-              "h": 482,
+              "w": 624,
+              "h": 414,
               "anchor": [
-                0.501,
-                0.83
+                0.5,
+                0.826
               ]
             }
           }
@@ -2106,20 +2209,20 @@
           "frames": {
             "light": {
               "src": "characters/kumoyama/sweatBody_light.svg",
-              "w": 524,
-              "h": 432,
+              "w": 473,
+              "h": 236,
               "anchor": [
-                0.5,
-                0.847
+                0.499,
+                1.233
               ]
             },
             "heavy": {
               "src": "characters/kumoyama/sweatBody_heavy.svg",
-              "w": 524,
-              "h": 432,
+              "w": 473,
+              "h": 236,
               "anchor": [
-                0.5,
-                0.847
+                0.499,
+                1.233
               ]
             }
           }
@@ -2127,18 +2230,19 @@
         "upperArmL": {
           "parent": "torso",
           "pivot": [
-            123.92000000000002,
-            302
+            68,
+            384
           ],
           "z": 4,
+          "rest": -0.02,
           "frames": {
             "default": {
               "src": "characters/kumoyama/upperArmL.svg",
-              "w": 172,
-              "h": 275,
+              "w": 162,
+              "h": 324,
               "anchor": [
-                0.651,
-                0.178
+                0.5,
+                0.25
               ]
             }
           }
@@ -2146,18 +2250,19 @@
         "forearmL": {
           "parent": "upperArmL",
           "pivot": [
-            63.920000000000016,
-            482
+            68,
+            556
           ],
           "z": 5,
+          "rest": -0.632,
           "frames": {
             "default": {
               "src": "characters/kumoyama/forearmL.svg",
-              "w": 185,
-              "h": 257,
+              "w": 108,
+              "h": 258,
               "anchor": [
-                0.281,
-                0.179
+                0.5,
+                0.209
               ]
             }
           }
@@ -2165,18 +2270,19 @@
         "upperArmR": {
           "parent": "torso",
           "pivot": [
-            476.08,
-            302
+            532,
+            384
           ],
           "z": 4,
+          "rest": 0.02,
           "frames": {
             "default": {
               "src": "characters/kumoyama/upperArmR.svg",
-              "w": 172,
-              "h": 275,
+              "w": 162,
+              "h": 324,
               "anchor": [
-                0.349,
-                0.178
+                0.5,
+                0.25
               ]
             }
           }
@@ -2184,18 +2290,19 @@
         "forearmR": {
           "parent": "upperArmR",
           "pivot": [
-            536.0799999999999,
-            482
+            532,
+            556
           ],
           "z": 5,
+          "rest": 0.632,
           "frames": {
             "default": {
               "src": "characters/kumoyama/forearmR.svg",
-              "w": 185,
-              "h": 257,
+              "w": 108,
+              "h": 258,
               "anchor": [
-                0.719,
-                0.179
+                0.5,
+                0.209
               ]
             }
           }
@@ -2204,17 +2311,17 @@
           "parent": "torso",
           "pivot": [
             300,
-            270
+            324
           ],
           "z": 7,
           "frames": {
             "default": {
               "src": "characters/kumoyama/head.svg",
-              "w": 349,
-              "h": 352,
+              "w": 338,
+              "h": 341,
               "anchor": [
-                0.501,
-                0.813
+                0.5,
+                0.821
               ]
             }
           }
@@ -2223,18 +2330,18 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            324
           ],
           "z": 8,
           "alpha": 0,
           "frames": {
             "default": {
               "src": "characters/kumoyama/flush.svg",
-              "w": 232,
-              "h": 244,
+              "w": 234,
+              "h": 177,
               "anchor": [
                 0.5,
-                0.902
+                0.847
               ]
             }
           }
@@ -2243,71 +2350,71 @@
           "parent": "head",
           "pivot": [
             300,
-            176
+            230
           ],
           "z": 9,
           "frames": {
             "open": {
               "src": "characters/kumoyama/eyes_open.svg",
-              "w": 156,
-              "h": 56,
+              "w": 176,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "side": {
               "src": "characters/kumoyama/eyes_side.svg",
-              "w": 156,
-              "h": 56,
+              "w": 176,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "down": {
               "src": "characters/kumoyama/eyes_down.svg",
-              "w": 156,
-              "h": 56,
+              "w": 176,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "closed": {
               "src": "characters/kumoyama/eyes_closed.svg",
-              "w": 156,
-              "h": 56,
+              "w": 176,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "calm": {
               "src": "characters/kumoyama/eyes_calm.svg",
-              "w": 156,
-              "h": 56,
+              "w": 176,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "squint": {
               "src": "characters/kumoyama/eyes_squint.svg",
-              "w": 156,
-              "h": 56,
+              "w": 176,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "wide": {
               "src": "characters/kumoyama/eyes_wide.svg",
-              "w": 156,
-              "h": 56,
+              "w": 176,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             }
           }
@@ -2316,44 +2423,44 @@
           "parent": "head",
           "pivot": [
             300,
-            146
+            200
           ],
           "z": 10,
           "frames": {
             "neutral": {
               "src": "characters/kumoyama/brows_neutral.svg",
-              "w": 152,
-              "h": 40,
+              "w": 172,
+              "h": 45,
               "anchor": [
                 0.5,
-                0.55
+                0.578
               ]
             },
             "angry": {
               "src": "characters/kumoyama/brows_angry.svg",
-              "w": 152,
-              "h": 40,
+              "w": 172,
+              "h": 45,
               "anchor": [
                 0.5,
-                0.55
+                0.578
               ]
             },
             "worried": {
               "src": "characters/kumoyama/brows_worried.svg",
-              "w": 152,
-              "h": 40,
+              "w": 172,
+              "h": 45,
               "anchor": [
                 0.5,
-                0.55
+                0.578
               ]
             },
             "raised": {
               "src": "characters/kumoyama/brows_raised.svg",
-              "w": 152,
-              "h": 40,
+              "w": 172,
+              "h": 45,
               "anchor": [
                 0.5,
-                0.55
+                0.578
               ]
             }
           }
@@ -2362,80 +2469,80 @@
           "parent": "head",
           "pivot": [
             300,
-            236
+            290
           ],
           "z": 10,
           "frames": {
             "smirk": {
               "src": "characters/kumoyama/mouth_smirk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 122,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "talk": {
               "src": "characters/kumoyama/mouth_talk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 122,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "grunt": {
               "src": "characters/kumoyama/mouth_grunt.svg",
-              "w": 108,
-              "h": 56,
+              "w": 122,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "o": {
               "src": "characters/kumoyama/mouth_o.svg",
-              "w": 108,
-              "h": 56,
+              "w": 122,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "hum": {
               "src": "characters/kumoyama/mouth_hum.svg",
-              "w": 108,
-              "h": 56,
+              "w": 122,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "flat": {
               "src": "characters/kumoyama/mouth_flat.svg",
-              "w": 108,
-              "h": 56,
+              "w": 122,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "grin": {
               "src": "characters/kumoyama/mouth_grin.svg",
-              "w": 108,
-              "h": 56,
+              "w": 122,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             },
             "blow": {
               "src": "characters/kumoyama/mouth_blow.svg",
-              "w": 108,
-              "h": 56,
+              "w": 122,
+              "h": 57,
               "anchor": [
                 0.5,
-                0.5
+                0.491
               ]
             }
           }
@@ -2444,27 +2551,27 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            324
           ],
           "z": 12,
           "alpha": 0,
           "frames": {
             "light": {
               "src": "characters/kumoyama/sweatHead_light.svg",
-              "w": 232,
-              "h": 244,
+              "w": 261,
+              "h": 183,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.842
               ]
             },
             "heavy": {
               "src": "characters/kumoyama/sweatHead_heavy.svg",
-              "w": 232,
-              "h": 244,
+              "w": 261,
+              "h": 183,
               "anchor": [
-                0.5,
-                0.902
+                0.498,
+                0.842
               ]
             }
           }
@@ -2477,6 +2584,40 @@
         600
       ],
       "scale": 1,
+      "sockets": {
+        "fistL": {
+          "part": "forearmL",
+          "x": 39.900000000000006,
+          "y": 128.0999999999999
+        },
+        "fistR": {
+          "part": "forearmR",
+          "x": -39.900000000000006,
+          "y": 128.0999999999999
+        },
+        "bubble": {
+          "part": "head",
+          "x": 0,
+          "y": -205
+        },
+        "callout": {
+          "part": "head",
+          "x": 0,
+          "y": 80
+        },
+        "drip": {
+          "part": "head",
+          "x": 0,
+          "y": -20,
+          "w": 140,
+          "h": 40
+        },
+        "aura": {
+          "part": null,
+          "x": 0,
+          "y": -240
+        }
+      },
       "parts": {
         "legs": {
           "parent": null,
@@ -2977,6 +3118,40 @@
         600
       ],
       "scale": 1,
+      "sockets": {
+        "fistL": {
+          "part": "forearmL",
+          "x": 38,
+          "y": 122
+        },
+        "fistR": {
+          "part": "forearmR",
+          "x": -38,
+          "y": 122
+        },
+        "bubble": {
+          "part": "head",
+          "x": 0,
+          "y": -205
+        },
+        "callout": {
+          "part": "head",
+          "x": 0,
+          "y": 80
+        },
+        "drip": {
+          "part": "head",
+          "x": 0,
+          "y": -20,
+          "w": 140,
+          "h": 40
+        },
+        "aura": {
+          "part": null,
+          "x": 0,
+          "y": -240
+        }
+      },
       "parts": {
         "legs": {
           "parent": null,
@@ -3437,8 +3612,62 @@
         300,
         600
       ],
-      "scale": 0.86,
+      "scale": 1,
+      "tScale": 0.55,
+      "sockets": {
+        "fistL": {
+          "part": "forearmL",
+          "x": 0,
+          "y": 62
+        },
+        "fistR": {
+          "part": "forearmR",
+          "x": 0,
+          "y": 62
+        },
+        "bubble": {
+          "part": "head",
+          "x": 0,
+          "y": -147.6
+        },
+        "callout": {
+          "part": "head",
+          "x": 0,
+          "y": 57.6
+        },
+        "drip": {
+          "part": "head",
+          "x": 0,
+          "y": -14.4,
+          "w": 105,
+          "h": 29
+        },
+        "aura": {
+          "part": null,
+          "x": 0,
+          "y": -108
+        }
+      },
       "parts": {
+        "chair": {
+          "parent": null,
+          "pivot": [
+            300,
+            600
+          ],
+          "z": -1,
+          "frames": {
+            "default": {
+              "src": "characters/estelle/chair.svg",
+              "w": 280,
+              "h": 428,
+              "anchor": [
+                0.5,
+                0.472
+              ]
+            }
+          }
+        },
         "legs": {
           "parent": null,
           "pivot": [
@@ -3449,11 +3678,11 @@
           "frames": {
             "default": {
               "src": "characters/estelle/legs.svg",
-              "w": 252,
-              "h": 248,
+              "w": 224,
+              "h": 150,
               "anchor": [
                 0.5,
-                0.065
+                0.053
               ]
             }
           }
@@ -3468,11 +3697,11 @@
           "frames": {
             "default": {
               "src": "characters/estelle/torso.svg",
-              "w": 304,
-              "h": 482,
+              "w": 262,
+              "h": 286,
               "anchor": [
                 0.5,
-                0.83
+                0.748
               ]
             }
           }
@@ -3488,20 +3717,20 @@
           "frames": {
             "light": {
               "src": "characters/estelle/sweatBody_light.svg",
-              "w": 300,
-              "h": 432,
+              "w": 178,
+              "h": 120,
               "anchor": [
                 0.5,
-                0.847
+                1.117
               ]
             },
             "heavy": {
               "src": "characters/estelle/sweatBody_heavy.svg",
-              "w": 300,
-              "h": 432,
+              "w": 178,
+              "h": 120,
               "anchor": [
                 0.5,
-                0.847
+                1.117
               ]
             }
           }
@@ -3509,18 +3738,19 @@
         "upperArmL": {
           "parent": "torso",
           "pivot": [
-            200.8,
-            302
+            224,
+            494
           ],
           "z": 4,
+          "rest": -0.132,
           "frames": {
             "default": {
               "src": "characters/estelle/upperArmL.svg",
-              "w": 117,
-              "h": 185,
+              "w": 62,
+              "h": 127,
               "anchor": [
-                0.648,
-                0.184
+                0.5,
+                0.244
               ]
             }
           }
@@ -3528,18 +3758,19 @@
         "forearmL": {
           "parent": "upperArmL",
           "pivot": [
-            161.44,
-            420.08
+            224,
+            562
           ],
           "z": 5,
+          "rest": -0.637,
           "frames": {
             "default": {
               "src": "characters/estelle/forearmL.svg",
-              "w": 126,
-              "h": 173,
+              "w": 46,
+              "h": 107,
               "anchor": [
-                0.289,
-                0.191
+                0.5,
+                0.206
               ]
             }
           }
@@ -3547,18 +3778,19 @@
         "upperArmR": {
           "parent": "torso",
           "pivot": [
-            399.2,
-            302
+            376,
+            494
           ],
           "z": 4,
+          "rest": 0.132,
           "frames": {
             "default": {
               "src": "characters/estelle/upperArmR.svg",
-              "w": 117,
-              "h": 185,
+              "w": 62,
+              "h": 127,
               "anchor": [
-                0.352,
-                0.184
+                0.5,
+                0.244
               ]
             }
           }
@@ -3566,18 +3798,19 @@
         "forearmR": {
           "parent": "upperArmR",
           "pivot": [
-            438.56,
-            420.08
+            376,
+            562
           ],
           "z": 5,
+          "rest": 0.637,
           "frames": {
             "default": {
               "src": "characters/estelle/forearmR.svg",
-              "w": 126,
-              "h": 173,
+              "w": 46,
+              "h": 107,
               "anchor": [
-                0.711,
-                0.191
+                0.5,
+                0.206
               ]
             }
           }
@@ -3586,17 +3819,17 @@
           "parent": "torso",
           "pivot": [
             300,
-            270
+            452
           ],
           "z": 7,
           "frames": {
             "default": {
               "src": "characters/estelle/head.svg",
-              "w": 324,
-              "h": 352,
+              "w": 226,
+              "h": 246,
               "anchor": [
                 0.5,
-                0.813
+                0.821
               ]
             }
           }
@@ -3605,18 +3838,18 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            452
           ],
           "z": 8,
           "alpha": 0,
           "frames": {
             "default": {
               "src": "characters/estelle/flush.svg",
-              "w": 232,
-              "h": 244,
+              "w": 157,
+              "h": 128,
               "anchor": [
-                0.5,
-                0.902
+                0.497,
+                0.844
               ]
             }
           }
@@ -3625,71 +3858,71 @@
           "parent": "head",
           "pivot": [
             300,
-            176
+            384.3
           ],
           "z": 9,
           "frames": {
             "open": {
               "src": "characters/estelle/eyes_open.svg",
-              "w": 156,
-              "h": 56,
+              "w": 118,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.483
               ]
             },
             "side": {
               "src": "characters/estelle/eyes_side.svg",
-              "w": 156,
-              "h": 56,
+              "w": 118,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.483
               ]
             },
             "down": {
               "src": "characters/estelle/eyes_down.svg",
-              "w": 156,
-              "h": 56,
+              "w": 118,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.483
               ]
             },
             "closed": {
               "src": "characters/estelle/eyes_closed.svg",
-              "w": 156,
-              "h": 56,
+              "w": 118,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.483
               ]
             },
             "calm": {
               "src": "characters/estelle/eyes_calm.svg",
-              "w": 156,
-              "h": 56,
+              "w": 118,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.483
               ]
             },
             "squint": {
               "src": "characters/estelle/eyes_squint.svg",
-              "w": 156,
-              "h": 56,
+              "w": 118,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.483
               ]
             },
             "wide": {
               "src": "characters/estelle/eyes_wide.svg",
-              "w": 156,
-              "h": 56,
+              "w": 118,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.483
               ]
             }
           }
@@ -3698,44 +3931,44 @@
           "parent": "head",
           "pivot": [
             300,
-            146
+            362.7
           ],
           "z": 10,
           "frames": {
             "neutral": {
               "src": "characters/estelle/brows_neutral.svg",
-              "w": 152,
-              "h": 40,
+              "w": 115,
+              "h": 33,
               "anchor": [
-                0.5,
-                0.55
+                0.496,
+                0.567
               ]
             },
             "angry": {
               "src": "characters/estelle/brows_angry.svg",
-              "w": 152,
-              "h": 40,
+              "w": 115,
+              "h": 33,
               "anchor": [
-                0.5,
-                0.55
+                0.496,
+                0.567
               ]
             },
             "worried": {
               "src": "characters/estelle/brows_worried.svg",
-              "w": 152,
-              "h": 40,
+              "w": 115,
+              "h": 33,
               "anchor": [
-                0.5,
-                0.55
+                0.496,
+                0.567
               ]
             },
             "raised": {
               "src": "characters/estelle/brows_raised.svg",
-              "w": 152,
-              "h": 40,
+              "w": 115,
+              "h": 33,
               "anchor": [
-                0.5,
-                0.55
+                0.496,
+                0.567
               ]
             }
           }
@@ -3744,80 +3977,80 @@
           "parent": "head",
           "pivot": [
             300,
-            236
+            427.5
           ],
           "z": 10,
           "frames": {
             "smirk": {
               "src": "characters/estelle/mouth_smirk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 82,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.488
               ]
             },
             "talk": {
               "src": "characters/estelle/mouth_talk.svg",
-              "w": 108,
-              "h": 56,
+              "w": 82,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.488
               ]
             },
             "grunt": {
               "src": "characters/estelle/mouth_grunt.svg",
-              "w": 108,
-              "h": 56,
+              "w": 82,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.488
               ]
             },
             "o": {
               "src": "characters/estelle/mouth_o.svg",
-              "w": 108,
-              "h": 56,
+              "w": 82,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.488
               ]
             },
             "hum": {
               "src": "characters/estelle/mouth_hum.svg",
-              "w": 108,
-              "h": 56,
+              "w": 82,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.488
               ]
             },
             "flat": {
               "src": "characters/estelle/mouth_flat.svg",
-              "w": 108,
-              "h": 56,
+              "w": 82,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.488
               ]
             },
             "grin": {
               "src": "characters/estelle/mouth_grin.svg",
-              "w": 108,
-              "h": 56,
+              "w": 82,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.488
               ]
             },
             "blow": {
               "src": "characters/estelle/mouth_blow.svg",
-              "w": 108,
-              "h": 56,
+              "w": 82,
+              "h": 42,
               "anchor": [
                 0.5,
-                0.5
+                0.488
               ]
             }
           }
@@ -3826,27 +4059,27 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            452
           ],
           "z": 12,
           "alpha": 0,
           "frames": {
             "light": {
               "src": "characters/estelle/sweatHead_light.svg",
-              "w": 232,
-              "h": 244,
+              "w": 175,
+              "h": 133,
               "anchor": [
-                0.5,
-                0.902
+                0.497,
+                0.835
               ]
             },
             "heavy": {
               "src": "characters/estelle/sweatHead_heavy.svg",
-              "w": 232,
-              "h": 244,
+              "w": 175,
+              "h": 133,
               "anchor": [
-                0.5,
-                0.902
+                0.497,
+                0.835
               ]
             }
           }
@@ -3855,17 +4088,17 @@
           "parent": "head",
           "pivot": [
             300,
-            270
+            452
           ],
           "z": 11,
           "frames": {
             "default": {
               "src": "characters/estelle/overFace.svg",
-              "w": 210,
-              "h": 110,
+              "w": 159,
+              "h": 81,
               "anchor": [
-                0.495,
-                1.182
+                0.491,
+                1.16
               ]
             }
           }
@@ -3873,19 +4106,19 @@
         "cup": {
           "parent": "forearmR",
           "pivot": [
-            438.56,
-            420.08
+            376,
+            562
           ],
           "z": 6,
           "hidden": true,
           "frames": {
             "default": {
               "src": "characters/estelle/cup.svg",
-              "w": 62,
-              "h": 70,
+              "w": 50,
+              "h": 56,
               "anchor": [
-                1.009,
-                -0.87
+                0.5,
+                -0.554
               ]
             }
           }
@@ -3898,6 +4131,40 @@
         600
       ],
       "scale": 1.04,
+      "sockets": {
+        "fistL": {
+          "part": "forearmL",
+          "x": 38,
+          "y": 122
+        },
+        "fistR": {
+          "part": "forearmR",
+          "x": -38,
+          "y": 122
+        },
+        "bubble": {
+          "part": "head",
+          "x": 0,
+          "y": -205
+        },
+        "callout": {
+          "part": "head",
+          "x": 0,
+          "y": 80
+        },
+        "drip": {
+          "part": "head",
+          "x": 0,
+          "y": -20,
+          "w": 140,
+          "h": 40
+        },
+        "aura": {
+          "part": null,
+          "x": 0,
+          "y": -240
+        }
+      },
       "parts": {
         "legs": {
           "parent": null,
@@ -5397,21 +5664,6 @@
           ],
           "layer": "back",
           "z": 1
-        },
-        "chair": {
-          "src": "venues/schvitz/chair.svg",
-          "w": 260,
-          "h": 334,
-          "anchor": [
-            0,
-            0
-          ],
-          "pos": [
-            170,
-            396
-          ],
-          "layer": "back",
-          "z": 2
         },
         "benchUpper": {
           "src": "venues/schvitz/benchUpper.svg",

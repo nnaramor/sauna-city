@@ -1,5 +1,6 @@
 import { INK, STROKE, THIN } from './lib.mjs';
 import { humanoid } from './humanoid.mjs';
+import { body } from './body.mjs';
 import { planks, floor, benchUpper, benchLower, stones, glow, woodBucket, thermo } from './venues.mjs';
 
 // Sage (hot-springs hippie) and Estelle (Lower East Side schvitz regular), plus their venues.
@@ -51,10 +52,11 @@ export function estelle(book) {
     const a = Math.PI * (1.05 + (i / 12) * 0.9);
     return `<circle cx="${(300 + Math.cos(a) * 96).toFixed(0)}" cy="${(150 + Math.sin(a) * 80).toFixed(0)}" r="${26 + (i % 3) * 4}" fill="${hair}" ${STROKE}/>`;
   }).join('');
-  humanoid(book, 'estelle', {
+  // Skeleton: skeletons/estelle.json. Tiny, in her plastic chair, feet dangling.
+  body(book, 'estelle', {
     skin: '#f3cdb2', skinSh: '#dcae92', skinHi: '#ffe6d6',
-    wide: 0.8, armScale: 0.82, headWide: 1.04, scale: 0.86,
     towel: '#ffd8e4', stripe: '#e0405a',
+    noHipTowel: true,
     hairColor: hair, browColor: '#b0aaa0',
     hair: curls + `<ellipse cx="300" cy="104" rx="88" ry="44" fill="${hair}"/>` + Array.from({ length: 8 }, (_, i) => `<path d="M${236 + i * 18} 96 q 8 -12 16 0" stroke="#c8c2b8" stroke-width="4" fill="none"/>`).join(''),
     // enormous glasses + earrings
@@ -63,7 +65,25 @@ export function estelle(book) {
       body: `<circle cx="262" cy="178" r="34" fill="#cfe8ff" fill-opacity="0.3" stroke="#b0306a" stroke-width="7"/><circle cx="338" cy="178" r="34" fill="#cfe8ff" fill-opacity="0.3" stroke="#b0306a" stroke-width="7"/><path d="M296 176 L 304 176" stroke="#b0306a" stroke-width="6"/><circle cx="206" cy="232" r="9" fill="#ffd23a" ${THIN}/><circle cx="394" cy="232" r="9" fill="#ffd23a" ${THIN}/>`,
     },
     // a towel wrap up to the armpits
-    torsoExtra: `<path d="M196 340 C 250 326, 350 326, 404 340 L 408 600 C 350 612, 250 612, 192 600 Z" fill="#ffd8e4" ${STROKE}/><path d="M198 360 C 250 346, 350 346, 402 360 L 402 376 C 350 362, 250 362, 198 376 Z" fill="#e0405a"/><path d="M380 340 C 390 420, 392 520, 388 604" ${THIN} fill="none" opacity="0.5"/>`,
+    torsoExtra: (g) => {
+      const t = g.top + 40, b = g.hip[1] + 14, w0 = g.hwAt(t) + 8, w1 = g.hwAt(b) + 12;
+      return `<path d="M${g.CX - w0} ${t} C ${g.CX - w0 * 0.4} ${t - 10}, ${g.CX + w0 * 0.4} ${t - 10}, ${g.CX + w0} ${t} L ${g.CX + w1} ${b} C ${g.CX + w1 * 0.4} ${b + 10}, ${g.CX - w1 * 0.4} ${b + 10}, ${g.CX - w1} ${b} Z" fill="#ffd8e4" ${STROKE}/>` +
+        `<path d="M${g.CX - w0 - 1} ${t + 12} C ${g.CX - w0 * 0.4} ${t + 2}, ${g.CX + w0 * 0.4} ${t + 2}, ${g.CX + w0 + 1} ${t + 12} L ${g.CX + w0 + 2} ${t + 24} C ${g.CX + w0 * 0.4} ${t + 14}, ${g.CX - w0 * 0.4} ${t + 14}, ${g.CX - w0 - 2} ${t + 24} Z" fill="#e0405a"/>` +
+        `<path d="M${g.CX + w0 * 0.6} ${t + 4} C ${g.CX + w0 * 0.7} ${t + 40}, ${g.CX + w1 * 0.7} ${b - 30}, ${g.CX + w1 * 0.66} ${b + 4}" ${THIN} fill="none" opacity="0.5"/>`;
+    },
+    // the plastic chair she's sat in since 1974, behind her; its legs reach the bench, hers don't
+    chair: (g) => {
+      const seat = g.hip[1] + 8, floor = 812;
+      const body = `
+<path d="M196 ${seat} L 196 432 C 196 404, 404 404, 404 432 L 404 ${seat} Z" fill="#f4f4f0" ${STROKE}/>
+<path d="M216 446 L 384 446 M216 486 L 384 486 M216 526 L 384 526 M216 566 L 384 566" stroke="#c8c8c0" stroke-width="6" stroke-linecap="round"/>
+<path d="M214 ${seat + 20} L 206 ${floor} M386 ${seat + 20} L 394 ${floor}" stroke="#d8d8d0" stroke-width="14" stroke-linecap="round"/>
+<path d="M192 ${seat + 18} L 172 ${floor} M408 ${seat + 18} L 428 ${floor}" stroke="#f4f4f0" stroke-width="18" stroke-linecap="round"/>
+<path d="M192 ${seat + 18} L 172 ${floor} M408 ${seat + 18} L 428 ${floor}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+<rect x="180" y="${seat - 8}" width="240" height="30" rx="10" fill="#f4f4f0" ${STROKE}/>
+<path d="M192 ${seat + 4} L 408 ${seat + 4}" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.9"/>`;
+      return { box: [160, 398, 280, floor - 398 + 14], body };
+    },
     props: [
       // the plastic cup of tea she brought in, against all the rules
       { id: 'cup', hand: 'R', z: 6, box: [-30, -40, 60, 70], body: `<path d="M-22 -30 L 22 -30 L 16 26 L -16 26 Z" fill="#f4f4f4" ${STROKE}/><rect x="-20" y="-24" width="40" height="10" fill="#c46a2a" opacity="0.8"/>` },
@@ -111,7 +131,6 @@ export function schvitz(book) {
   const cracks = `<path d="M120 300 L 150 340 L 140 380 L 176 430 M150 340 L 190 352 M520 220 L 500 280 L 530 320 L 512 380 M640 560 L 610 600 L 630 650" stroke="#6b675e" stroke-width="3" fill="none"/>`;
   const bg = `<rect x="-100" y="-160" width="920" height="1720" fill="#eceae2"/>${tiles}${cracks}${floor('#7a7468', '#857f72', '#5a554c')}`;
   // the plastic chair she's sat in since 1974, on the top bench
-  const chair = `<path d="M200 560 L 200 420 C 200 400, 400 400, 400 420 L 400 560 Z" fill="#f4f4f0" ${STROKE}/><path d="M220 440 L 380 440 M220 480 L 380 480 M220 520 L 380 520" stroke="#c8c8c0" stroke-width="5"/><path d="M180 720 L 200 560 L 400 560 L 420 720" fill="none" stroke="#f4f4f0" stroke-width="16"/><path d="M180 720 L 200 560 L 400 560 L 420 720" fill="none" ${STROKE}/><rect x="186" y="556" width="228" height="24" rx="8" fill="#f4f4f0" ${STROKE}/>`;
   const sign = `<rect x="470" y="250" width="220" height="110" rx="6" fill="#fff8e0" ${STROKE}/><text x="580" y="290" font-family="Arial" font-weight="900" font-size="22" text-anchor="middle" fill="#c4271f">NO SPITTING</text><text x="580" y="318" font-family="Arial" font-weight="700" font-size="16" text-anchor="middle" fill="#2b1a14">NO CARD PLAYING</text><text x="580" y="342" font-family="Arial" font-size="14" text-anchor="middle" fill="#6b675e">— Mgmt, 1974</text>`;
   const radiator = `<rect x="20" y="560" width="150" height="120" rx="6" fill="#c8b89a" ${STROKE}/>${Array.from({ length: 7 }, (_, i) => `<rect x="${30 + i * 20}" y="570" width="12" height="100" rx="5" fill="#b0a080" ${THIN}/>`).join('')}`;
   // the radiator-hot rock oven: a brick box heaped with stones
@@ -121,7 +140,6 @@ export function schvitz(book) {
     { id: 'sign', box: [464, 244, 232, 122], body: sign, layer: 'back', z: 1 },
     { id: 'radiator', box: [14, 554, 162, 132], body: radiator, layer: 'back', z: 1 },
     { id: 'thermo', box: [20, 280, 170, 100], body: thermo('100°C'), layer: 'back', z: 1 },
-    { id: 'chair', box: [170, 396, 260, 334], body: chair, layer: 'back', z: 2 },
     { id: 'benchUpper', box: [-106, 722, 932, 142], body: benchUpper('#a89a84', '#8a7c66', '#5a5040'), layer: 'back', z: 3 },
     { id: 'benchLower', box: [-106, 924, 932, 182], body: benchLower('#a89a84', '#8a7c66', '#5a5040'), layer: 'mid', z: 2 },
     { id: 'stoveGlow', box: [510, 950, 260, 100], body: glow('#ff5a1a'), layer: 'front', z: 0 },

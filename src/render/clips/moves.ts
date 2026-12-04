@@ -3,8 +3,10 @@ import type { OpponentId } from '../../data/types';
 import { BRODY_CLIPS } from './brody';
 
 /**
- * Clips for the Phase 4 cast. Every opponent shares Brody's rig (same part names and joints),
- * so clips are keyed by move id and reused across opponents. Arm rotation: positive swings the
+ * Clips for the cast. Every opponent has his own skeleton (tools/placeholder-art/skeletons) but the
+ * same part names, so clips are keyed by move id and reused across opponents: values are offsets
+ * from each body's rest pose, and x/y travel is scaled by his skeleton's tScale. Where a shared
+ * clip doesn't read on a body, ADAPT below re-aims or patches it for him. Arm rotation: positive swings the
  * screen-left arm outward/up; the screen-right arm mirrors with negative values.
  */
 function wiggle(from: number, to: number, step: number, a: number, base = 0, prop: 'rot' | 'y' | 'x' | 'sy' = 'rot'): Key[] {
@@ -332,6 +334,59 @@ const ROB: Record<string, Clip> = {
   glance: { dur: 700, tracks: { head: [{ t: 0 }, { t: 150, rot: -0.03, e: 'out' }, { t: 550, rot: -0.03 }, { t: 700, e: 'inOut' }] }, frames: { eyes: [[0, 'side'], [520, 'calm']], mouth: [[0, 'flat'], [520, 'smirk']] } },
 };
 
+// ---------------------------------------------------------- per-body adaptation
+const ARM_PARTS = ['upperArmL', 'forearmL', 'upperArmR', 'forearmR'];
+
+/**
+ * Re-aim a shared clip for a body whose arms don't hang at rest (Kumoyama's hands sit on his
+ * knees, Estelle's in her lap). Shared clips are written on Brody, whose arms hang at rest, so an
+ * arm key that sets a rotation is a pose ("arm out to the side"): subtract this body's rest so
+ * the arm ends up in that same pose. Arm keys with no rotation stay at this body's rest.
+ */
+export function armsFromHanging(c: Clip, rest: Record<string, number>): Clip {
+  const tracks: Clip['tracks'] = {};
+  for (const [id, keys] of Object.entries(c.tracks)) {
+    const r = ARM_PARTS.includes(id) ? (rest[id] ?? 0) : 0;
+    tracks[id] = r ? keys.map((k) => (k.rot === undefined ? k : { ...k, rot: k.rot - r })) : keys;
+  }
+  return { ...c, tracks };
+}
+
+/** Replace some parts' tracks in a clip; null drops a part's track (it stays at rest). */
+export function patch(c: Clip, tracks: Record<string, Key[] | null>): Clip {
+  const out: Clip['tracks'] = { ...c.tracks };
+  for (const [id, keys] of Object.entries(tracks)) {
+    if (keys) out[id] = keys;
+    else delete out[id];
+  }
+  return { ...c, tracks: out };
+}
+
+const noArms = { upperArmL: null, forearmL: null, upperArmR: null, forearmR: null };
+
+/**
+ * Per-body changes on top of the shared clips, given the body's rest rotations (from the
+ * manifest, i.e. from his skeleton). Only moves that don't read on his body are touched.
+ */
+const ADAPT: Partial<Record<OpponentId, (c: Record<string, Clip>, rest: Record<string, number>) => Record<string, Clip>>> = {
+  // Hands on his knees: arm poses are re-aimed from there; totonou keeps them there.
+  kumoyama: (c, rest) => {
+    const out: Record<string, Clip> = {};
+    for (const k of ['windup_tsuppari', 'swingL_tsuppari', 'swingR_tsuppari', 'recover_tsuppari', 'windup_stomp', 'strike_stomp', 'flex'])
+      out[k] = armsFromHanging(c[k], rest);
+    out.windup_totonou = patch(c.windup_totonou, noArms);
+    out.recover_totonou = patch(c.recover_totonou, noArms);
+    return out;
+  },
+  // Hands in her lap; her legs stay on the chair when she fidgets.
+  estelle: (c, rest) => {
+    const out: Record<string, Clip> = {};
+    for (const k of ['windup_chatter', 'strike_chatter', 'windup_joke', 'windup_oven', 'flex']) if (c[k]) out[k] = armsFromHanging(c[k], rest);
+    out.fidget = patch(c.fidget, { legs: null });
+    return out;
+  },
+};
+
 const OVERRIDES: Partial<Record<OpponentId, Record<string, Clip>>> = {
   devin: { glance: RING_CHECK },
   sage: SAGE,
@@ -342,7 +397,13 @@ const OVERRIDES: Partial<Record<OpponentId, Record<string, Clip>>> = {
 /** Moves whose clips are authored for aim L and mirrored for aim R. */
 export const MIRROR_ON_R = new Set(['curls', 'stomp']);
 
-export function clipsFor(id: OpponentId): Record<string, Clip> {
+/** Rest rotations by part, from a manifest character entry. */
+export function restOf(entry: { parts: Record<string, { rest?: number }> }): Record<string, number> {
+  return Object.fromEntries(Object.entries(entry.parts).filter(([, p]) => p.rest).map(([k, p]) => [k, p.rest!]));
+}
+
+export function clipsFor(id: OpponentId, rest: Record<string, number> = {}): Record<string, Clip> {
   if (id === 'brody') return BRODY_CLIPS;
-  return { ...BRODY_CLIPS, ...SHARED, ...(OVERRIDES[id] ?? {}) };
+  const base = { ...BRODY_CLIPS, ...SHARED, ...(OVERRIDES[id] ?? {}) };
+  return { ...base, ...(ADAPT[id]?.(base, rest) ?? {}) };
 }
