@@ -108,6 +108,7 @@ export function applyResult(opp: OpponentId, r: BoutResult, titleDefense: boolea
   if (r.outcome === 'win') {
     rec.wins++;
     if (titleDefense) p.defended = true;
+    if (!r.layDown) p.cleanWin = true;
     p.beaten = true;
     const i = ROSTER.indexOf(opp);
     const next = ROSTER[i + 1];

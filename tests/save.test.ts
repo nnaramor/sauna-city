@@ -3,7 +3,7 @@ import { migrate, newSave } from '../src/save/schema';
 import * as store from '../src/save/store';
 import type { BoutResult } from '../src/sim/score';
 
-const res = (outcome: BoutResult['outcome'], se: number, gameS = 600): BoutResult => ({ outcome, se, gameS, realS: 100, earlyExit: false, breakdown: [] });
+const res = (outcome: BoutResult['outcome'], se: number, gameS = 600): BoutResult => ({ outcome, se, gameS, realS: 100, earlyExit: false, layDown: false, breakdown: [] });
 
 describe('save schema', () => {
   it('round-trips a fresh save', () => {
@@ -33,6 +33,15 @@ describe('store actions', () => {
     expect(store.save.progress.devin.unlocked).toBe(true);
     expect(store.save.records.brody.wins).toBe(1);
     expect(store.save.records.brody.bestTimeGameS).toBe(600);
+  });
+  it('a win lying down leaves the flag plain until you win sitting up', () => {
+    store.applyResult('brody', { ...res('win', 50), layDown: true }, false);
+    expect(store.save.progress.brody.beaten).toBe(true);
+    expect(store.save.progress.brody.cleanWin).toBe(false);
+    store.applyResult('brody', res('win', 50), false);
+    expect(store.save.progress.brody.cleanWin).toBe(true);
+    store.applyResult('brody', { ...res('win', 50), layDown: true }, false);
+    expect(store.save.progress.brody.cleanWin).toBe(true);
   });
   it('buys items, tiers and slots', () => {
     store.save.se = 1000;
@@ -68,5 +77,10 @@ describe('world map save fields', () => {
     const s = migrate({ version: 1, progress: { brody: { beaten: true }, devin: { beaten: true }, sage: { beaten: true }, estelle: { beaten: true } } });
     expect(s.progress.ivan.unlocked).toBe(true);
     expect(s.progress.kumoyama.unlocked).toBe(false);
+  });
+  it('older saves count every win as sitting up', () => {
+    const s = migrate({ version: 1, progress: { brody: { beaten: true }, devin: { beaten: false } } });
+    expect(s.progress.brody.cleanWin).toBe(true);
+    expect(s.progress.devin.cleanWin).toBe(false);
   });
 });
