@@ -3,7 +3,7 @@ import { migrate, newSave } from '../src/save/schema';
 import * as store from '../src/save/store';
 import type { BoutResult } from '../src/sim/score';
 
-const res = (outcome: BoutResult['outcome'], se: number, gameS = 600): BoutResult => ({ outcome, se, gameS, realS: 100, earlyExit: false, breakdown: [] });
+const res = (outcome: BoutResult['outcome'], se: number, gameS = 600): BoutResult => ({ outcome, se, gameS, realS: 100, earlyExit: false, breakdown: [], heatBy: {} });
 
 describe('save schema', () => {
   it('round-trips a fresh save', () => {

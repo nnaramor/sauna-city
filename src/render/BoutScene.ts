@@ -21,6 +21,8 @@ import { ICONS } from '../ui/icons';
 import { save } from '../save/store';
 import { applyLook } from './look';
 
+/** One-time hints the coaching cards replace on Brody's first meeting. */
+const COACHED = new Set(['sweat', 'dodge', 'fungus', 'punish']);
 const W = 720;
 const H = 1560;
 const SAFE_H = 1280;
@@ -141,6 +143,12 @@ export class BoutScene {
   private liePlank = new Graphics();
   private pivotY0 = 0;
   private hintShown = new Set<string>();
+  /** Brody's first meeting: his Heat meter shows, and the first of each thing slows down with a coaching card. */
+  private coaching: boolean;
+  /** Sim speed (coaching slows it; 0 pauses). */
+  private slow = 1;
+  private lesson: { id: string; done: (e: SimEvent) => boolean; realS: number; maxS: number } | null = null;
+  private macrosNoted = false;
   private destroyed = false;
   private tick = () => this.update(this.app.ticker.deltaMS / 1000);
   private onResize = () => this.resize();
@@ -151,6 +159,7 @@ export class BoutScene {
     this.app = app;
     this.onEnd = onEnd;
     this.sim = new BoutSim(cfg);
+    this.coaching = cfg.opponent.id === 'brody' && cfg.difficulty === 0 && !save.progress.brody.beaten;
     const m = getManifest();
 
     // ---- venue
@@ -266,7 +275,7 @@ export class BoutScene {
       loyly: () => this.sim.send({ type: 'loyly' }),
       walkout: () => this.sim.send({ type: 'walkout' }),
       breath: (p) => this.sim.setBreath(p),
-    });
+    }, { oppMeter: this.coaching });
     overlay.append(this.tapRings.door, this.tapRings.sw);
     attachGestures(this.hud.gestureLayer, {
       swipeUp: () => {
@@ -403,12 +412,46 @@ export class BoutScene {
   }
 
   private once(id: string, text: string, s = 3.4) {
+    if (this.coaching && COACHED.has(id)) return; // the lesson card covers it
     if (this.hintShown.has(id)) return;
     const n = memGet('hint.' + id);
     if (n >= 2) return;
     this.hintShown.add(id);
     memSet('hint.' + id, n + 1);
     this.hud.hint(text, s);
+  }
+
+  /** Start a coaching lesson (once per save): slow the sim, show the card, wait for the action. */
+  private teach(id: string, text: string, o: Parameters<Hud['coach']>[1] & { slow?: number; done: (e: SimEvent) => boolean; maxS?: number }) {
+    if (!this.coaching || this.lesson || this.ended || memGet('coach.' + id) > 0) return;
+    memSet('coach.' + id, 1);
+    this.lesson = { id, done: o.done, realS: 0, maxS: o.maxS ?? 9 };
+    this.slow = o.slow ?? 0.15;
+    this.hud.coach(text, o);
+  }
+
+  private endLesson() {
+    if (!this.lesson) return;
+    this.lesson = null;
+    this.slow = 1;
+    this.hud.endCoach();
+  }
+
+  /** The opening pause: point at both meters, then let him start. */
+  private async teachMeters() {
+    if (!this.coaching || memGet('coach.meters') > 0) return false;
+    memSet('coach.meters', 1);
+    this.lesson = { id: 'meters', done: () => false, realS: 0, maxS: Infinity };
+    this.slow = 0;
+    this.hud.coach('This is <b>your Heat</b>. It climbs the whole time you sit. Hit 100% and you pass out.', { lit: 'heat', pause: true });
+    await this.hud.coachTap();
+    if (this.destroyed) return true;
+    this.hud.coach('This is <b>his Heat</b>. When his hits 100%, he walks out and you win. Just outlast him.', { lit: 'opp', pause: true });
+    await this.hud.coachTap();
+    if (this.destroyed) return true;
+    this.endLesson();
+    this.once('balance', settings.control === 'tilt' && tilt.hasData ? 'Tilt your phone to keep your head <b>centered</b>' : 'Drag the pad to keep your head <b>centered</b>', 4);
+    return true;
   }
 
   // ------------------------------------------------------------------ frame
@@ -424,21 +467,33 @@ export class BoutScene {
       if (this.introT <= 0.3) this.endEntrance(false);
       if (this.introT <= 0) {
         this.introZoom = 0;
-        this.once('balance', settings.control === 'tilt' && tilt.hasData ? 'Tilt your phone to keep your head <b>centered</b>' : 'Drag the pad to keep your head <b>centered</b>', 4);
+        if (this.coaching && memGet('coach.meters') === 0) void this.teachMeters();
+        else this.once('balance', settings.control === 'tilt' && tilt.hasData ? 'Tilt your phone to keep your head <b>centered</b>' : 'Drag the pad to keep your head <b>centered</b>', 4);
       }
     } else if (!this.ended) {
       const c = this.readControl(dt);
       sim.setControl(c.x, c.y);
-      for (const e of sim.update(dt)) this.handle(e);
+      for (const e of sim.update(dt * this.slow)) {
+        this.handle(e);
+        if (this.lesson?.done(e)) this.endLesson();
+      }
+      if (this.lesson && this.slow > 0 && (this.lesson.realS += dt) > this.lesson.maxS) this.endLesson();
+      if (sim.punishOpen && sim.cd.ladle <= 0 && sim.has('ladle'))
+        this.teach('punish', 'He’s distracted. <b>Tap LADLE</b>: steam on the stones hits him hardest when he’s open like this.', {
+          lit: 'ladle',
+          slow: 0.3,
+          done: (e) => e.type === 'ladle' || (e.type === 'moveEnd' && !this.sim.punishOpen),
+        });
       if (Math.hypot(sim.head.x, sim.head.y) > 0.72) this.once('offcenter', 'Off-center = you heat up <b>faster</b>. Straighten up!');
       if (sim.punishOpen && sim.cd.ladle <= 0 && sim.has('ladle')) this.once('punish', 'He’s open! Tap <b>LADLE</b> now', 2.5);
     } else {
       this.endT += dt;
     }
 
-    this.updateTweens(dt);
-    this.updateBrody(dt);
-    this.updatePlayer(dt);
+    const sdt = this.introT > 0 ? dt : dt * this.slow;
+    this.updateTweens(sdt);
+    this.updateBrody(sdt);
+    this.updatePlayer(sdt);
     this.updateHazards();
     this.updateTapRings();
     this.updateLizard(dt);
@@ -482,6 +537,8 @@ export class BoutScene {
       }
       case 'moveStrike': {
         const id = e.move.def.id;
+        if (id === 'snap')
+          this.teach('snap', 'Towel snap! <b>Swipe ← or →</b> to dodge it.', { ghost: 'side', done: (x) => x.type === 'moveResolved' && x.move.def.id === 'snap' });
         this.playBrodyAction('strike_' + id, e.move.aim, true);
         if (id === 'snap') this.launchSnap(e.move.aim, e.move.strikeMs);
         if (id === 'aux') {
@@ -559,9 +616,15 @@ export class BoutScene {
           this.once('fungus', 'Foot fungus creeping in! Tap <b>FEET</b> when it reaches you', 3.5);
         }
         break;
-      case 'hazardWindow':
-        if (e.hazard.kind === 'sweat') this.once('sweat', '<b>Swipe UP</b> to wipe the sweat!', 2.5);
+      case 'hazardWindow': {
+        const hz = e.hazard;
+        if (hz.kind === 'sweat') {
+          this.teach('sweat', 'Sweat’s about to drip in your eye. <b>Swipe UP</b> to wipe it.', { ghost: 'up', done: (x) => x.type === 'hazardResolved' && x.hazard === hz });
+          this.once('sweat', '<b>Swipe UP</b> to wipe the sweat!', 2.5);
+        } else if (hz.kind === 'fungus')
+          this.teach('fungus', sim.has('flipflops') ? 'Fungus at your toes! <b>Tap FLIP FLOPS</b>.' : 'Fungus at your toes! <b>Tap LIFT FEET</b>.', { lit: 'feet', done: (x) => x.type === 'hazardResolved' && x.hazard === hz });
         break;
+      }
       case 'hazardResolved':
         this.resolveHazardFx(e.hazard, e.result);
         if (e.result === 'perfect') {
@@ -617,6 +680,11 @@ export class BoutScene {
       case 'taunt': {
         const crack = sim.oppRevealed > 0.85 ? 1 : 0;
         this.say(e.text, 'talk', crack);
+        if (this.coaching && !this.macrosNoted && (e.state === 'cooking' || e.state === 'breaking')) {
+          this.macrosNoted = true;
+          this.hud.flashOpp();
+          setTimeout(() => !this.destroyed && !this.lesson && this.hud.hint('He stopped talking macros. <b>Check his Heat:</b> he’s cooking. Keep sitting.', 4.5), 1800);
+        }
         break;
       }
       case 'hazardRush':

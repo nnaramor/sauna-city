@@ -46,6 +46,11 @@ export class Hud {
   private top = h('div', 'hud-top');
   private calloutBox = h('div', 'callouts');
   private hintEl = h('div', 'hint');
+  private coachEl = h('div', 'coach', '<div class="coach-card"></div><div class="coach-ghost"></div>');
+  private coachLit: HTMLElement | null = null;
+  /** Show his Heat meter: practice mode, or the first meeting with Brody. */
+  readonly oppOn: boolean;
+  private heatWrap: HTMLElement | null = null;
   private btnFeet: HTMLButtonElement;
   private btnLie: HTMLButtonElement;
   private btnLoyly: HTMLButtonElement;
@@ -62,14 +67,16 @@ export class Hud {
   private hintTimer = 0;
   bubbleVisible = false;
 
-  constructor(parent: HTMLElement, sim: BoutSim, hd: HudHandlers) {
+  constructor(parent: HTMLElement, sim: BoutSim, hd: HudHandlers, opts: { oppMeter?: boolean } = {}) {
+    this.oppOn = settings.practice || !!opts.oppMeter;
     parent.append(this.vignette, this.tunnel, this.gestureLayer, this.el, this.whiteout);
 
     // --- top bar
     const top = this.top;
     const heat = h('div', 'heat');
     heat.append(h('div', 'meter-label', 'HEAT'));
-    const bar = h('div', 'meter');
+    const bar = h('div', 'meter you');
+    this.heatWrap = bar;
     bar.append(this.heatFill);
     heat.append(bar, this.heatPct);
     const loy = h('div', 'loyly');
@@ -78,7 +85,7 @@ export class Hud {
     lb.append(this.loylyFill);
     loy.append(lb);
     heat.append(loy);
-    if (settings.practice) {
+    if (this.oppOn) {
       this.oppWrap.append(h('div', 'meter-label', 'HIS HEAT'));
       const ob = h('div', 'meter');
       ob.append(this.oppFill);
@@ -195,7 +202,7 @@ export class Hud {
     this.el.append(this.holdEl);
     if (moves.includes('hourglass')) this.el.append(this.sandEl);
 
-    this.el.append(top, this.bubbleEl, this.calloutBox, this.hintEl, tray);
+    this.el.append(top, this.bubbleEl, this.calloutBox, this.hintEl, tray, this.coachEl);
   }
 
   update(sim: BoutSim, dt: number) {
@@ -208,7 +215,7 @@ export class Hud {
     if (sim.rounds > 1) this.clockLabel.textContent = `ROUND ${sim.round}/${sim.rounds}`;
     this.loylyFill.style.transform = `scaleX(${sim.loyly})`;
     this.btnLoyly.classList.toggle('ready', sim.loyly >= 1);
-    if (settings.practice) this.oppFill.style.transform = `scaleX(${Math.min(1, sim.oppH)})`;
+    if (this.oppOn) this.oppFill.style.transform = `scaleX(${Math.min(1, sim.oppH)})`;
 
     // cooldown rings; the ladle glows when he's open
     for (const [id, { b, ring }] of this.moveBtns) {
@@ -313,6 +320,49 @@ export class Hud {
     if (top < Infinity) this.hintEl.style.bottom = `${this.el.clientHeight - top + 14}px`;
     this.hintEl.classList.add('show');
     this.hintTimer = s;
+  }
+
+  /**
+   * A coaching card for the tutorial bout: the action slows while it's up.
+   * ghost: the gesture to make; lit: what to look at or press.
+   */
+  coach(text: string, o: { ghost?: 'up' | 'side' | 'tap'; lit?: 'heat' | 'opp' | 'feet' | 'ladle'; pause?: boolean } = {}) {
+    this.hintEl.classList.remove('show');
+    (this.coachEl.firstElementChild as HTMLElement).innerHTML = text + (o.pause ? '<div class="coach-tap">tap to continue</div>' : '');
+    const g = this.coachEl.lastElementChild as HTMLElement;
+    g.className = `coach-ghost${o.ghost ? ' ' + o.ghost : ''}`;
+    this.coachEl.classList.toggle('pause', !!o.pause);
+    this.coachEl.classList.toggle('low', o.lit === 'heat' || o.lit === 'opp');
+    this.coachLit?.classList.remove('coach-lit');
+    this.coachLit =
+      o.lit === 'heat' ? this.heatWrap : o.lit === 'opp' ? this.oppWrap : o.lit === 'feet' ? this.btnFeet : o.lit === 'ladle' ? (this.moveBtns.get('ladle')?.b ?? null) : null;
+    this.coachLit?.classList.add('coach-lit');
+    this.coachEl.classList.add('show');
+  }
+
+  /** Resolves on the next tap anywhere while a paused coach card is up. */
+  coachTap() {
+    return new Promise<void>((res) => {
+      const on = (e: Event) => {
+        e.stopPropagation();
+        this.coachEl.removeEventListener('pointerdown', on);
+        res();
+      };
+      this.coachEl.addEventListener('pointerdown', on);
+    });
+  }
+
+  endCoach() {
+    this.coachEl.classList.remove('show', 'pause');
+    this.coachLit?.classList.remove('coach-lit');
+    this.coachLit = null;
+  }
+
+  /** Flash his meter (the macros talk just stopped). */
+  flashOpp() {
+    this.oppWrap.classList.remove('flash');
+    void this.oppWrap.offsetWidth;
+    this.oppWrap.classList.add('flash');
   }
 
   destroy() {

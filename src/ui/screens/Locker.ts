@@ -19,6 +19,9 @@ const ui = () => document.getElementById('ui')!;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
 const tierName = (id: ItemId) => ITEMS[id].tiers[tierOf(id) ?? 0].name;
 
+/** What the starting gear does, shown on the slots before your first bout. */
+const FIRST_RUN_TIP: Partial<Record<ItemId, string>> = { towel: 'Wipes sweat from your eyes', ladle: 'Steam that cooks him' };
+
 let lastMode: Partial<Record<OpponentId, boolean>> = {};
 
 /** The home locker room for one opponent: intro card, loadout, shop, enter. */
@@ -37,6 +40,7 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
     const p = save.progress[oppId];
     const rec = save.records[oppId];
     const defense = p.beaten && (lastMode[oppId] ?? true);
+    const firstRun = oppId === 'brody' && p.attempts === 0;
     const slots: string[] = [];
     for (let i = 0; i < 4; i++) {
       const id = save.loadout[i];
@@ -45,7 +49,8 @@ export function showLocker(app: Application, oppId: OpponentId, after?: AfterBou
         slots.push(`<button class="slot locked" data-buy-slot="${cost ?? ''}" ${cost === null ? 'disabled' : ''}>
           <div class="slot-icon">${ICONS.slot}</div><div class="slot-name">${cost === null ? 'Locked' : `Unlock · ${cost}`}</div></button>`);
       } else if (id) {
-        slots.push(`<button class="slot" data-slot="${i}"><div class="slot-icon">${ICONS[id]}</div><div class="slot-name">${tierName(id)}</div></button>`);
+        const what = firstRun ? FIRST_RUN_TIP[id] : undefined;
+        slots.push(`<button class="slot" data-slot="${i}"><div class="slot-icon">${ICONS[id]}</div><div class="slot-name">${tierName(id)}</div>${what ? `<div class="slot-tip">${what}</div>` : ''}</button>`);
       } else {
         slots.push(`<button class="slot empty" data-slot="${i}"><div class="slot-icon">+</div><div class="slot-name">Empty</div></button>`);
       }

@@ -8,6 +8,11 @@ import { showCreator } from './Creator';
 import { save, commit } from '../../save/store';
 import { ICONS } from '../icons';
 import { haptic } from '../../platform/haptics';
+import { NAMES } from '../../config/names';
+import { ROSTER } from '../../save/schema';
+import { showLocker } from './Locker';
+import { portrait } from '../portrait';
+import type { OpponentId } from '../../data/types';
 
 const ui = () => document.getElementById('ui')!;
 
@@ -22,6 +27,8 @@ export function showTitle(app: Application) {
   const root = ui();
   root.innerHTML = '';
   document.getElementById('stage')!.classList.add('dim');
+  const nextUp: OpponentId | undefined = ROSTER.find((id) => save.progress[id].unlocked && !save.progress[id].beaten);
+  const firstRun = save.progress.brody.attempts === 0;
   const el = document.createElement('div');
   el.className = 'screen title';
   el.innerHTML = `
@@ -29,10 +36,12 @@ export function showTitle(app: Application) {
     <div class="logo">
       <div class="logo-top">SAUNA</div>
       <div class="logo-bot">CITY</div>
-      <div class="logo-sub">Outlast them. Don’t pass out.</div>
+      <div class="logo-sub">First one out loses.</div>
     </div>
-    <button class="btn primary big" id="go">TAKE YOUR SEAT</button>
+    <button class="btn primary big" id="go">${nextUp ? `CHALLENGE ${NAMES.opponents[nextUp].toUpperCase()}` : 'THE WORLD'}</button>
     <div class="row">
+      ${firstRun ? '' : `<button class="btn" id="map">Map</button>`}
+      <button class="btn" id="look">Your look</button>
       <button class="btn" id="settings">Settings</button>
       <button class="btn" id="how">How to play</button>
       ${save.progress.pekka.beaten && !save.secrets.robUnlocked ? `<button class="btn" id="code">Passcode</button>` : ''}
@@ -46,6 +55,8 @@ export function showTitle(app: Application) {
 
   el.querySelector('#settings')!.addEventListener('click', () => showSettings(() => showTitle(app)));
   el.querySelector('#how')!.addEventListener('click', () => showHowTo());
+  el.querySelector('#map')?.addEventListener('click', () => showMap(app));
+  el.querySelector('#look')!.addEventListener('click', () => showCreator(() => showTitle(app)));
   el.querySelector('#code')?.addEventListener('click', () => showPasscode(() => showTitle(app)));
   el.querySelector('#go')!.addEventListener('click', async () => {
     haptic('tap');
@@ -64,8 +75,36 @@ export function showTitle(app: Application) {
         }, 600);
       }
     }
-    if (!save.created) showCreator(() => showMap(app), { first: true });
+    // First time: Brody lays out the rules, then straight to his locker room (the map comes after the first bout).
+    if (firstRun) showChallenge(() => showLocker(app, 'brody'));
+    else if (nextUp) showLocker(app, nextUp);
     else showMap(app);
+  });
+}
+
+/** Brody's two-line challenge on a first run: the objective and how you lose. */
+function showChallenge(done: () => void) {
+  const lines = ['Sauna rules, bro. <b>First one out loses.</b>', 'Your limit’s <b>100 Heat</b>. Hit it and you’re napping.'];
+  const m = document.createElement('div');
+  m.className = 'modal challenge';
+  m.innerHTML = `<div class="card ch-card"><div class="ch-pic"></div><div class="ch-name">${NAMES.opponents.brody}</div><div class="ch-line"></div><div class="ch-tap">tap to continue</div></div>`;
+  ui().append(m);
+  void portrait('brody', { frames: { eyes: 'side', brows: 'neutral', mouth: 'smirk' } }).then((pic) => m.querySelector('.ch-pic')?.append(pic));
+  const line = m.querySelector('.ch-line') as HTMLElement;
+  let i = 0;
+  const show = () => {
+    line.innerHTML = `“${lines[i]}”`;
+    line.classList.remove('in');
+    void line.offsetWidth;
+    line.classList.add('in');
+    audio.auxTap();
+  };
+  show();
+  m.addEventListener('click', () => {
+    haptic('tap');
+    if (++i < lines.length) return show();
+    m.remove();
+    done();
   });
 }
 

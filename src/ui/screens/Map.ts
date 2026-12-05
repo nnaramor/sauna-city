@@ -8,7 +8,7 @@ import { save, commit } from '../../save/store';
 import { ICONS } from '../icons';
 import { haptic } from '../../platform/haptics';
 import { audio } from '../../audio/AudioEngine';
-import { settings } from '../settings';
+import { settings, memGet, memSet } from '../settings';
 import { Globe } from '../Globe';
 import { showLocker } from './Locker';
 
@@ -209,6 +209,17 @@ export function showMap(app: Application) {
   } else {
     globe.view(WORLD[start].at);
     select(start, false);
+    // First look at the map (it stays hidden until your first bout).
+    if (!memGet('seen.map')) {
+      memSet('seen.map', 1);
+      const banner = el.querySelector('.world-banner') as HTMLElement;
+      setTimeout(() => {
+        banner.innerHTML = `<small>More saunas. Bigger sweaters.</small>THE CIRCUIT`;
+        banner.classList.add('on');
+        audio.whoosh();
+        setTimeout(() => banner.classList.remove('on'), 2200);
+      }, 500);
+    }
   }
   void selected;
 }

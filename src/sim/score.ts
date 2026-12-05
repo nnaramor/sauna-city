@@ -1,5 +1,5 @@
 import { TUNING } from '../config/tuning';
-import type { BoutSim } from './BoutSim';
+import type { BoutSim, HeatSource } from './BoutSim';
 
 export interface BoutResult {
   outcome: 'win' | 'passout' | 'walkout';
@@ -8,6 +8,8 @@ export interface BoutResult {
   earlyExit: boolean;
   se: number;
   breakdown: Array<{ label: string; se: number }>;
+  /** Gross Heat gained per source. */
+  heatBy: Partial<Record<HeatSource, number>>;
 }
 
 export function scoreBout(sim: BoutSim): BoutResult {
@@ -44,5 +46,5 @@ export function scoreBout(sim: BoutSim): BoutResult {
     breakdown.push({ label: 'Title defense bonus', se: sub * (TUNING.titleDefense.seMul - 1) });
   }
   const se = Math.round(breakdown.reduce((a, b) => a + b.se, 0));
-  return { outcome, realS: sim.t, gameS: sim.gameT, earlyExit: early, se, breakdown: breakdown.map((b) => ({ ...b, se: Math.round(b.se) })).filter((b, i) => i === 0 || b.se > 0) };
+  return { outcome, heatBy: { ...sim.heatBy }, realS: sim.t, gameS: sim.gameT, earlyExit: early, se, breakdown: breakdown.map((b) => ({ ...b, se: Math.round(b.se) })).filter((b, i) => i === 0 || b.se > 0) };
 }

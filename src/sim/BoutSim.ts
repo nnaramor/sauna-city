@@ -139,6 +139,11 @@ export interface BoutStats {
   staggers: number;
 }
 
+/** Where your Heat came from: gross gain per source over the bout (cooling isn't netted out). */
+export type HeatSource =
+  | 'room' | 'offcenter' | 'ladle' | 'hot' | 'chatter'
+  | 'sweat' | 'fungus' | 'mosquito' | 'fart' | 'bbq' | 'stagger' | 'moves';
+
 export class BoutSim {
   readonly cfg: BoutConfig;
   readonly rng: Rng;
@@ -215,6 +220,7 @@ export class BoutSim {
   ended = false;
   outcome: Outcome | null = null;
   stats: BoutStats = { perfects: 0, hitsTaken: 0, ladles: 0, punishes: 0, dodges: 0, noHitBonuses: 0, staggers: 0 };
+  heatBy: Partial<Record<HeatSource, number>> = {};
 
   // --- internal ---
   private events: SimEvent[] = [];
@@ -519,9 +525,27 @@ export class BoutSim {
     rate *= T.bench[this.bench.you].heatMul;
     if (this.lie.on) rate *= T.lie.heatMul;
     // Earplugs: fewer bubbles (softenEffect) and the ones that get through bother you less.
-    rate *= 1 + this.bubbles.length * T.chatter.heatPerBubble * (this.has('earplugs') ? T.gear.counterMul : 1);
+    const chatterK = 1 + this.bubbles.length * T.chatter.heatPerBubble * (this.has('earplugs') ? T.gear.counterMul : 1);
+    rate *= chatterK;
     if (this.yoga.on) rate *= this.yoga.inSync ? (this.mod('yoga')?.syncedMul ?? 0.3) : T.yoga.offSyncMul;
-    this.heat = Math.min(100, this.heat + rate * dt);
+    // Peel the multipliers off one at a time to split the gain by cause.
+    const gain = rate * dt;
+    const afterOff = gain / offMul;
+    const afterHot = afterOff / this.hotMul;
+    const afterBoost = afterHot / (1 + this.roomBoost * P.roomBoostHeatMul);
+    const base = afterBoost / chatterK;
+    const added = Math.min(100, this.heat + gain) - this.heat;
+    const k = gain > 0 ? added / gain : 0; // the 100 cap trims every share alike
+    this.addHeatBy('offcenter', (gain - afterOff) * k);
+    this.addHeatBy('hot', (afterOff - afterHot) * k);
+    this.addHeatBy('ladle', (afterHot - afterBoost) * k);
+    this.addHeatBy('chatter', (afterBoost - base) * k);
+    this.addHeatBy('room', base * k);
+    this.heat += added;
+  }
+
+  private addHeatBy(src: HeatSource, v: number) {
+    if (v > 0) this.heatBy[src] = (this.heatBy[src] ?? 0) + v;
   }
 
   private stepNoHit() {
@@ -1127,7 +1151,9 @@ export class BoutSim {
     const L = T.moves.ladle;
     const m = this.mod('ladle');
     this.cd.ladle = m?.cooldownS ?? L.cooldownS;
-    this.heat = Math.min(100, this.heat + (m?.selfHeat ?? L.selfHeat));
+    const self = Math.min(100 - this.heat, m?.selfHeat ?? L.selfHeat);
+    this.heat += self;
+    this.addHeatBy('ladle', self);
     this.roomBoost += L.roomBoost;
     let p = L.pressure * (m?.pressureMul ?? 1);
     const punish = this.punishOpen;
@@ -1246,7 +1272,10 @@ export class BoutSim {
     if (def && this.countered(def)) e = softenEffect(e, T.gear.counterMul);
     let harmful = false;
     if (e.heat) {
-      this.heat = Math.min(100, this.heat + e.heat);
+      const add = Math.min(100 - this.heat, e.heat);
+      this.heat += add;
+      const known = ['sweat', 'fungus', 'mosquito', 'fart', 'bbq', 'stagger'];
+      this.addHeatBy((known.includes(source) ? source : 'moves') as HeatSource, add);
       harmful = true;
     }
     if (e.blurS) this.blurS = Math.max(this.blurS, e.blurS);

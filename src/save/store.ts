@@ -92,6 +92,8 @@ export interface Applied {
   newBest: boolean;
   unlocked: OpponentId | null;
   firstWin: boolean;
+  /** An item handed to you after the bout (Brody's spare flip flops). */
+  gift: ItemId | null;
 }
 
 /** Record a finished bout. */
@@ -117,12 +119,18 @@ export function applyResult(opp: OpponentId, r: BoutResult, titleDefense: boolea
     }
   } else if (r.outcome === 'passout') rec.passOuts++;
   else rec.walkOuts++;
+  // Pass out on Brody without flip flops and he leaves you his spares: the first item lesson shouldn't cost seven losses.
+  let gift: ItemId | null = null;
+  if (opp === 'brody' && r.outcome === 'passout' && save.inventory.flipflops === undefined) {
+    save.inventory.flipflops = 0;
+    gift = 'flipflops';
+  }
   if (r.gameS > rec.bestTimeGameS) {
     newBest = rec.bestTimeGameS > 0 || r.outcome === 'win';
     rec.bestTimeGameS = r.gameS;
   }
   void commit();
-  return { seAdded: r.se, newBest, unlocked, firstWin };
+  return { seAdded: r.se, newBest, unlocked, firstWin, gift };
 }
 
 // ---------- export / import ----------
