@@ -111,13 +111,13 @@ function showChallenge(done: () => void) {
 /** Letters only, so "sauna city, baby!" and "SAUNACITYBABY" both count. */
 export const passcodeOk = (s: string) => s.toUpperCase().replace(/[^A-Z]/g, '') === 'SAUNACITYBABY';
 
-function showPasscode(done: () => void) {
+export function showPasscode(done: () => void) {
   const m = document.createElement('div');
   m.className = 'modal';
   m.innerHTML = `
     <form class="card passcode">
       <h2>Passcode</h2>
-      <p>Somebody in North Carolina sent you a text.</p>
+      <p>${save.progress.pekka.beaten ? 'Somebody in North Carolina sent you a text.' : 'Somebody in North Carolina has a porch, and a passcode.'}</p>
       <input id="pc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••• •••• ••••" aria-label="Passcode">
       <div class="pc-msg" aria-live="polite"></div>
       <div class="row"><button type="button" class="btn" id="pc-x">Cancel</button><button class="btn primary" id="pc-go">Enter</button></div>

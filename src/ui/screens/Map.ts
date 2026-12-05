@@ -35,8 +35,8 @@ export function showMap(app: Application) {
 
   const prog = save.progress;
   const worldOpen = prog.ivan.unlocked;
-  const ncPin = prog.pekka.beaten;
-  const ids: PinId[] = [...ROSTER, ...(ncPin ? (['rob'] as const) : [])];
+  // Rob's pin is always on the map, as a question mark until you have his passcode.
+  const ids: PinId[] = [...ROSTER, 'rob'];
   const nextUp = ROSTER.find((id) => prog[id].unlocked && !prog[id].beaten);
   const lastBeaten = [...ROSTER].reverse().find((id) => prog[id].beaten);
   const usDone = CIRCUITS.us.ids.filter((id) => prog[id].beaten).length;
@@ -141,8 +141,15 @@ export function showMap(app: Application) {
         <div class="vc-circ">???</div>
         <div class="vc-name">A screened porch</div>
         <div class="vc-place">${w.place}</div>
-        <div class="vc-blurb">Somebody down here never wants to leave. Enter his passcode on the title screen.</div>
-        <button class="btn" disabled>🔒 Locked</button>`;
+        <div class="vc-blurb">Somebody down here never wants to leave. He only texts the passcode to people who’ve beaten the champion.</div>
+        <button class="btn" id="venue-code">🔒 Enter passcode</button>`;
+      card.querySelector('#venue-code')!.addEventListener('click', async () => {
+        haptic('tap');
+        (await import('./Title')).showPasscode(() => {
+          leave();
+          showMap(app);
+        });
+      });
       return;
     }
     const t = TEASERS[id];
@@ -193,7 +200,7 @@ export function showMap(app: Application) {
   });
 
   // ---------------------------------------------------------------- opening shot
-  const start = nextUp ?? (ncPin ? 'rob' : 'pekka');
+  const start = nextUp ?? (save.secrets.robUnlocked || prog.pekka.beaten ? 'rob' : 'pekka');
   if (worldOpen && !save.seen.world) {
     // The World Circuit just opened: start over the US, then spin across the Atlantic.
     globe.view(CIRCUITS.us.view);
