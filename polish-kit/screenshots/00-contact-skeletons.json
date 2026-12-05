@@ -1,0 +1,515 @@
+[
+ {
+  "id": "brody",
+  "cell": "rest",
+  "findings": []
+ },
+ {
+  "id": "brody",
+  "cell": "rest, full heat",
+  "overlay": "sweatHead",
+  "offBody": 0.101,
+  "pixels": 3635
+ },
+ {
+  "id": "brody",
+  "cell": "rest, full heat",
+  "overlay": "sweatBody",
+  "offBody": 0,
+  "pixels": 5259
+ },
+ {
+  "id": "brody",
+  "cell": "rest, full heat",
+  "overlay": "flush",
+  "offBody": 0,
+  "pixels": 3134
+ },
+ {
+  "id": "brody",
+  "cell": "rest, full heat",
+  "findings": []
+ },
+ {
+  "id": "brody",
+  "cell": "curls windup 700ms",
+  "findings": []
+ },
+ {
+  "id": "brody",
+  "cell": "snap windup 560ms",
+  "findings": []
+ },
+ {
+  "id": "brody",
+  "cell": "aux windup 160ms",
+  "findings": []
+ },
+ {
+  "id": "brody",
+  "cell": "glance 200ms",
+  "findings": []
+ },
+ {
+  "id": "brody",
+  "cell": "hit 80ms",
+  "findings": []
+ },
+ {
+  "id": "brody",
+  "cell": "flex 600ms",
+  "findings": []
+ },
+ {
+  "id": "devin",
+  "cell": "rest",
+  "findings": []
+ },
+ {
+  "id": "devin",
+  "cell": "rest, full heat",
+  "overlay": "sweatHead",
+  "offBody": 0.101,
+  "pixels": 3686
+ },
+ {
+  "id": "devin",
+  "cell": "rest, full heat",
+  "overlay": "sweatBody",
+  "offBody": 0,
+  "pixels": 4442
+ },
+ {
+  "id": "devin",
+  "cell": "rest, full heat",
+  "overlay": "flush",
+  "offBody": 0,
+  "pixels": 3353
+ },
+ {
+  "id": "devin",
+  "cell": "rest, full heat",
+  "findings": []
+ },
+ {
+  "id": "devin",
+  "cell": "infrared recover 0ms",
+  "findings": []
+ },
+ {
+  "id": "devin",
+  "cell": "score windup 180ms",
+  "findings": []
+ },
+ {
+  "id": "devin",
+  "cell": "spritz windup 380ms",
+  "findings": []
+ },
+ {
+  "id": "devin",
+  "cell": "glance 200ms",
+  "findings": []
+ },
+ {
+  "id": "devin",
+  "cell": "hit 80ms",
+  "findings": []
+ },
+ {
+  "id": "devin",
+  "cell": "flex 600ms",
+  "findings": []
+ },
+ {
+  "id": "sage",
+  "cell": "rest",
+  "findings": []
+ },
+ {
+  "id": "sage",
+  "cell": "rest, full heat",
+  "overlay": "sweatHead",
+  "offBody": 0,
+  "pixels": 3706
+ },
+ {
+  "id": "sage",
+  "cell": "rest, full heat",
+  "overlay": "sweatBody",
+  "offBody": 0,
+  "pixels": 4903
+ },
+ {
+  "id": "sage",
+  "cell": "rest, full heat",
+  "overlay": "flush",
+  "offBody": 0,
+  "pixels": 3153
+ },
+ {
+  "id": "sage",
+  "cell": "rest, full heat",
+  "findings": []
+ },
+ {
+  "id": "sage",
+  "cell": "incense strike 200ms",
+  "findings": []
+ },
+ {
+  "id": "sage",
+  "cell": "monologue strike 4420ms",
+  "findings": []
+ },
+ {
+  "id": "sage",
+  "cell": "drum windup 1280ms",
+  "findings": []
+ },
+ {
+  "id": "sage",
+  "cell": "glance 300ms",
+  "findings": []
+ },
+ {
+  "id": "sage",
+  "cell": "hit 80ms",
+  "findings": []
+ },
+ {
+  "id": "sage",
+  "cell": "flex 600ms",
+  "findings": []
+ },
+ {
+  "id": "estelle",
+  "cell": "rest",
+  "findings": []
+ },
+ {
+  "id": "estelle",
+  "cell": "rest, full heat",
+  "overlay": "sweatHead",
+  "offBody": 0.002,
+  "pixels": 4082
+ },
+ {
+  "id": "estelle",
+  "cell": "rest, full heat",
+  "overlay": "sweatBody",
+  "offBody": 0,
+  "pixels": 2779
+ },
+ {
+  "id": "estelle",
+  "cell": "rest, full heat",
+  "overlay": "flush",
+  "offBody": 0,
+  "pixels": 1882
+ },
+ {
+  "id": "estelle",
+  "cell": "rest, full heat",
+  "findings": []
+ },
+ {
+  "id": "estelle",
+  "cell": "chatter strike 2700ms",
+  "findings": []
+ },
+ {
+  "id": "estelle",
+  "cell": "joke windup 500ms",
+  "findings": []
+ },
+ {
+  "id": "estelle",
+  "cell": "oven windup 500ms",
+  "findings": []
+ },
+ {
+  "id": "estelle",
+  "cell": "glance 200ms",
+  "findings": []
+ },
+ {
+  "id": "estelle",
+  "cell": "hit 80ms",
+  "findings": []
+ },
+ {
+  "id": "estelle",
+  "cell": "flex 600ms",
+  "findings": []
+ },
+ {
+  "id": "ivan",
+  "cell": "rest",
+  "findings": []
+ },
+ {
+  "id": "ivan",
+  "cell": "rest, full heat",
+  "overlay": "sweatHead",
+  "offBody": 0.101,
+  "pixels": 3667
+ },
+ {
+  "id": "ivan",
+  "cell": "rest, full heat",
+  "overlay": "sweatBody",
+  "offBody": 0,
+  "pixels": 5946
+ },
+ {
+  "id": "ivan",
+  "cell": "rest, full heat",
+  "overlay": "flush",
+  "offBody": 0,
+  "pixels": 3499
+ },
+ {
+  "id": "ivan",
+  "cell": "rest, full heat",
+  "findings": []
+ },
+ {
+  "id": "ivan",
+  "cell": "whisk windup 520ms",
+  "findings": []
+ },
+ {
+  "id": "ivan",
+  "cell": "whiskLong windup 520ms",
+  "findings": []
+ },
+ {
+  "id": "ivan",
+  "cell": "steam strike 200ms",
+  "findings": []
+ },
+ {
+  "id": "ivan",
+  "cell": "glance 200ms",
+  "findings": []
+ },
+ {
+  "id": "ivan",
+  "cell": "hit 80ms",
+  "findings": []
+ },
+ {
+  "id": "ivan",
+  "cell": "flex 600ms",
+  "findings": []
+ },
+ {
+  "id": "kumoyama",
+  "cell": "rest",
+  "findings": []
+ },
+ {
+  "id": "kumoyama",
+  "cell": "rest, full heat",
+  "overlay": "sweatHead",
+  "offBody": 0.081,
+  "pixels": 2606
+ },
+ {
+  "id": "kumoyama",
+  "cell": "rest, full heat",
+  "overlay": "sweatBody",
+  "offBody": 0,
+  "pixels": 5313
+ },
+ {
+  "id": "kumoyama",
+  "cell": "rest, full heat",
+  "overlay": "flush",
+  "offBody": 0,
+  "pixels": 3919
+ },
+ {
+  "id": "kumoyama",
+  "cell": "rest, full heat",
+  "findings": []
+ },
+ {
+  "id": "kumoyama",
+  "cell": "stomp windup 500ms",
+  "findings": []
+ },
+ {
+  "id": "kumoyama",
+  "cell": "tsuppari windup 180ms",
+  "findings": []
+ },
+ {
+  "id": "kumoyama",
+  "cell": "exhale windup 1900ms",
+  "findings": []
+ },
+ {
+  "id": "kumoyama",
+  "cell": "totonou windup 900ms",
+  "findings": []
+ },
+ {
+  "id": "kumoyama",
+  "cell": "glance 200ms",
+  "findings": []
+ },
+ {
+  "id": "kumoyama",
+  "cell": "hit 80ms",
+  "findings": []
+ },
+ {
+  "id": "kumoyama",
+  "cell": "flex 600ms",
+  "findings": []
+ },
+ {
+  "id": "pekka",
+  "cell": "rest",
+  "findings": []
+ },
+ {
+  "id": "pekka",
+  "cell": "rest, full heat",
+  "overlay": "sweatHead",
+  "offBody": 0.101,
+  "pixels": 3667
+ },
+ {
+  "id": "pekka",
+  "cell": "rest, full heat",
+  "overlay": "sweatBody",
+  "offBody": 0,
+  "pixels": 5420
+ },
+ {
+  "id": "pekka",
+  "cell": "rest, full heat",
+  "overlay": "flush",
+  "offBody": 0,
+  "pixels": 3499
+ },
+ {
+  "id": "pekka",
+  "cell": "rest, full heat",
+  "findings": []
+ },
+ {
+  "id": "pekka",
+  "cell": "bigLoyly windup 320ms",
+  "findings": []
+ },
+ {
+  "id": "pekka",
+  "cell": "stoke windup 500ms",
+  "findings": []
+ },
+ {
+  "id": "pekka",
+  "cell": "silence recover 300ms",
+  "findings": []
+ },
+ {
+  "id": "pekka",
+  "cell": "vihta windup 520ms",
+  "findings": []
+ },
+ {
+  "id": "pekka",
+  "cell": "stomp windup 500ms",
+  "findings": []
+ },
+ {
+  "id": "pekka",
+  "cell": "glance 200ms",
+  "findings": []
+ },
+ {
+  "id": "pekka",
+  "cell": "hit 80ms",
+  "findings": []
+ },
+ {
+  "id": "pekka",
+  "cell": "flex 600ms",
+  "findings": []
+ },
+ {
+  "id": "rob",
+  "cell": "rest",
+  "findings": []
+ },
+ {
+  "id": "rob",
+  "cell": "rest, full heat",
+  "overlay": "sweatHead",
+  "offBody": 0.102,
+  "pixels": 4163
+ },
+ {
+  "id": "rob",
+  "cell": "rest, full heat",
+  "overlay": "sweatBody",
+  "offBody": 0,
+  "pixels": 7034
+ },
+ {
+  "id": "rob",
+  "cell": "rest, full heat",
+  "overlay": "flush",
+  "offBody": 0,
+  "pixels": 3995
+ },
+ {
+  "id": "rob",
+  "cell": "rest, full heat",
+  "findings": []
+ },
+ {
+  "id": "rob",
+  "cell": "fanOff windup 700ms",
+  "findings": []
+ },
+ {
+  "id": "rob",
+  "cell": "hype windup 700ms",
+  "findings": []
+ },
+ {
+  "id": "rob",
+  "cell": "jug strike 300ms",
+  "findings": []
+ },
+ {
+  "id": "rob",
+  "cell": "hose strike 160ms",
+  "findings": []
+ },
+ {
+  "id": "rob",
+  "cell": "porchStory windup 600ms",
+  "findings": []
+ },
+ {
+  "id": "rob",
+  "cell": "glance 160ms",
+  "findings": []
+ },
+ {
+  "id": "rob",
+  "cell": "hit 80ms",
+  "findings": []
+ },
+ {
+  "id": "rob",
+  "cell": "flex 600ms",
+  "findings": []
+ }
+]

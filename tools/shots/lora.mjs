@@ -1,7 +1,7 @@
 // LoRA training renders for the opponents: 7 face/heat states each, 2×, transparent background,
 // with `saunacity style` captions that describe each body's silhouette.
 //   node tools/shots/lora.mjs [outDir=polish-kit/lora-training-set] [ids=...]
-// (Player and venue images in the set don't depend on the opponent rigs and are left as they are.)
+// Then the player's back view (bust and shoulders, normal and cooked). Venue images are left as they are.
 import { chromium } from './pw.mjs';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,6 +45,22 @@ try {
     writeFileSync(join(outDir, `${name}.txt`), `saunacity style, ${WHO[id]}, seated front view, full body, ${STATE[state]}, ${TAIL}\n`);
   }
   console.log(`wrote ${Object.keys(imgs).length} images to ${outDir}`);
+  // the player: always seen from behind
+  const PLAYER = {
+    back_bust: 'head and shoulders',
+    back_bust_cooked: 'head and shoulders, overheated: flushed red skin, sweat drops',
+    back_wide: 'shoulders edge to edge',
+    back_wide_cooked: 'shoulders edge to edge, overheated: flushed red skin, sweat drops',
+  };
+  const p2 = await browser.newPage({ viewport: { width: 1200, height: 1400 }, deviceScaleFactor: 2 });
+  await p2.goto(`${url}tools/shots/bout.html?screen=player-lora`);
+  await p2.waitForFunction(() => window.__ready, null, { timeout: 60000 });
+  await p2.waitForTimeout(500);
+  for (const [k, desc] of Object.entries(PLAYER)) {
+    await (await p2.$('#' + k)).screenshot({ path: join(outDir, `player_${k}.png`), omitBackground: true });
+    writeFileSync(join(outDir, `player_${k}.txt`), `saunacity style, man seen from behind, seated, short dark hair, white towel draped over one shoulder, ${desc}, back view, ${TAIL}\n`);
+  }
+  console.log('wrote player back view');
 } finally {
   await browser.close();
   await close();

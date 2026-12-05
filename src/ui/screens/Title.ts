@@ -38,7 +38,7 @@ export function showTitle(app: Application) {
       <div class="logo-bot">CITY</div>
       <div class="logo-sub">First one out loses.</div>
     </div>
-    <button class="btn primary big" id="go">${nextUp ? `CHALLENGE ${NAMES.opponents[nextUp].toUpperCase()}` : 'THE WORLD'}</button>
+    <button class="btn primary big" id="go">${nextUp ? `CHALLENGE ${NAMES.opponents[nextUp].split(' ')[0].toUpperCase()}` : 'THE WORLD'}</button>
     <div class="row">
       ${firstRun ? '' : `<button class="btn" id="map">Map</button>`}
       <button class="btn" id="look">Your look</button>

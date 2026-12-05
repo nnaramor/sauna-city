@@ -5,10 +5,14 @@ A portrait-only iPhone PWA (also runs on desktop). A cartoon endurance duel: you
 
 Tone: affectionate comedy about sauna people. Every opponent is a recognisable type who takes sauna very seriously in their own way. Nobody is mean-spirited; the jokes are about obsession, not about bodies.
 
-Tagline on the title screen: *Outlast them. Don't pass out.*
+Tagline on the title screen: *First one out loses.* The main button names your next opponent ("CHALLENGE BRODY").
 
 ## Structure
-Title → player creator (first run) → spinning globe map → locker room (opponent card, bag loadout, shop) → bout → result card → locker room.
+Title → locker room (opponent card, bag loadout, shop) → bout → result card → locker room. The spinning globe map (pick any unlocked venue) opens from the locker room or the title. The player creator is optional ("Your look" on the title, "Look" in the locker room); a default player is used until you change it.
+
+**First run** (`screenshots/09*`): the title button reads CHALLENGE BRODY. Brody delivers two lines on a card ("Sauna rules, bro. First one out loses." / "Your limit's 100 Heat. Hit it and you're napping."), then you land in his locker room, where the two starting bag slots say what they do. The map stays hidden until after the first Brody bout, then appears with a "More saunas. Bigger sweaters." banner (`07-map-first-visit`).
+
+**Brody is the tutorial.** Until you beat him once, his Heat meter is visible (HIS HEAT, purple) and the bout coaches you: it pauses on your Heat meter, then his ("When his hits 100%, he walks out and you win"), and the first sweat drop, towel snap, foot fungus and open-for-ladle moment each slow the action to a crawl under a yellow-bordered card with a ghost gesture, until you do the move (`09d`–`09f`). When his macros talk stops, his meter flashes: that's the tell lesson. After the first win, the meter is gone and you read tells.
 
 - **US Circuit:** 1 Brody (Miami gym), 2 Devin (Austin biohack lab), 3 Sage (NorCal hot springs), 4 Estelle (NYC Lower East Side schvitz)
 - **World Circuit:** 5 Ivan (Moscow banya), 6 Kumoyama (Tokyo sento), 7 Urho Usva, the champion (Finnish smoke sauna, three rounds with an ice-hole plunge between)
@@ -20,7 +24,7 @@ Beaten venues can be replayed as Rematch or Title Defense (harder, +25% Sweat Eq
 Over-the-shoulder view, portrait 390×844 pt. Top to bottom:
 1. HUD strip: HEAT bar (%), LÖYLY charge bar, red LED game clock ("MIN IN"; Pekka shows ROUND 1/3), OUT door button (walk out).
 2. The room backdrop and props, opponent seated on the upper bench, centre.
-3. Coaching banner (yellow-bordered pill) and speech bubbles.
+3. Coaching: a one-line hint pill above the buttons, or, in Brody's tutorial, a larger card mid-screen with a ghost gesture (a pale dot that sweeps up or side to side) and the relevant meter or button pulsing gold. Speech bubbles above the opponent.
 4. The player's back and head in the foreground, bottom centre, stove and rocks bottom right.
 5. Round action buttons: LIE DOWN, FLIP FLOPS (left); FROND, LADLE, LÖYLY (right); a drag pad in the centre for balance when tilt is off.
 
@@ -53,6 +57,9 @@ Sample voice (keep this register: deadpan, specific, short):
 ## The player
 Customisable: body (waist towel / towel wrap), seven hairstyles, ten hair colours, nine skin tones. Seen from behind in the bout; full body in the creator, bag card and result screen.
 
+## Result card
+After every bout, over the locker room: your player (back view; flushed and sweating after a pass-out), outcome badge, game and real time, Sweat Equity breakdown. After a loss, **What cooked you**: a stacked bar of where your Heat came from (the room, leaning off-centre, your own ladle steam, his attacks, sweat, fungus, …) and fixes for the two biggest avoidable causes, with the item that helps and its price (`10-brody-result-passout`). Passing out on Brody without flip flops gets you his spares. News strips below (new best, unlocks, gifts), then his parting line.
+
 ## Items (the shop)
 Gear with 2–3 tiers: Towel (Hand → Turkish → Linen), Flip Flops (Foam → Rubber Slides → Cedar Clogs), Ladle (Tin → Cedar → Copper), Frond (Palm → Big → Royal Fan), Yoga (Pose → Cork Mat), Hourglass (Sand Timer → Brass → Antique). Talismans that only multiply SE: Lucky Rock, Sauna Crystal, Damp Paperback, Live Lizard (scurries off when it gets dangerously hot). Counter items, one per opponent: Sunglasses (Devin), Nose Clip (Sage), Earplugs (Estelle), Bench Cushion (Kumoyama). Bag starts with 2 slots, buy up to 4.
 
@@ -77,8 +84,8 @@ Established (visible in the captures):
 1. ~~**Every opponent has the same body and pose.**~~ Addressed: each opponent now has his own skeleton and silhouette (Kumoyama twice as wide with his hands on his knees, Estelle half-height in her plastic chair, and so on). See `screenshots/00-contact-skeletons.png`. The bodies are still placeholder vectors; the faces are still the shared eyes × brows × mouth rig.
 2. **Every room has the same layout:** door left, thermometer top left, bench rails across, stove bottom right. Venues differ mostly by wall colour and one or two props. Kumoyama's sento mural reads as a small window rather than the wall-sized Mt Fuji painting a sento is known for, and there's no tile; the smoke sauna isn't sooty or dark enough.
 3. **The player's head is a large flat blob** covering the lower-centre of the screen; the curly hairstyle reads as a brown mass.
-4. **HUD collisions:** "LIE DOWN" and "FLIP FLOPS" labels clip outside their circles; the coaching banner and the "HOLD STILL" centre text overlap (Devin, 11-devin-bout-b-mid); Estelle's chatter bubbles cover her face and the opponent bubble; the sweat drop hazard sits on top of the HEAT bar.
-5. **Locker room bag grid overflows** at 4 slots on a 390-pt phone (third column cut off: "Cedar Ladle" clipped).
+4. **HUD collisions:** the "LIE DOWN" label still touches the edge of its circle; Estelle's chatter bubbles cover her face and the opponent bubble; the sweat drop hazard sits on top of the HEAT bar. (The hint pill no longer overlaps the HOLD STILL meter: see 11-devin-bout-b-mid.)
+5. ~~**Locker room bag grid overflows** at 4 slots.~~ Fixed: the bag is a 2×2 grid beside the player card. On a 320-pt phone (iPhone SE) the locker header's settings button is still cut off.
 6. **Title screen has no art.** Logotype on a gradient.
 7. Item icons are small line drawings; the shop is a plain list.
 

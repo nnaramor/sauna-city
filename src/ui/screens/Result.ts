@@ -29,7 +29,7 @@ const CAUSE: Record<HeatSource, { label: string; color: string; fix: string; ite
 };
 
 /** The bar of where your Heat came from, and fixes for the two biggest causes you could have avoided. */
-function cookedYou(oppId: OpponentId, r: BoutResult) {
+function cookedYou(oppId: OpponentId, r: BoutResult, gift: ItemId | null) {
   const parts = (Object.entries(r.heatBy) as Array<[HeatSource, number]>).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
   const total = parts.reduce((a, [, v]) => a + v, 0);
   if (total < 1) return '';
@@ -42,7 +42,7 @@ function cookedYou(oppId: OpponentId, r: BoutResult) {
     const c = CAUSE[k];
     const id = c.item?.(oppId);
     let gear = '';
-    if (id) {
+    if (id && id !== gift) {
       const owned = save.inventory[id] !== undefined;
       const name = ITEMS[id].tiers[0].name;
       if (!owned) gear = `<div class="ck-gear">${ICONS[id]}<span><b>${name}</b> helps. Shop · ${ICONS.se}${ITEMS[id].tiers[0].cost}</span></div>`;
@@ -105,7 +105,7 @@ export function showResult(app: Application, oppId: OpponentId, a: AfterBout, re
           <div class="se-row total"><span>Sweat Equity</span><b>+${r.se}</b></div>
           <div class="se-row bal"><span>Balance</span><b>${ICONS.se} <span class="count">${save.se - r.se}</span></b></div>
         </div>
-        ${r.outcome !== 'win' ? cookedYou(oppId, r) : ''}
+        ${r.outcome !== 'win' ? cookedYou(oppId, r, a.applied.gift) : ''}
         ${news.join('')}
         <div class="res-quote"><b>${name}:</b> “${line}”</div>
         <div class="row">

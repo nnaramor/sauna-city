@@ -7,7 +7,7 @@ Three ways to get from generations to game art, cheapest first:
 
 1. **Generate → vectorise → hand-clean.** Generate the full seated character, run it through a tracer (vtracer or potrace, or Illustrator Image Trace), then split into part layers in Inkscape/Illustrator on top of the matching `part-sheets/character-*.png` as a template. Export each part as SVG (or PNG at 2×) at the exact manifest framing. Keeps the crisp outline style, keeps file sizes small, and stays sharp at any scale. This is what I'd do.
 2. **Generate → PNG cut-out.** Background removal (BiRefNet / rembg), then slice parts as PNG at 2×. Faster, but joints need hand-painted overlap (see below) and expressions drift between generations.
-3. **Change the face rig.** Faces are currently three independent layers (eyes × brows × mouth). Generating a coherent whole face per expression is much easier than generating matching eyes, brows and mouths separately. The rig already supports a single swapped `face` slot (the full-body player uses one: open, squint, closed, wince, ko). Switching opponents to ~6–8 whole-face frames is a code change in the manifest and the clips; the cost is that lip-flap talking would need its own talk frames per expression.
+3. **Change the face rig.** Faces are currently three independent layers (eyes × brows × mouth). Generating a coherent whole face per expression is much easier than generating matching eyes, brows and mouths separately. The rig already supports a single swapped `face` slot. Switching opponents to ~6–8 whole-face frames is a code change in the manifest and the clips; the cost is that lip-flap talking would need its own talk frames per expression.
 
 ## Rules for any part you produce
 - **Same aspect ratio and pivot as the slot.** The game stretches the image to the manifest's w×h. A torso drawn at a different aspect will squash.
@@ -21,7 +21,7 @@ Three ways to get from generations to game art, cheapest first:
 ## What to train
 **Style LoRA first** (one LoRA, all subjects). `lora-training-set/` holds 68 images rendered straight from the game, each with a `.txt` caption using the trigger `saunacity style`:
 - 8 opponents × 7 expressions/heat states (neutral, talking, warming, cooking, breaking, calm, angry), full body, isolated, 2×
-- the player full body × 4 face states
+- the player × 4: always seen from behind (that's the only way he appears: in the bout, the locker card and the result card), head-and-shoulders and wide, normal and overheated
 - 8 empty venue backdrops
 
 Two caveats about this set. It teaches the **current** look, which is the point if you want consistency with what's there, but it also teaches the stiffness of cutout vectors. The opponents now have distinct silhouettes (see the captions), so it no longer teaches one shared body. Down-weight it (LoRA strength 0.6–0.8) and push silhouettes in the prompt. And the character PNGs have transparent backgrounds; most trainers flatten alpha to black. Flatten to a light neutral before training:

@@ -1,5 +1,5 @@
 // Overview sheets of the bout and locker screenshots in polish-kit/screenshots:
-// 00-contact-mid.jpg, 00-contact-plates.jpg, 00-contact-lockers.jpg.
+// 00-contact-menus.jpg, 00-contact-onboarding.jpg, 00-contact-mid.jpg, 00-contact-plates.jpg, 00-contact-lockers.jpg.
 //   node tools/shots/contacts.mjs [dir=polish-kit/screenshots]
 import { chromium } from './pw.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -8,6 +8,8 @@ import { join, resolve } from 'node:path';
 const dir = resolve(process.argv[2] ?? 'polish-kit/screenshots');
 const files = readdirSync(dir);
 const sheets = [
+  ['00-contact-menus.jpg', files.filter((f) => /^0[1-8]-.*\.jpg$/.test(f)), 4],
+  ['00-contact-onboarding.jpg', files.filter((f) => /^09.*\.jpg$|-result-.*\.jpg$/.test(f)), 5],
   ['00-contact-mid.jpg', files.filter((f) => /-bout-b-mid\.jpg$/.test(f)), 4],
   ['00-contact-plates.jpg', files.filter((f) => /-bout-clean-plate\.png$/.test(f)), 4],
   ['00-contact-lockers.jpg', files.filter((f) => /-(locker|text-invite)\.jpg$/.test(f)), 5],
