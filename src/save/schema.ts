@@ -21,6 +21,8 @@ export interface OpponentProgress {
   beaten: boolean;
   /** Beaten in title-defense (rematch) mode. */
   defended: boolean;
+  /** Won at least once without lying down. (Saves from before this was tracked count every win.) */
+  cleanWin: boolean;
   attempts: number;
 }
 
@@ -79,7 +81,7 @@ export function newSave(now = Date.now()): SaveLatest {
   const progress = {} as SaveV1['progress'];
   const records = {} as SaveV1['records'];
   for (const id of ALL_OPPONENTS) {
-    progress[id] = { unlocked: id === 'brody', beaten: false, defended: false, attempts: 0 };
+    progress[id] = { unlocked: id === 'brody', beaten: false, defended: false, cleanWin: false, attempts: 0 };
     records[id] = { bestTimeGameS: 0, wins: 0, passOuts: 0, walkOuts: 0 };
   }
   return {
@@ -138,6 +140,7 @@ export function migrate(raw: unknown): SaveLatest {
           unlocked: bool(p.unlocked, s.progress[id].unlocked),
           beaten: bool(p.beaten, false),
           defended: bool(p.defended, false),
+          cleanWin: bool(p.cleanWin, bool(p.beaten, false)),
           attempts: Math.floor(num(p.attempts, 0, 0)),
         };
     }

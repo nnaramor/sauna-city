@@ -15,8 +15,12 @@ import { showLocker } from './Locker';
 const ui = () => document.getElementById('ui')!;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
 
-/** The towel flag on a beaten venue's pin. */
-const FLAG = `<svg class="pin-flag" viewBox="0 0 26 30" width="22" height="26" aria-hidden="true"><path d="M4 2 V29" stroke="#2b1a14" stroke-width="3" stroke-linecap="round"/><path d="M5 3 H23 L20 9 L23 15 H5 Z" fill="#fff" stroke="#2b1a14" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 7 H19 M8 11 H19" stroke="#3a8fd6" stroke-width="2"/></svg>`;
+/** The towel flag on a beaten venue's pin: striped once you've won sitting up, plain white if you've only won lying down. */
+const flag = (striped: boolean) =>
+  `<svg class="pin-flag" viewBox="0 0 26 30" width="22" height="26" aria-hidden="true"><path d="M4 2 V29" stroke="#2b1a14" stroke-width="3" stroke-linecap="round"/><path d="M5 3 H23 L20 9 L23 15 H5 Z" fill="#fff" stroke="#2b1a14" stroke-width="2.5" stroke-linejoin="round"/>${striped ? '<path d="M8 7 H19 M8 11 H19" stroke="#3a8fd6" stroke-width="2"/>' : ''}</svg>`;
+
+/** The crown on a pin once you've won a title defense there. */
+const CROWN = `<svg class="pin-crown" viewBox="0 0 28 20" width="24" height="17" aria-hidden="true"><path d="M3 17 L2 5 L8.5 10 L14 2 L19.5 10 L26 5 L25 17 Z" fill="#ffd23f" stroke="#2b1a14" stroke-width="2.5" stroke-linejoin="round"/><circle cx="14" cy="12" r="2" fill="#e0405a"/></svg>`;
 
 type PinId = OpponentId;
 
@@ -77,7 +81,8 @@ export function showMap(app: Application) {
     const n = ROSTER.indexOf(id) + 1;
     const label = id === 'rob' ? (save.secrets.robUnlocked ? 'R' : '?') : st === 'locked' ? '🔒' : String(n);
     b.setAttribute('aria-label', id === 'rob' && !save.secrets.robUnlocked ? 'Locked venue in North Carolina' : `${NAMES.opponents[id]}, ${WORLD[id].place}`);
-    b.innerHTML = `<span class="pin-head"><span>${label}</span></span>${st === 'beaten' ? FLAG : ''}`;
+    const crowned = st === 'beaten' && prog[id].defended;
+    b.innerHTML = `<span class="pin-head"><span>${label}</span></span>${st === 'beaten' ? flag(prog[id].cleanWin) : ''}${crowned ? CROWN : ''}`;
     b.addEventListener('click', () => select(id, true));
     pinsLayer.append(b);
     pins.set(id, b);

@@ -114,8 +114,7 @@ export function showResult(app: Application, oppId: OpponentId, a: AfterBout, re
         </div>
       </div>`;
     ui.append(m);
-    const face = r.outcome === 'win' ? 'open' : r.outcome === 'passout' ? 'ko' : 'squint';
-    void playerPic(save.player, 'full', face).then((pic) => m.querySelector('.res-you')?.append(pic));
+    void playerPic(save.player, undefined, { cooked: r.outcome === 'passout' }).then((pic) => m.querySelector('.res-you')?.append(pic));
     // Count the balance up.
     const c = m.querySelector('.count') as HTMLElement;
     const from = save.se - r.se;

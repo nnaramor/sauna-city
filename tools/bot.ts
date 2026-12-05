@@ -52,7 +52,8 @@ export function playBout(cfg: BoutConfig, skill: Skill, seed: number): BoutResul
     if (sim.phase !== 'sauna') {
       pending.length = 0;
       holdUntil = -1;
-      sim.setBreath(sim.plunge.youIn && sim.heat > skill.plungeTo + (rng.next() - 0.5) * 8);
+      const pl = sim.plunge;
+      sim.setBreath(pl.waiting ? pl.waitT > 1.2 : pl.youIn && sim.heat > skill.plungeTo + (rng.next() - 0.5) * 8);
       sim.update(1 / 60);
       continue;
     }

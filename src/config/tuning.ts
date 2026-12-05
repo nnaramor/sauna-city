@@ -173,7 +173,7 @@ export const TUNING = {
     /** Towel/feet/dodge land this much later while you're lying down. */
     reactDelayS: 0.2,
     /** Share of time-survived Sweat Equity you keep for time spent lying. */
-    seMul: 0.25,
+    seMul: 0.4,
     /** Lying down / sitting up takes this long; the button is locked meanwhile. */
     toggleS: 0.5,
   },
@@ -198,6 +198,8 @@ export const TUNING = {
   plunge: {
     /** Your Heat drops this much per real second while you hold yourself under. */
     coolPerS: 9,
+    /** You start at the edge of the hole: the hold button wakes up after this many seconds, then you press to get in. */
+    armS: 0.8,
     /** Seconds to grab the edge before letting go counts as climbing out. */
     graceS: 1.2,
     /** Below this Heat the cold bites: you start shivering. */
@@ -375,7 +377,7 @@ export const TUNING = {
 
   se: {
     /** SE per game minute survived = perGameMinute × venue multiplier. */
-    perGameMinute: 3,
+    perGameMinute: 5,
     earlyExitBonus: 40,
     perPerfect: 3,
     /** Bonus per this many real seconds without taking a hit. */

@@ -123,6 +123,7 @@ export type SimEvent =
   | { type: 'haze'; s: number }
   | { type: 'hourglass'; s: number }
   | { type: 'plunge'; round: number; hisS: number }
+  | { type: 'plungeIn' }
   | { type: 'plungeOut'; who: 'you' | 'him'; s: number }
   | { type: 'shiver'; on: boolean }
   | { type: 'round'; round: number }
@@ -155,7 +156,8 @@ export class BoutSim {
   /** Game seconds into the current round (his exit clock); gameT is total sauna time. */
   roundGameT = 0;
   /** The ice hole between rounds. */
-  plunge = { t: 0, youIn: true, youS: 0, hisS: 0, himIn: true, shiverS: 0, restT: 0 };
+  /** waiting: you're both at the edge of the hole until you press to get in (waitT counts that). */
+  plunge = { waiting: false, waitT: 0, t: 0, youIn: true, youS: 0, hisS: 0, himIn: true, shiverS: 0, restT: 0 };
   /** Bench tiers: where you sit, where he sits, and SE-weighted game time (time × bench seMul). */
   bench: { you: BenchTier; him: BenchTier; moveS: number } = { you: 'mid', him: 'mid', moveS: 0 };
   benchGameT = 0;
@@ -943,7 +945,9 @@ export class BoutSim {
     const [lo, hi] = P.exitRangeGameMin[this.round];
     const k = clamp((this.nextExitGameS / (60 * this.exitMul) - lo) / Math.max(0.01, hi - lo), 0, 1);
     const hisS = lerp(P.plungeS[0], P.plungeS[1], k) + this.rng.range(-0.6, 0.6);
-    this.plunge = { t: 0, youIn: true, youS: 0, hisS, himIn: true, shiverS: 0, restT: 0 };
+    this.plunge = { waiting: true, waitT: 0, t: 0, youIn: false, youS: 0, hisS, himIn: false, shiverS: 0, restT: 0 };
+    // Whatever you were holding in the sauna doesn't drop you in: getting in takes a fresh press.
+    this.setBreath(false);
     this.hazards.length = 0;
     this.bubbles = [];
     this.bubbleQueue = [];
@@ -964,6 +968,17 @@ export class BoutSim {
     const P = T.plunge;
     const pl = this.plunge;
     for (const c of this.cmds.splice(0)) if (c.type === 'walkout') return this.end('walkout');
+    if (pl.waiting) {
+      // At the edge: nothing happens (and the clock doesn't run) until you press and hold.
+      pl.waitT += dt;
+      if (pl.waitT < P.armS) this.hold.pressed = false;
+      else if (this.hold.pressed) {
+        pl.waiting = false;
+        pl.youIn = pl.himIn = true;
+        this.emit({ type: 'plungeIn' });
+      }
+      return;
+    }
     pl.t += dt;
     if (pl.himIn && pl.t >= pl.hisS) {
       pl.himIn = false;

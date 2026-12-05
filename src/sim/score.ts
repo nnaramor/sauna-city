@@ -6,6 +6,8 @@ export interface BoutResult {
   realS: number;
   gameS: number;
   earlyExit: boolean;
+  /** You lay down for part of the bout (at least a tenth of a game minute). */
+  layDown: boolean;
   se: number;
   breakdown: Array<{ label: string; se: number }>;
   /** Gross Heat gained per source. */
@@ -46,5 +48,5 @@ export function scoreBout(sim: BoutSim): BoutResult {
     breakdown.push({ label: 'Title defense bonus', se: sub * (TUNING.titleDefense.seMul - 1) });
   }
   const se = Math.round(breakdown.reduce((a, b) => a + b.se, 0));
-  return { outcome, heatBy: { ...sim.heatBy }, realS: sim.t, gameS: sim.gameT, earlyExit: early, se, breakdown: breakdown.map((b) => ({ ...b, se: Math.round(b.se) })).filter((b, i) => i === 0 || b.se > 0) };
+  return { outcome, heatBy: { ...sim.heatBy }, realS: sim.t, gameS: sim.gameT, earlyExit: early, layDown: lieMin >= 0.1, se, breakdown: breakdown.map((b) => ({ ...b, se: Math.round(b.se) })).filter((b, i) => i === 0 || b.se > 0) };
 }
