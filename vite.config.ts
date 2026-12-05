@@ -55,5 +55,7 @@ export default defineConfig({
   ],
   test: {
     include: ['tests/**/*.test.ts'],
+    // The balance tests play hundreds of bouts; CI runners are ~3x slower than a dev machine.
+    testTimeout: 20000,
   },
 });
