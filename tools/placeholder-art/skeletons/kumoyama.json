@@ -1,0 +1,110 @@
+{
+  "id": "kumoyama",
+  "about": "Enormous and round, about twice as wide as the others. Short thick limbs, head sunk into his shoulders, hands resting on his knees at rest.",
+  "origin": [
+    300,
+    600
+  ],
+  "scale": 1,
+  "tScale": 1.25,
+  "head": {
+    "scale": 1.0,
+    "wide": 1.12
+  },
+  "joints": {
+    "hip": [
+      300,
+      600
+    ],
+    "neck": [
+      300,
+      324
+    ],
+    "shoulderL": [
+      68,
+      384
+    ],
+    "elbowL": [
+      68,
+      556
+    ],
+    "fistL": [
+      68,
+      712
+    ],
+    "kneeL": [
+      156,
+      692
+    ],
+    "footL": [
+      144,
+      800
+    ]
+  },
+  "reach": {
+    "L": [
+      166,
+      680
+    ]
+  },
+  "body": {
+    "torso": {
+      "neckW": 118,
+      "style": "belly",
+      "pecs": 0.3,
+      "bellyFold": 0.8,
+      "outline": [
+        [
+          96,
+          300
+        ],
+        [
+          196,
+          326
+        ],
+        [
+          250,
+          372
+        ],
+        [
+          278,
+          440
+        ],
+        [
+          286,
+          506
+        ],
+        [
+          270,
+          562
+        ],
+        [
+          236,
+          602
+        ]
+      ]
+    },
+    "arms": {
+      "upper": [
+        56,
+        46
+      ],
+      "fore": [
+        46,
+        40
+      ],
+      "fist": 40,
+      "bulge": 0.16,
+      "prop": 1.25
+    },
+    "legs": {
+      "lapW": 262,
+      "lapBottom": 664,
+      "shinW": 54,
+      "footW": 56,
+      "footH": 21,
+      "kneeCap": true
+    },
+    "sweatScale": 1.3
+  }
+}

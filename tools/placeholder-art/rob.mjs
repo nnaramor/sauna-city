@@ -1,7 +1,7 @@
 import { INK, STROKE, THIN } from './lib.mjs';
-import { humanoid } from './humanoid.mjs';
+import { body } from './body.mjs';
 
-// Rob, zipped into a quilted silver steam tent with only his head out, and his screened back
+// Rob, sitting zipped into a square quilted silver steam tent with only his head out, and his screened back
 // porch in North Carolina. Drawn from scratch in the game's style.
 
 const SILVER = '#c9ced6', SILVER_SH = '#9ea5b0', SILVER_HI = '#eef1f5', ZIP = '#2f6fd6';
@@ -21,51 +21,81 @@ const zipper = (x, y0, y1) => `<path d="M${x} ${y0} L ${x} ${y1}" stroke="${ZIP}
 const waterLabel = (cx, cy, k) => `<g transform="translate(${cx} ${cy}) scale(${k})"><rect x="-32" y="-20" width="64" height="40" rx="6" fill="#2f6fd6" stroke="${INK}" stroke-width="3"/><path d="M-20 -12 C -14 -4, -10 2, -10 6 A 10 10 0 0 1 -30 6 C -30 2, -26 -4, -20 -12 Z" fill="#bfe8ff"/><text x="9" y="7" font-family="Arial" font-weight="900" font-size="15" text-anchor="middle" fill="#fff">H₂O</text></g>`;
 const pull = (x, y) => `<rect x="${x - 7}" y="${y}" width="14" height="26" rx="4" fill="#d8dce2" ${THIN}/><circle cx="${x}" cy="${y + 18}" r="3" fill="${INK}"/>`;
 
+/** Stubble: a grey shadow over the jaw and upper lip, flecked, heaviest on the chin (head space). */
+function stubble() {
+  const jaw = 'M212 198 C 214 252, 252 288, 300 290 C 348 288, 386 252, 388 198 C 372 214, 352 216, 334 208 C 318 218, 282 218, 266 208 C 248 216, 228 214, 212 198 Z';
+  let flecks = '';
+  // deterministic scatter: a golden-angle spiral clipped to the jaw band
+  for (let i = 0; i < 420; i++) {
+    const r = Math.sqrt(i / 420), t = i * 2.39996;
+    const x = 300 + 96 * r * Math.cos(t), y = 236 + 62 * r * Math.sin(t);
+    const inJaw = y > 208 && ((x - 300) / 88) ** 2 + ((y - 214) / 76) ** 2 < 1;
+    if (inJaw) flecks += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.6 + (i % 3) * 0.5).toFixed(1)}" fill="#8f8a84" opacity="0.75"/>`;
+  }
+  const goatee = 'M262 248 C 270 282, 286 290, 300 290 C 314 290, 330 282, 338 248 C 326 262, 314 268, 300 268 C 286 268, 274 262, 262 248 Z';
+  return `<path d="${jaw}" fill="#b8b2ab" opacity="0.38"/>${flecks}<path d="${goatee}" fill="#e4e0da" opacity="0.85"/>` +
+    `<path d="M270 216 C 284 210, 316 210, 330 216 L 332 224 C 316 218, 284 218, 268 224 Z" fill="#d6d1ca" opacity="0.9"/>`;
+}
+/** Age lines: forehead, crow's feet, under-eye bags, the folds from nose to mouth (head space). */
+const AGE = `<g fill="none" stroke="#b07c5a" stroke-width="3" stroke-linecap="round" opacity="0.75">
+<path d="M256 104 C 280 98, 320 98, 344 104 M264 120 C 284 115, 316 115, 336 120"/>
+<path d="M236 168 L 226 164 M236 178 L 224 178 M236 188 L 226 192 M364 168 L 374 164 M364 178 L 376 178 M364 188 L 374 192"/>
+<path d="M250 198 C 260 204, 272 204, 280 199 M320 199 C 328 204, 340 204, 350 198"/>
+<path d="M282 204 C 268 214, 262 228, 264 244 M318 204 C 332 214, 338 228, 336 244"/></g>`;
+
 export function rob(book) {
-  // ---- tent, upper half (moves with the torso): a domed top cinched round his neck
+  // ---- tent, upper half (moves with the torso): a square box, the top sloping up to a collar
+  // cinched round his neck. He's sitting inside, so the box is about as tall as it is wide.
   const top = `
-<path d="M118 340 C 118 286, 170 262, 252 252 L 348 252 C 430 262, 482 286, 482 340 L 486 640 L 114 640 Z" fill="${SILVER}" ${STROKE}/>
-<path d="M440 300 C 470 320, 482 360, 482 400 L 486 640 L 430 640 C 446 520, 452 400, 440 300 Z" fill="${SILVER_SH}" opacity="0.7"/>
-${quilt(132, 470, 316, 640)}
-<path d="M150 330 C 170 300, 210 290, 250 286" stroke="${SILVER_HI}" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.9"/>
-<path d="M140 380 L 140 600" stroke="${SILVER_HI}" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
-<path d="M118 340 C 118 286, 170 262, 252 252 L 348 252 C 430 262, 482 286, 482 340" fill="none" stroke="${ZIP}" stroke-width="10"/>
-<ellipse cx="300" cy="262" rx="62" ry="18" fill="${ZIP}" ${STROKE}/>
-<path d="M250 258 C 270 268, 330 268, 350 258" stroke="#1d4a96" stroke-width="4" fill="none"/>
-${zipper(300, 280, 640)}${pull(300, 300)}`;
+<path d="M110 504 C 110 482, 124 474, 150 470 L 246 452 L 354 452 L 450 470 C 476 474, 490 482, 490 504 L 492 640 L 108 640 Z" fill="${SILVER}"/>
+<path d="M108 640 L 110 504 C 110 482, 124 474, 150 470 L 246 452 L 354 452 L 450 470 C 476 474, 490 482, 490 504 L 492 640" fill="none" ${STROKE}/>
+<path d="M444 476 C 474 482, 490 490, 490 510 L 492 640 L 440 640 C 448 590, 452 530, 444 476 Z" fill="${SILVER_SH}" opacity="0.7"/>
+${quilt(124, 476, 488, 640)}
+<path d="M140 492 C 170 478, 210 470, 244 466" stroke="${SILVER_HI}" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.9"/>
+<path d="M132 520 L 132 620" stroke="${SILVER_HI}" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+<path d="M110 504 C 110 482, 124 474, 150 470 L 246 452 L 354 452 L 450 470 C 476 474, 490 482, 490 504" fill="none" stroke="${ZIP}" stroke-width="10"/>
+<path d="M112 504 L 108 640 M488 504 L 492 640" stroke="${ZIP}" stroke-width="8"/>
+<path d="M300 470 C 350 486, 380 520, 372 600" fill="none" stroke="${ZIP}" stroke-width="5"/>
+<ellipse cx="300" cy="456" rx="60" ry="15" fill="${ZIP}" ${STROKE}/>
+<path d="M252 454 C 272 463, 328 463, 348 454" stroke="#1d4a96" stroke-width="4" fill="none"/>
+${zipper(300, 470, 640)}${pull(300, 482)}`;
   // ---- tent, lower half (stays put): the box down to the deck, the hose out the side
   const bottom = `
-<path d="M114 600 L 486 600 L 492 808 L 108 808 Z" fill="${SILVER}" ${STROKE}/>
-<path d="M430 600 L 486 600 L 492 808 L 440 808 Z" fill="${SILVER_SH}" opacity="0.7"/>
-${quilt(126, 474, 600, 800)}
-<path d="M108 808 L 492 808" stroke="${ZIP}" stroke-width="12"/>
-<path d="M112 600 L 108 808 M488 600 L 492 808" stroke="${ZIP}" stroke-width="8"/>
+<path d="M108 600 L 492 600 L 498 808 L 102 808 Z" fill="${SILVER}" ${STROKE}/>
+<path d="M440 600 L 492 600 L 498 808 L 448 808 Z" fill="${SILVER_SH}" opacity="0.7"/>
+${quilt(122, 478, 600, 800)}
+<path d="M102 808 L 498 808" stroke="${ZIP}" stroke-width="12"/>
+<path d="M108 600 L 102 808 M492 600 L 498 808" stroke="${ZIP}" stroke-width="8"/>
 ${zipper(300, 600, 800)}
-<path d="M300 640 C 270 660, 266 700, 300 716 C 334 700, 330 660, 300 640" fill="none" stroke="${ZIP}" stroke-width="5"/>
-<path d="M486 700 C 540 700, 560 740, 560 800" stroke="#5c6066" stroke-width="22" fill="none" stroke-linecap="round"/>
-${Array.from({ length: 7 }, (_, i) => { const t = i / 6; const x = 492 + 60 * Math.sin(t * 1.5), y = 700 + 100 * (1 - Math.cos(t * 1.5)); return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="11" fill="none" stroke="#8a8f96" stroke-width="3"/>`; }).join('')}
-<rect x="472" y="684" width="28" height="34" rx="6" fill="#d8dce2" ${THIN}/>`;
+<path d="M492 700 C 546 700, 566 740, 566 800" stroke="#5c6066" stroke-width="22" fill="none" stroke-linecap="round"/>
+${Array.from({ length: 7 }, (_, i) => { const t = i / 6; const x = 498 + 60 * Math.sin(t * 1.5), y = 700 + 100 * (1 - Math.cos(t * 1.5)); return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="11" fill="none" stroke="#8a8f96" stroke-width="3"/>`; }).join('')}
+<rect x="478" y="684" width="28" height="34" rx="6" fill="#d8dce2" ${THIN}/>`;
 
-  const skin = '#f2c6a2';
-  humanoid(book, 'rob', {
-    skin, skinSh: '#d9a681', skinHi: '#fff0e0',
-    scale: 1.04, headWide: 1.06,
+  const skin = '#f0c2a0';
+  // Skeleton: skeletons/rob.json. The tent is his body; one arm comes out of it.
+  body(book, 'rob', {
+    skin, skinSh: '#d49e7c', skinHi: '#fff0e0',
     towel: SILVER, stripe: ZIP,
-    browColor: '#8a6a4a',
-    // bald, with a good shine and a little fringe of stubble over the ears
+    browColor: '#b5aca2',
+    // bald, with a good shine and a grey fringe of stubble over the ears
     hair:
-      `<ellipse cx="262" cy="92" rx="34" ry="16" fill="#fff" opacity="0.75" transform="rotate(-20 262 92)"/><ellipse cx="318" cy="78" rx="10" ry="6" fill="#fff" opacity="0.6"/>` +
-      `<path d="M212 150 C 212 176, 216 196, 222 206 M388 150 C 388 176, 384 196, 378 206" stroke="#b89a7a" stroke-width="10" stroke-linecap="round" opacity="0.6" fill="none"/>`,
-    beard: `<path d="M236 236 C 250 276, 280 290, 300 290 C 320 290, 350 276, 364 236" fill="none" stroke="#c9a888" stroke-width="5" stroke-dasharray="2 6" stroke-linecap="round"/>`,
-    torsoBody: top,
-    torsoBox: [104, 206, 392, 448],
-    legsBody: bottom,
-    legsBox: [96, 586, 486, 236],
-    armsHidden: true,
-    // He never stops grinning: the "neutral" mouths are all smiles.
+      `<ellipse cx="262" cy="86" rx="32" ry="14" fill="#fff" opacity="0.7" transform="rotate(-20 262 86)"/><ellipse cx="318" cy="74" rx="10" ry="6" fill="#fff" opacity="0.55"/>` +
+      `<path d="M212 140 C 210 170, 214 194, 222 208 M388 140 C 390 170, 386 194, 378 208" stroke="#b9b3ac" stroke-width="12" stroke-linecap="round" opacity="0.85" fill="none"/>` + AGE,
+    beard: stubble(),
+    torsoBody: () => top,
+    torsoBox: [96, 434, 408, 220],
+    legsBody: () => bottom,
+    legsBox: [92, 586, 498, 236],
+    armsHidden: ['L', 'R'],
+    mouthBox: [240, 206, 120, 124],
+    // He never stops grinning: the "neutral" mouths are all smiles. The tongue is his signature.
     mouths: {
       smirk: `<path d="M256 224 C 280 232, 320 232, 344 224 C 340 252, 318 262, 300 262 C 282 262, 260 252, 256 224 Z" fill="#fff" ${STROKE}/><path d="M262 238 C 286 244, 314 244, 338 238" ${THIN} fill="none"/>`,
       flat: `<path d="M262 228 C 282 246, 318 246, 338 228" fill="none" ${STROKE}/>`,
+      tongue: `<path d="M254 220 C 280 214, 320 214, 346 220 C 344 250, 324 264, 300 264 C 276 264, 256 250, 254 220 Z" fill="#7a2a22" ${STROKE}/>` +
+        `<path d="M262 222 L 338 222 L 334 234 L 266 234 Z" fill="#fff"/><path d="M286 222 L 286 233 M300 222 L 300 234 M314 222 L 314 233" stroke="#d8d0c8" stroke-width="2"/>` +
+        `<path d="M272 240 C 268 284, 278 322, 300 324 C 322 322, 332 284, 328 240 C 318 246, 282 246, 272 240 Z" fill="#e8737c" ${STROKE}/>` +
+        `<path d="M300 252 L 300 300" stroke="#b8454f" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="286" cy="272" rx="6" ry="12" fill="#fff" opacity="0.45"/>`,
     },
     props: [
       {
@@ -154,12 +184,14 @@ function robPhoto() {
 <rect x="10" y="80" width="60" height="90" fill="#fbfbf8" stroke="${INK}" stroke-width="3"/><rect x="18" y="88" width="44" height="74" fill="#3e4a52"/><rect x="300" y="70" width="90" height="170" fill="#fbfbf8" stroke="${INK}" stroke-width="3"/><rect x="310" y="80" width="70" height="150" fill="#4a5560"/>
 <rect x="0" y="230" width="400" height="70" fill="#a97e53"/>${[0, 1].map((i) => `<path d="M0 ${248 + i * 22} L 400 ${248 + i * 22}" stroke="#6e4c2e" stroke-width="2"/>`).join('')}
 <path d="M200 44 L 200 56" stroke="#5a3a22" stroke-width="4"/><ellipse cx="200" cy="58" rx="70" ry="8" fill="#9a6a3e" stroke="${INK}" stroke-width="2"/>
-<g transform="translate(200 175) scale(0.36) translate(-300 -500)">
-<path d="M118 340 C 118 286, 170 262, 252 252 L 348 252 C 430 262, 482 286, 482 340 L 492 808 L 108 808 Z" fill="${SILVER}" ${STROKE}/>${quilt(132, 470, 316, 800)}<path d="M300 280 L 300 800" stroke="${ZIP}" stroke-width="9"/><path d="M108 808 L 492 808" stroke="${ZIP}" stroke-width="12"/><ellipse cx="300" cy="262" rx="62" ry="18" fill="${ZIP}" ${STROKE}/>
-<ellipse cx="208" cy="184" rx="17" ry="26" fill="#f2c6a2" ${STROKE}/><ellipse cx="392" cy="184" rx="17" ry="26" fill="#f2c6a2" ${STROKE}/>
-<path d="M214 122 C 214 80, 258 62, 300 62 C 342 62, 386 80, 386 122 L 392 204 C 392 252, 352 288, 300 288 C 248 288, 208 252, 208 204 Z" fill="#f2c6a2" ${STROKE}/><ellipse cx="262" cy="92" rx="34" ry="16" fill="#fff" opacity="0.75" transform="rotate(-20 262 92)"/>
+<g transform="translate(200 175) scale(0.36) translate(-300 -560)">
+<path d="M110 504 C 110 482, 124 474, 150 470 L 246 452 L 354 452 L 450 470 C 476 474, 490 482, 490 504 L 498 808 L 102 808 Z" fill="${SILVER}" ${STROKE}/>${quilt(124, 476, 488, 800)}<path d="M300 470 L 300 800" stroke="${ZIP}" stroke-width="9"/><path d="M102 808 L 498 808" stroke="${ZIP}" stroke-width="12"/><ellipse cx="300" cy="456" rx="60" ry="15" fill="${ZIP}" ${STROKE}/>
+<g transform="translate(0 185)">
+<ellipse cx="208" cy="184" rx="17" ry="26" fill="#f0c2a0" ${STROKE}/><ellipse cx="392" cy="184" rx="17" ry="26" fill="#f0c2a0" ${STROKE}/>
+<path d="M214 122 C 214 80, 258 62, 300 62 C 342 62, 386 80, 386 122 L 392 204 C 392 252, 352 288, 300 288 C 248 288, 208 252, 208 204 Z" fill="#f0c2a0" ${STROKE}/><ellipse cx="262" cy="92" rx="34" ry="16" fill="#fff" opacity="0.75" transform="rotate(-20 262 92)"/>${stubble()}
 <path d="M244 182 C 254 172, 274 172, 284 182 M316 182 C 326 172, 346 172, 356 182" fill="none" ${STROKE}/>
 <path d="M256 224 C 280 232, 320 232, 344 224 C 340 252, 318 262, 300 262 C 282 262, 260 252, 256 224 Z" fill="#fff" ${STROKE}/><path d="M300 166 C 292 192, 284 204, 296 212 C 304 216, 314 212, 314 204" fill="none" ${STROKE}/>
+</g>
 </g>
 <rect x="20" y="236" width="40" height="44" rx="6" fill="#2f7fd6" stroke="${INK}" stroke-width="3"/><path d="M60 250 C 90 240, 100 260, 120 250" stroke="#5c6066" stroke-width="6" fill="none"/><path d="M340 250 L 366 250 L 368 290 L 338 290 Z" fill="#dff1ff" stroke="${INK}" stroke-width="3"/>${waterLabel(353, 274, 0.35)}`;
 }

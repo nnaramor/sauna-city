@@ -1,4 +1,29 @@
-import { ASSET_BASE, loadManifest } from '../render/AssetLoader';
+import { ASSET_BASE, loadManifest, type CharacterEntry } from '../render/AssetLoader';
+
+/** 2D affine [a, b, c, d, e, f] as in CSS matrix(). */
+type Mat = [number, number, number, number, number, number];
+const IDENT: Mat = [1, 0, 0, 1, 0, 0];
+const mul = (m: Mat, n: Mat): Mat => [
+  m[0] * n[0] + m[2] * n[1],
+  m[1] * n[0] + m[3] * n[1],
+  m[0] * n[2] + m[2] * n[3],
+  m[1] * n[2] + m[3] * n[3],
+  m[0] * n[4] + m[2] * n[5] + m[4],
+  m[1] * n[4] + m[3] * n[5] + m[5],
+];
+const rotAbout = (a: number, x: number, y: number): Mat => {
+  const c = Math.cos(a), s = Math.sin(a);
+  return [c, s, -s, c, x - c * x + s * y, y - s * x - c * y];
+};
+
+/** Head-and-shoulders crop, scaled by his head size (neck to crown, from his skeleton's bubble socket). */
+function defaultCrop(c: CharacterEntry): [number, number, number, number] {
+  const head = c.parts.head;
+  const crown = c.sockets?.bubble?.y ?? -205;
+  if (!head) return [40, 60, 520, 520];
+  const size = Math.round((520 / 205) * Math.abs(crown));
+  return [Math.round(head.pivot[0] - size / 2), Math.round(head.pivot[1] - size * 0.404), size, size];
+}
 
 /**
  * A static DOM portrait assembled from the same manifest parts the bout rig uses,
@@ -20,8 +45,19 @@ export async function portrait(
   const wrap = document.createElement('div');
   wrap.className = 'portrait';
   if (!c) return wrap;
-  // Default crop: head and shoulders, in character space [x, y, w, h].
-  const [cx, cy, cw, ch] = opts.crop ?? [40, 60, 520, 520];
+  // Default crop: head and shoulders, in character space [x, y, w, h], sized by his head.
+  const [cx, cy, cw, ch] = opts.crop ?? defaultCrop(c);
+  // Rest rotations (from his skeleton): each part turns about its pivot, children with it.
+  const world = new Map<string, Mat>();
+  const matOf = (name: string): Mat => {
+    const hit = world.get(name);
+    if (hit) return hit;
+    const p = c.parts[name];
+    const local = p.rest ? rotAbout(p.rest, p.pivot[0], p.pivot[1]) : IDENT;
+    const m = p.parent ? mul(matOf(p.parent), local) : local;
+    world.set(name, m);
+    return m;
+  };
   const inner = document.createElement('div');
   inner.className = 'portrait-inner';
   inner.style.width = `${cw}px`;
@@ -37,7 +73,9 @@ export async function portrait(
     img.src = ASSET_BASE + f.src;
     img.alt = '';
     img.draggable = false;
-    const box = `position:absolute;left:${p.pivot[0] - f.anchor[0] * f.w - cx}px;top:${p.pivot[1] - f.anchor[1] * f.h - cy}px;width:${f.w}px;height:${f.h}px`;
+    // the image's top-left in character space, then his rest pose, then the crop offset
+    const m = mul(mul([1, 0, 0, 1, -cx, -cy], matOf(name)), [1, 0, 0, 1, p.pivot[0] - f.anchor[0] * f.w, p.pivot[1] - f.anchor[1] * f.h]);
+    const box = `position:absolute;left:0;top:0;transform-origin:0 0;transform:matrix(${m.map((v) => +v.toFixed(4)).join(',')});width:${f.w}px;height:${f.h}px`;
     img.style.cssText = box;
     inner.append(img);
     const tint = p.tint && opts.tint?.[p.tint];

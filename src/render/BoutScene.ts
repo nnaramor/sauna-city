@@ -5,7 +5,7 @@ import { scoreBout, type BoutResult } from '../sim/score';
 import { ASSET_BASE, getManifest, tex, type FrameEntry } from './AssetLoader';
 import { Rig } from './rig/Rig';
 import { Animator, mirrorClip } from './rig/Animator';
-import { clipsFor, MIRROR_ON_R } from './clips/moves';
+import { clipsFor, MIRROR_ON_R, restOf } from './clips/moves';
 import type { Clip } from './rig/Animator';
 import { PLAYER_CLIPS } from './clips/player';
 import { Steam, makeNoiseTexture } from './fx/Steam';
@@ -216,7 +216,7 @@ export class BoutScene {
 
     // ---- characters
     const ce = m.characters[cfg.opponent.id];
-    this.clips = clipsFor(cfg.opponent.id);
+    this.clips = clipsFor(cfg.opponent.id, restOf(ce));
     this.hiddenParts = Object.entries(ce.parts).filter(([, p]) => p.hidden).map(([id]) => id);
     this.brody = new Rig(ce);
     this.brody.root.position.set(SEAT.x, SEAT.y);
@@ -240,7 +240,8 @@ export class BoutScene {
     this.aura.anchor.set(0.5);
     this.aura.tint = 0xffd27a;
     this.aura.blendMode = 'add';
-    this.aura.position.set(SEAT.x, SEAT.y - 240);
+    const au = ce.sockets?.aura ?? { x: 0, y: -240 };
+    this.aura.position.set(SEAT.x + au.x * ce.scale, SEAT.y + au.y * ce.scale);
     this.aura.scale.set(7);
     this.aura.alpha = 0;
 
@@ -378,6 +379,18 @@ export class BoutScene {
     return { x: p.x, y: p.y };
   }
 
+  /** An opponent socket (from his skeleton) in screen space. */
+  private oppScreen(name: string, jitter?: [number, number]) {
+    const s = this.brody.socket(name, jitter);
+    return s ? this.toScreen(s.node, s.x, s.y) : this.toScreen(this.brody.root);
+  }
+
+  /** An opponent socket in world space. */
+  private oppWorld(name: string, jitter?: [number, number]) {
+    const s = this.brody.socket(name, jitter);
+    return this.world.toLocal(s ? s.node.toGlobal({ x: s.x, y: s.y }) : this.brody.root.toGlobal({ x: 0, y: 0 }));
+  }
+
   private key(e: KeyboardEvent, down: boolean) {
     if (down) this.keys.add(e.key);
     else this.keys.delete(e.key);
@@ -505,7 +518,7 @@ export class BoutScene {
     this.plungeUi?.update();
     if (!this.ended) audio.update(dt, sim.heat, this.roomHeat());
     if (this.hud.bubbleVisible) {
-      const p = this.toScreen(this.brody.node('head')!, 0, -205);
+      const p = this.oppScreen('bubble');
       this.hud.positionBubble(p.x, p.y);
     }
   }
@@ -575,7 +588,7 @@ export class BoutScene {
         this.shake = Math.max(this.shake, 6 * e.force);
         break;
       case 'moveResolved': {
-        const scr = this.toScreen(this.brody.node('head')!, 0, 80);
+        const scr = this.oppScreen('callout');
         const k = e.move.def.kind;
         if (e.result === 'perfect') {
           audio.perfect();
@@ -852,7 +865,7 @@ export class BoutScene {
   }
 
   private say(text: string, kind: 'talk' | 'shout', crack = 0) {
-    const p = this.toScreen(this.brody.node('head')!, 0, -205);
+    const p = this.oppScreen('bubble');
     this.hud.bubble(text, p.x, p.y, kind, crack);
     this.talkT = 0;
   }
@@ -1112,8 +1125,7 @@ export class BoutScene {
   }
 
   private spawnDrop() {
-    const head = this.brody.node('head')!;
-    const p = this.world.toLocal(head.toGlobal({ x: (Math.random() - 0.5) * 140, y: -40 + Math.random() * 40 }));
+    const p = this.oppWorld('drip', [Math.random(), Math.random()]);
     const s = new Sprite(tex(getManifest().fx.drop));
     s.anchor.set(0.5);
     s.position.set(p.x, p.y);
@@ -1370,8 +1382,7 @@ export class BoutScene {
   /** The towel whips out from his fist toward one side of you. */
   private launchSnap(aim: 'L' | 'R', ms: number) {
     const m = getManifest();
-    const fist = this.brody.node('forearmR')!;
-    const from = this.world.toLocal(fist.toGlobal({ x: -38, y: 122 })); // fist, in forearm space
+    const from = this.oppWorld('fistR');
     const to = { x: aim === 'L' ? 150 : 570, y: 1080 };
     const s = new Sprite(tex(m.fx.whip));
     s.anchor.set(0, 0.5);
@@ -1385,7 +1396,7 @@ export class BoutScene {
     this.tween(ms / 1000, (u) => {
       if (snap.result === null || !snap.done) {
         // stay attached to his fist as the arm flings out
-        const f = this.world.toLocal(fist.toGlobal({ x: -38, y: 122 }));
+        const f = this.oppWorld('fistR');
         s.position.copyFrom(f);
         s.rotation = Math.atan2(to.y - f.y, to.x - f.x) + Math.sin(u * 20) * 0.03 * (1 - u);
         const len = Math.hypot(to.x - f.x, to.y - f.y) / 412;
@@ -1401,8 +1412,7 @@ export class BoutScene {
   /** A venik/palm swing: leaves fly at one side of you. */
   private launchLeaf(aim: 'L' | 'R', ms: number, palm: boolean) {
     const m = getManifest();
-    const hand = this.brody.node(palm ? (aim === 'L' ? 'forearmL' : 'forearmR') : 'forearmR')!;
-    const from = this.world.toLocal(hand.toGlobal({ x: 0, y: 110 }));
+    const from = this.oppWorld(palm && aim === 'L' ? 'fistL' : 'fistR');
     const to = { x: aim === 'L' ? 170 : 550, y: 1120 };
     const n = palm ? 1 : 4;
     for (let i = 0; i < n; i++) {
@@ -1428,8 +1438,7 @@ export class BoutScene {
   /** Electrolyte mist sprays across one side of your view. */
   private launchMist(aim: 'L' | 'R', ms: number) {
     const m = getManifest();
-    const hand = this.brody.node('forearmR')!;
-    const from = this.world.toLocal(hand.toGlobal({ x: -20, y: 120 }));
+    const from = this.oppWorld('fistR');
     const s = new Sprite(tex(m.fx.spray));
     s.anchor.set(0, 0.5);
     s.position.copyFrom(from);

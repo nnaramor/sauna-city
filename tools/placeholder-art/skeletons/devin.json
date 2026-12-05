@@ -1,0 +1,102 @@
+{
+  "id": "devin",
+  "about": "Slim, narrow shoulders, slightly hunched: short neck, sloping shoulders raised toward his ears, head low and forward, hands resting on his thighs.",
+  "origin": [
+    300,
+    600
+  ],
+  "scale": 1,
+  "tScale": 0.95,
+  "head": {
+    "scale": 0.98
+  },
+  "joints": {
+    "hip": [
+      300,
+      600
+    ],
+    "neck": [
+      300,
+      300
+    ],
+    "shoulderL": [
+      194,
+      338
+    ],
+    "elbowL": [
+      194,
+      478
+    ],
+    "fistL": [
+      194,
+      596
+    ],
+    "kneeL": [
+      250,
+      702
+    ],
+    "footL": [
+      244,
+      806
+    ]
+  },
+  "rest": {
+    "upperArmL": -0.06,
+    "forearmL": -0.2,
+    "head": 0.04
+  },
+  "body": {
+    "torso": {
+      "neckW": 56,
+      "style": "slim",
+      "pecs": 0.3,
+      "outline": [
+        [
+          44,
+          300
+        ],
+        [
+          96,
+          314
+        ],
+        [
+          120,
+          346
+        ],
+        [
+          116,
+          420
+        ],
+        [
+          106,
+          500
+        ],
+        [
+          112,
+          604
+        ]
+      ]
+    },
+    "arms": {
+      "upper": [
+        25,
+        20
+      ],
+      "fore": [
+        20,
+        16
+      ],
+      "fist": 23,
+      "bulge": 0.06,
+      "prop": 0.92
+    },
+    "legs": {
+      "lapW": 122,
+      "lapBottom": 706,
+      "shinW": 22,
+      "footW": 32,
+      "footH": 13
+    },
+    "sweatScale": 0.95
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "brody",
+  "about": "The baseline. Very broad shoulders, V-shaped torso, small head. Measured from his hand-drawn art in brody.mjs, which is drawn in his rest pose, so every rest rotation is 0.",
+  "origin": [300, 600],
+  "scale": 1,
+  "tScale": 1,
+  "joints": {
+    "hip": [300, 600],
+    "neck": [300, 270],
+    "headTop": [300, 56],
+    "eyes": [300, 176],
+    "brows": [300, 146],
+    "mouth": [300, 236],
+    "shoulderL": [176, 302],
+    "elbowL": [128, 446],
+    "fistL": [166, 568],
+    "kneeL": [238, 704],
+    "footL": [222, 806]
+  },
+  "rest": {},
+  "sockets": {
+    "bubble": { "part": "head", "at": [300, 65] },
+    "callout": { "part": "head", "at": [300, 350] },
+    "drip": { "part": "head", "at": [300, 250], "size": [140, 40] },
+    "aura": { "part": null, "at": [300, 360] }
+  }
+}

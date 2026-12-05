@@ -21,11 +21,25 @@ export interface PartEntry {
   /** Tinted at runtime: 'skin' or 'hair' (draw these parts in neutral light tones). */
   tint?: 'skin' | 'hair';
   alpha?: number;
+  /** Rest rotation (radians) applied on top of the drawing; clip rotations add to it. */
+  rest?: number;
   frames: Record<string, FrameEntry>;
+}
+/** A named point on a character, in its part's local (unrotated) space; part null = the root. */
+export interface SocketEntry {
+  part: string | null;
+  x: number;
+  y: number;
+  /** Optional spread around the point (e.g. where drips may start). */
+  w?: number;
+  h?: number;
 }
 export interface CharacterEntry {
   origin: [number, number];
   scale: number;
+  /** Multiplier for clip x/y offsets, so a move's travel matches this body's size. Default 1. */
+  tScale?: number;
+  sockets?: Record<string, SocketEntry>;
   parts: Record<string, PartEntry>;
 }
 export interface PropEntry extends FrameEntry {

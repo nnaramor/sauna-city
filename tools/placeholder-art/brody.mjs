@@ -1,4 +1,7 @@
-import { INK, STROKE, THIN, mirror, mirrorBox, mirrorPt, drop } from './lib.mjs';
+import { INK, STROKE, THIN, mirror, mirrorBox, drop } from './lib.mjs';
+import { loadSkeleton, rigged } from './skeleton.mjs';
+
+const SK = loadSkeleton('brody');
 
 // Brody — gym bro. Character space: 600 × 820, seat point (hips on bench) at (300, 600).
 const SKIN = '#f0a878';
@@ -112,8 +115,8 @@ const sweatBodyLight = drop(210, 330, 1.2) + drop(390, 350, 1.1) + drop(300, 420
 const sweatBodyHeavy = sweatBodyLight + drop(250, 300, 1.0) + drop(350, 300, 1.0) + drop(180, 420, 1.3) + drop(420, 430, 1.3) + drop(270, 500, 1.0) + drop(330, 520, 1.1) + drop(230, 380, 0.9);
 
 // ---------------------------------------------------------------- arms (drawn left, mirrored right)
-const SHOULDER_L = [176, 302];
-const ELBOW_L = [128, 446];
+// His art below is hand-drawn around these joints (skeletons/brody.json).
+const ELBOW_L = SK.joints.elbowL;
 const UPPER_L_BOX = [92, 268, 128, 210];
 const upperL = `
 <path d="M162 278 C 120 286, 96 338, 104 392 C 108 426, 112 448, 126 466 C 150 476, 166 464, 170 444 C 180 404, 210 362, 210 322 C 210 294, 188 276, 162 278 Z" fill="${SKIN}" ${STROKE}/>
@@ -133,7 +136,7 @@ const foreL = `
 // ---------------------------------------------------------------- props held in hands
 // Gym towel twisted into a rat-tail, gripped in his right fist (screen right).
 // Rides on forearmR, same pivot as the forearm.
-const ELBOW_R = mirrorPt(CX, ELBOW_L);
+const ELBOW_R = SK.joints.elbowR;
 const RAT_BOX = [404, 520, 120, 240];
 const ratTail = `
 <path d="M424 560 C 440 610, 470 650, 486 700 C 492 720, 500 738, 506 748 L 494 752 C 484 738, 474 722, 466 704 C 448 660, 420 620, 410 574 Z" fill="#e9f3f4" ${STROKE}/>
@@ -152,25 +155,21 @@ const phone = `
 export function brody(book) {
   const upperR = mirror(CX, upperL);
   const foreR = mirror(CX, foreL);
-  book.character('brody', {
-    origin: [300, 600],
-    scale: 1.0,
-    parts: [
-      { id: 'legs', parent: null, pivot: [300, 600], z: 0, frames: { default: { box: [150, 590, 300, 236], body: legs } } },
-      { id: 'torso', parent: null, pivot: [300, 600], z: 2, frames: { default: { box: [118, 206, 364, 462], body: torso } } },
-      { id: 'sweatBody', parent: 'torso', pivot: [300, 600], z: 3, alpha: 0, frames: { light: { box: BODY_BOX, body: sweatBodyLight }, heavy: { box: BODY_BOX, body: sweatBodyHeavy } } },
-      { id: 'upperArmL', parent: 'torso', pivot: SHOULDER_L, z: 4, frames: { default: { box: UPPER_L_BOX, body: upperL } } },
-      { id: 'forearmL', parent: 'upperArmL', pivot: ELBOW_L, z: 5, frames: { default: { box: FORE_L_BOX, body: foreL } } },
+  book.character('brody', rigged(SK, [
+      { id: 'legs', parent: null, z: 0, frames: { default: { box: [150, 590, 300, 236], body: legs } } },
+      { id: 'torso', parent: null, z: 2, frames: { default: { box: [118, 206, 364, 462], body: torso } } },
+      { id: 'sweatBody', parent: 'torso', z: 3, alpha: 0, frames: { light: { box: BODY_BOX, body: sweatBodyLight }, heavy: { box: BODY_BOX, body: sweatBodyHeavy } } },
+      { id: 'upperArmL', parent: 'torso', z: 4, frames: { default: { box: UPPER_L_BOX, body: upperL } } },
+      { id: 'forearmL', parent: 'upperArmL', z: 5, frames: { default: { box: FORE_L_BOX, body: foreL } } },
       { id: 'phone', parent: 'forearmL', pivot: ELBOW_L, z: 6, hidden: true, frames: { default: { box: PHONE_BOX, body: phone } } },
-      { id: 'upperArmR', parent: 'torso', pivot: mirrorPt(CX, SHOULDER_L), z: 4, frames: { default: { box: mirrorBox(CX, UPPER_L_BOX), body: upperR } } },
-      { id: 'forearmR', parent: 'upperArmR', pivot: ELBOW_R, z: 5, frames: { default: { box: mirrorBox(CX, FORE_L_BOX), body: foreR } } },
+      { id: 'upperArmR', parent: 'torso', z: 4, frames: { default: { box: mirrorBox(CX, UPPER_L_BOX), body: upperR } } },
+      { id: 'forearmR', parent: 'upperArmR', z: 5, frames: { default: { box: mirrorBox(CX, FORE_L_BOX), body: foreR } } },
       { id: 'ratTail', parent: 'forearmR', pivot: ELBOW_R, z: 3, hidden: true, frames: { default: { box: RAT_BOX, body: ratTail } } },
-      { id: 'head', parent: 'torso', pivot: [300, 270], z: 7, frames: { default: { box: HEAD_BOX, body: head } } },
-      { id: 'flush', parent: 'head', pivot: [300, 270], z: 8, alpha: 0, frames: { default: { box: HEAD_BOX, body: flush } } },
-      { id: 'eyes', parent: 'head', pivot: [300, 176], z: 9, frames: Object.fromEntries(Object.entries(eyes).map(([k, b]) => [k, { box: EYE_BOX, body: b }])) },
-      { id: 'brows', parent: 'head', pivot: [300, 146], z: 10, frames: Object.fromEntries(Object.entries(brows).map(([k, b]) => [k, { box: BROW_BOX, body: b }])) },
-      { id: 'mouth', parent: 'head', pivot: [300, 236], z: 10, frames: Object.fromEntries(Object.entries(mouths).map(([k, b]) => [k, { box: MOUTH_BOX, body: b }])) },
-      { id: 'sweatHead', parent: 'head', pivot: [300, 270], z: 11, alpha: 0, frames: { light: { box: HEAD_BOX, body: sweatHeadLight }, heavy: { box: HEAD_BOX, body: sweatHeadHeavy } } },
-    ],
-  });
+      { id: 'head', parent: 'torso', z: 7, frames: { default: { box: HEAD_BOX, body: head } } },
+      { id: 'flush', parent: 'head', z: 8, alpha: 0, frames: { default: { box: HEAD_BOX, body: flush } } },
+      { id: 'eyes', parent: 'head', z: 9, frames: Object.fromEntries(Object.entries(eyes).map(([k, b]) => [k, { box: EYE_BOX, body: b }])) },
+      { id: 'brows', parent: 'head', z: 10, frames: Object.fromEntries(Object.entries(brows).map(([k, b]) => [k, { box: BROW_BOX, body: b }])) },
+      { id: 'mouth', parent: 'head', z: 10, frames: Object.fromEntries(Object.entries(mouths).map(([k, b]) => [k, { box: MOUTH_BOX, body: b }])) },
+      { id: 'sweatHead', parent: 'head', z: 11, alpha: 0, frames: { light: { box: HEAD_BOX, body: sweatHeadLight }, heavy: { box: HEAD_BOX, body: sweatHeadHeavy } } },
+  ]));
 }

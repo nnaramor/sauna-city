@@ -12,7 +12,7 @@ Title → player creator (first run) → spinning globe map → locker room (opp
 
 - **US Circuit:** 1 Brody (Miami gym), 2 Devin (Austin biohack lab), 3 Sage (NorCal hot springs), 4 Estelle (NYC Lower East Side schvitz)
 - **World Circuit:** 5 Ivan (Moscow banya), 6 Kumoyama (Tokyo sento), 7 Urho Usva, the champion (Finnish smoke sauna, three rounds with an ice-hole plunge between)
-- **Secret:** Rob, unlocked after the champion with the passcode SAUNA CITY BABY. His invitation arrives as a text message with a photo. He's on a screened back porch in North Carolina, zipped into a $49 quilted silver steam tent with only his bald head out.
+- **Secret:** Rob, unlocked after the champion with the passcode SAUNA CITY BABY. His invitation arrives as a text message with a photo. He's on a screened back porch in North Carolina, sitting zipped into a $49 quilted silver steam tent, a square box about as tall as it is wide, with only his bald head out. He's older, with grey stubble and a white goatee. His signature is sticking his tongue out.
 
 Beaten venues can be replayed as Rematch or Title Defense (harder, +25% Sweat Equity). Currency is **Sweat Equity (SE)**, earned by time survived.
 
@@ -42,7 +42,7 @@ Each opponent: venue, personality, signature moves, the tell you read. Moves and
 | 5 | **Ivan** | Birch & Stone Banya, back room, Moscow | Banya master, felt hat, birch venik, beard | Venik flurry (short and long), wafts steam down at you | Chatty when comfortable, hums when it hurts, then goes quiet |
 | 6 | **Kumoyama** | Kumo-no-Yu bathhouse, Tokyo | Sumo wrestler, topknot | Stomp (bench shake), tsuppari palm flurry, an enormous exhale across the room, **totonou** (blissful calm: no tells at all) | Very subtle sweat |
 | 7 | **Urho Usva** (the champion; internal id `pekka`) | Lakeside Smoke Sauna, by the ice hole | Goofy, relentless Finn, felt hat, mustache | Big löyly from a whole bucket, stokes the stove, a long Finnish silence (don't fidget), vihta flurry, stomp. Three rounds with a cold plunge between; how long he stays in the ice tells you how long he'll last next round | Tells come late |
-| S | **Rob** | The Back Porch, North Carolina | Bald, enormous grin, quilted silver steam tent, gallon jug | Turns the fan off, "SAUNA CITY, BABY!" hype, drinks from the jug (cools himself), steamer hose comes loose, a long porch story | Tells barely move. He never wants to leave. |
+| S | **Rob** | The Back Porch, North Carolina | Older, bald, grey stubble, enormous grin, square quilted silver steam tent, gallon jug | Turns the fan off, "SAUNA CITY, BABY!" hype (tongue out), drinks from the jug (cools himself), steamer hose comes loose, a long porch story | Tells barely move. He never wants to leave. |
 
 Sample voice (keep this register: deadpan, specific, short):
 - Brody: "Two hundred grams of protein before noon." / breaking: "Is the door… always that far?"
@@ -64,7 +64,7 @@ Gear with 2–3 tiers: Towel (Hand → Turkish → Linen), Flip Flops (Foam → 
 
 ## How art is built (hard constraints for any replacement art)
 - Every character is a **cutout rig**: a tree of parts (legs, torso, upper/fore arms, head, eyes, brows, mouth, overlays, props), each with a pivot, parent and z-order, animated by keyframed clips. Faces are swapped frames: 7 eye states, 4 brows, 8 mouths. Sweat and flush are separate overlays whose opacity rises with heat; **they are the tells**, so they must read clearly at phone size.
-- All eight opponents are **one parameterised humanoid** (`tools/placeholder-art/humanoid.mjs`): same part names, pivots and proportions, scaled wider or narrower, so they share animation clips. Character space 600×820, seat at (300, 600). This is why they all have the same pose and silhouette.
+- Each opponent has **his own skeleton** (`tools/placeholder-art/skeletons/<id>.json`): joint positions, part proportions, rest rotations (posture: Kumoyama's hands on his knees, Sage's slouch) and a travel scale for animation. All of them keep the **same part names**, so a move's clip, written once, plays on everyone; where a move doesn't read on a body it is re-aimed or patched for him (`src/render/clips/moves.ts`). Character space 600×820, seat at (300, 600). Pivots, rests and sockets in the manifest are generated from the skeletons. Limbs are drawn hanging straight along the bone; the rest pose is applied by the rig, so part art is upright (see `assets.csv` `pivot` and `rest_rad`).
 - `public/assets/manifest.json` maps every slot to a file, a design size (w×h) and an anchor (0–1 pivot inside the image). Replacing art = drop a PNG at the same framing and change the `src`. The sprite is drawn at the manifest's w×h whatever the PNG's pixel size, so deliver at 2× or 3× with the **same aspect ratio and the same pivot point**.
 - Player skin and hair parts are **tinted at runtime** (multiply). Paint them in white/light-grey with grey shading and dark outlines; colour comes from the creator.
 - Room backdrops are 920×1720 design units and are cropped to the phone's width, so keep important content in the middle.
@@ -74,7 +74,7 @@ The full slot list is `assets.csv` (418 rows: every frame with file, size, ancho
 
 ## What looks unfinished (from the screenshots in `screenshots/`)
 Established (visible in the captures):
-1. **Every opponent has the same body and pose.** Kumoyama the sumo wrestler and tiny ancient Estelle share a silhouette with Brody. Arms hang identically. This is the single biggest gap.
+1. ~~**Every opponent has the same body and pose.**~~ Addressed: each opponent now has his own skeleton and silhouette (Kumoyama twice as wide with his hands on his knees, Estelle half-height in her plastic chair, and so on). See `screenshots/00-contact-skeletons.png`. The bodies are still placeholder vectors; the faces are still the shared eyes × brows × mouth rig.
 2. **Every room has the same layout:** door left, thermometer top left, bench rails across, stove bottom right. Venues differ mostly by wall colour and one or two props. Kumoyama's sento mural reads as a small window rather than the wall-sized Mt Fuji painting a sento is known for, and there's no tile; the smoke sauna isn't sooty or dark enough.
 3. **The player's head is a large flat blob** covering the lower-centre of the screen; the curly hairstyle reads as a brown mass.
 4. **HUD collisions:** "LIE DOWN" and "FLIP FLOPS" labels clip outside their circles; the coaching banner and the "HOLD STILL" centre text overlap (Devin, 11-devin-bout-b-mid); Estelle's chatter bubbles cover her face and the opponent bubble; the sweat drop hazard sits on top of the HEAT bar.

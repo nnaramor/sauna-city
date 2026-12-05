@@ -1,0 +1,98 @@
+{
+  "id": "rob",
+  "about": "Sitting zipped into a square quilted steam tent, only his head out at the top. The box is about as wide as it is tall, so he is much shorter than the standing cast; one arm (his right) comes out through the side when he does anything.",
+  "origin": [
+    300,
+    600
+  ],
+  "scale": 1.04,
+  "tScale": 1,
+  "head": {
+    "scale": 1.0,
+    "wide": 1.06
+  },
+  "joints": {
+    "hip": [
+      300,
+      600
+    ],
+    "neck": [
+      300,
+      455
+    ],
+    "shoulderL": [
+      178,
+      503
+    ],
+    "elbowL": [
+      178,
+      651
+    ],
+    "fistL": [
+      178,
+      777
+    ],
+    "kneeL": [
+      238,
+      720
+    ],
+    "footL": [
+      222,
+      806
+    ]
+  },
+  "rest": {},
+  "body": {
+    "torso": {
+      "neckW": 64,
+      "style": "slim",
+      "outline": [
+        [
+          60,
+          450
+        ],
+        [
+          160,
+          472
+        ],
+        [
+          176,
+          520
+        ],
+        [
+          176,
+          640
+        ]
+      ]
+    },
+    "arms": {
+      "upper": [
+        27,
+        22
+      ],
+      "fore": [
+        22,
+        18
+      ],
+      "fist": 26,
+      "bulge": 0.06,
+      "prop": 1.0
+    },
+    "legs": {
+      "lapW": 180,
+      "shinW": 30,
+      "footW": 40,
+      "footH": 16
+    },
+    "sweatScale": 1.15
+  },
+  "sockets": {
+    "callout": {
+      "part": "torso",
+      "at": [
+        300,
+        580
+      ]
+    }
+  }
+}

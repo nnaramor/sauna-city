@@ -3,8 +3,10 @@ import type { OpponentId } from '../../data/types';
 import { BRODY_CLIPS } from './brody';
 
 /**
- * Clips for the Phase 4 cast. Every opponent shares Brody's rig (same part names and joints),
- * so clips are keyed by move id and reused across opponents. Arm rotation: positive swings the
+ * Clips for the cast. Every opponent has his own skeleton (tools/placeholder-art/skeletons) but the
+ * same part names, so clips are keyed by move id and reused across opponents: values are offsets
+ * from each body's rest pose, and x/y travel is scaled by his skeleton's tScale. Where a shared
+ * clip doesn't read on a body, ADAPT below re-aims or patches it for him. Arm rotation: positive swings the
  * screen-left arm outward/up; the screen-right arm mirrors with negative values.
  */
 function wiggle(from: number, to: number, step: number, a: number, base = 0, prop: 'rot' | 'y' | 'x' | 'sy' = 'rot'): Key[] {
@@ -312,10 +314,10 @@ const ROB: Record<string, Clip> = {
   windup_fanOff: { dur: 1300, tracks: { upperArmR: [{ t: 0, rot: -0.3 }, { t: 700, rot: -2.7, e: 'out' }], forearmR: [{ t: 0 }, { t: 700, rot: -0.2, e: 'out' }], head: [{ t: 0 }, { t: 600, rot: -0.12, y: -6, e: 'out' }] }, show: armOut, frames: { eyes: [[0, 'open']], mouth: [[0, 'smirk']] } },
   strike_fanOff: { dur: 300, tracks: { upperArmR: [{ t: 0, rot: -2.7 }, { t: 120, rot: -2.55, y: 14, e: 'out' }], forearmR: [{ t: 0, rot: -0.2 }] }, show: armOut, frames: { mouth: [[0, 'grin']], eyes: [[0, 'squint']] } },
   recover_fanOff: { dur: 1800, tracks: { upperArmR: [{ t: 0, rot: -2.55 }, ...wiggle(200, 1300, 220, 0.08, -2.55), { t: 1800, rot: -0.3, e: 'inOut' }], forearmR: [{ t: 0, rot: -0.2 }, { t: 1800, e: 'inOut' }], head: [{ t: 0, rot: -0.12 }, { t: 1800, e: 'inOut' }] }, show: { upperArmR: [[0, true], [1700, false]], forearmR: [[0, true], [1700, false]] }, frames: { mouth: [[0, 'grin']], eyes: [[0, 'calm']] } },
-  // "SAUNA CITY, BABY!"
+  // "SAUNA CITY, BABY!" and the tongue comes out: his signature
   windup_hype: { dur: 900, tracks: { torso: [{ t: 0 }, { t: 700, sy: 1.05, sx: 1.03, e: 'out' }], head: [{ t: 0 }, { t: 700, y: -14, rot: -0.05, e: 'out' }] }, frames: { mouth: [[0, 'smirk']], eyes: [[0, 'wide']], brows: [[0, 'raised']] } },
-  strike_hype: { dur: 600, tracks: { torso: [{ t: 0, sy: 1.05 }, { t: 100, sy: 0.97, sx: 1.04, e: 'out' }], head: [{ t: 0, y: -14 }, ...wiggle(80, 600, 90, 0.08, 0)] }, frames: { mouth: [[0, 'talk']], eyes: [[0, 'squint']], brows: [[0, 'raised']] } },
-  recover_hype: { dur: 1400, tracks: { torso: wiggle(0, 1400, 220, 0.02, 1, 'sy'), head: [{ t: 0 }, ...wiggle(0, 1000, 250, 0.05), { t: 1400, e: 'inOut' }] }, frames: { mouth: [[0, 'grin']], eyes: [[0, 'closed']] } },
+  strike_hype: { dur: 600, tracks: { torso: [{ t: 0, sy: 1.05 }, { t: 100, sy: 0.97, sx: 1.04, e: 'out' }], head: [{ t: 0, y: -14 }, ...wiggle(80, 600, 90, 0.08, 0)] }, frames: { mouth: [[0, 'tongue']], eyes: [[0, 'squint']], brows: [[0, 'raised']] } },
+  recover_hype: { dur: 1400, tracks: { torso: wiggle(0, 1400, 220, 0.02, 1, 'sy'), head: [{ t: 0 }, ...wiggle(0, 1000, 250, 0.05), { t: 1400, e: 'inOut' }] }, frames: { mouth: [[0, 'tongue'], [800, 'grin']], eyes: [[0, 'squint'], [800, 'closed']], brows: [[0, 'raised']] } },
   // water break: the jug comes up to his mouth
   windup_jug: { dur: 1100, tracks: { upperArmR: [{ t: 0, rot: -0.3 }, { t: 600, rot: -0.55, e: 'out' }], forearmR: [{ t: 0 }, { t: 900, rot: 2.0, e: 'inOut' }], head: [{ t: 0 }, { t: 600, rot: 0.06, e: 'out' }] }, show: { ...armOut, jug: [[0, true]] }, frames: { eyes: [[0, 'side']], mouth: [[0, 'smirk']] } },
   strike_jug: { dur: 1400, tracks: { upperArmR: [{ t: 0, rot: -0.55 }, { t: 300, rot: -1.25, e: 'out' }], forearmR: [{ t: 0, rot: 2.0 }, { t: 300, rot: 2.6, e: 'out' }], head: [{ t: 0, rot: 0.06 }, { t: 300, rot: -0.2, y: -6, e: 'out' }, ...wiggle(400, 1400, 260, 0.03, -0.2, 'rot')] }, show: { ...armOut, jug: [[0, true]] }, frames: { eyes: [[0, 'closed']], mouth: [[0, 'o']] } },
@@ -328,8 +330,63 @@ const ROB: Record<string, Clip> = {
   windup_porchStory: { dur: 900, tracks: { head: [{ t: 0 }, { t: 600, rot: -0.08, y: 4, e: 'inOut' }] }, frames: { eyes: [[0, 'calm']], mouth: [[0, 'smirk']], brows: [[0, 'raised']] } },
   strike_porchStory: { dur: 4200, tracks: { head: talkHead(4200, 0.04) }, frames: { mouth: [[0, 'talk'], [500, 'smirk'], [800, 'talk'], [1900, 'grin'], [2300, 'talk'], [3400, 'smirk'], [3700, 'talk']], eyes: [[0, 'calm'], [2000, 'open'], [2600, 'calm']] } },
   recover_porchStory: { dur: 1200, tracks: { head: [{ t: 0 }, { t: 400, y: 6, e: 'out' }, { t: 1200, e: 'inOut' }] }, frames: { mouth: [[0, 'grin']], eyes: [[0, 'closed']] } },
+  // You passed out first: tongue out, head wagging, the tent bouncing.
+  flex: { dur: 1200, loop: true, tracks: { torso: wiggle(0, 1200, 300, 0.025, 1, 'sy'), head: [{ t: 0, rot: -0.1 }, { t: 600, rot: 0.1, y: -6, e: 'inOut' }, { t: 1200, rot: -0.1, e: 'inOut' }] }, frames: { mouth: [[0, 'tongue']], eyes: [[0, 'squint']], brows: [[0, 'raised']] } },
   // His tell barely moves: the grin flickers and his eyes slide to the fan.
   glance: { dur: 700, tracks: { head: [{ t: 0 }, { t: 150, rot: -0.03, e: 'out' }, { t: 550, rot: -0.03 }, { t: 700, e: 'inOut' }] }, frames: { eyes: [[0, 'side'], [520, 'calm']], mouth: [[0, 'flat'], [520, 'smirk']] } },
+};
+
+// ---------------------------------------------------------- per-body adaptation
+const ARM_PARTS = ['upperArmL', 'forearmL', 'upperArmR', 'forearmR'];
+
+/**
+ * Re-aim a shared clip for a body whose arms don't hang at rest (Kumoyama's hands sit on his
+ * knees, Estelle's in her lap). Shared clips are written on Brody, whose arms hang at rest, so an
+ * arm key that sets a rotation is a pose ("arm out to the side"): subtract this body's rest so
+ * the arm ends up in that same pose. Arm keys with no rotation stay at this body's rest.
+ */
+export function armsFromHanging(c: Clip, rest: Record<string, number>): Clip {
+  const tracks: Clip['tracks'] = {};
+  for (const [id, keys] of Object.entries(c.tracks)) {
+    const r = ARM_PARTS.includes(id) ? (rest[id] ?? 0) : 0;
+    tracks[id] = r ? keys.map((k) => (k.rot === undefined ? k : { ...k, rot: k.rot - r })) : keys;
+  }
+  return { ...c, tracks };
+}
+
+/** Replace some parts' tracks in a clip; null drops a part's track (it stays at rest). */
+export function patch(c: Clip, tracks: Record<string, Key[] | null>): Clip {
+  const out: Clip['tracks'] = { ...c.tracks };
+  for (const [id, keys] of Object.entries(tracks)) {
+    if (keys) out[id] = keys;
+    else delete out[id];
+  }
+  return { ...c, tracks: out };
+}
+
+const noArms = { upperArmL: null, forearmL: null, upperArmR: null, forearmR: null };
+
+/**
+ * Per-body changes on top of the shared clips, given the body's rest rotations (from the
+ * manifest, i.e. from his skeleton). Only moves that don't read on his body are touched.
+ */
+const ADAPT: Partial<Record<OpponentId, (c: Record<string, Clip>, rest: Record<string, number>) => Record<string, Clip>>> = {
+  // Hands on his knees: arm poses are re-aimed from there; totonou keeps them there.
+  kumoyama: (c, rest) => {
+    const out: Record<string, Clip> = {};
+    for (const k of ['windup_tsuppari', 'swingL_tsuppari', 'swingR_tsuppari', 'recover_tsuppari', 'windup_stomp', 'strike_stomp', 'flex'])
+      out[k] = armsFromHanging(c[k], rest);
+    out.windup_totonou = patch(c.windup_totonou, noArms);
+    out.recover_totonou = patch(c.recover_totonou, noArms);
+    return out;
+  },
+  // Hands in her lap; her legs stay on the chair when she fidgets.
+  estelle: (c, rest) => {
+    const out: Record<string, Clip> = {};
+    for (const k of ['windup_chatter', 'strike_chatter', 'windup_joke', 'windup_oven', 'flex']) if (c[k]) out[k] = armsFromHanging(c[k], rest);
+    out.fidget = patch(c.fidget, { legs: null });
+    return out;
+  },
 };
 
 const OVERRIDES: Partial<Record<OpponentId, Record<string, Clip>>> = {
@@ -342,7 +399,13 @@ const OVERRIDES: Partial<Record<OpponentId, Record<string, Clip>>> = {
 /** Moves whose clips are authored for aim L and mirrored for aim R. */
 export const MIRROR_ON_R = new Set(['curls', 'stomp']);
 
-export function clipsFor(id: OpponentId): Record<string, Clip> {
+/** Rest rotations by part, from a manifest character entry. */
+export function restOf(entry: { parts: Record<string, { rest?: number }> }): Record<string, number> {
+  return Object.fromEntries(Object.entries(entry.parts).filter(([, p]) => p.rest).map(([k, p]) => [k, p.rest!]));
+}
+
+export function clipsFor(id: OpponentId, rest: Record<string, number> = {}): Record<string, Clip> {
   if (id === 'brody') return BRODY_CLIPS;
-  return { ...BRODY_CLIPS, ...SHARED, ...(OVERRIDES[id] ?? {}) };
+  const base = { ...BRODY_CLIPS, ...SHARED, ...(OVERRIDES[id] ?? {}) };
+  return { ...base, ...(ADAPT[id]?.(base, rest) ?? {}) };
 }

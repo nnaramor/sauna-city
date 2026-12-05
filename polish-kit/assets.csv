@@ -1,419 +1,420 @@
-group,owner,slot,frame,file,w,h,anchor,layer_or_parent,z,tint,purpose,priority
-character,brody,legs,default,characters/brody/legs.svg,300,236,"0.500,0.042",root,0,,Seated legs + towel/shorts (bottom layer),P1
-character,brody,torso,default,characters/brody/torso.svg,364,462,"0.500,0.853",root,2,,Chest/belly + towel top; sets the body silhouette,P1
-character,brody,sweatBody,light,characters/brody/sweatBody_light.svg,360,420,"0.500,0.857",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1
-character,brody,sweatBody,heavy,characters/brody/sweatBody_heavy.svg,360,420,"0.500,0.857",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1
-character,brody,upperArmL,default,characters/brody/upperArmL.svg,128,210,"0.656,0.162",torso,4,,"Upper arm, rotates at shoulder",P1
-character,brody,forearmL,default,characters/brody/forearmL.svg,138,196,"0.261,0.163",upperArmL,5,,"Forearm + hand, rotates at elbow",P1
-character,brody,phone,default,characters/brody/phone.svg,92,110,"0.087,-0.255",forearmL,6,,Phone prop (aux / app moves),P1
-character,brody,upperArmR,default,characters/brody/upperArmR.svg,128,210,"0.344,0.162",torso,4,,"Upper arm, rotates at shoulder",P1
-character,brody,forearmR,default,characters/brody/forearmR.svg,138,196,"0.739,0.163",upperArmR,5,,"Forearm + hand, rotates at elbow",P1
-character,brody,ratTail,default,characters/brody/ratTail.svg,120,240,"0.567,-0.308",forearmR,3,,Twisted towel (snap attack),P1
-character,brody,head,default,characters/brody/head.svg,232,244,"0.500,0.902",torso,7,,Head + hair/hat; face features sit on top,P1
-character,brody,flush,default,characters/brody/flush.svg,232,244,"0.500,0.902",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P1
-character,brody,eyes,open,characters/brody/eyes_open.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,brody,eyes,side,characters/brody/eyes_side.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,brody,eyes,closed,characters/brody/eyes_closed.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,brody,eyes,squint,characters/brody/eyes_squint.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,brody,eyes,wide,characters/brody/eyes_wide.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,brody,brows,neutral,characters/brody/brows_neutral.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,brody,brows,angry,characters/brody/brows_angry.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,brody,brows,worried,characters/brody/brows_worried.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,brody,mouth,smirk,characters/brody/mouth_smirk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,brody,mouth,talk,characters/brody/mouth_talk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,brody,mouth,grunt,characters/brody/mouth_grunt.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,brody,mouth,o,characters/brody/mouth_o.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,brody,mouth,flat,characters/brody/mouth_flat.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,brody,mouth,grin,characters/brody/mouth_grin.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,brody,sweatHead,light,characters/brody/sweatHead_light.svg,232,244,"0.500,0.902",head,11,,Sweat on forehead overlay (a tell),P1
-character,brody,sweatHead,heavy,characters/brody/sweatHead_heavy.svg,232,244,"0.500,0.902",head,11,,Sweat on forehead overlay (a tell),P1
-character,player,back,default,characters/player/back.svg,852,330,"0.500,0.436",root,0,skin,"Player: bare back, over-the-shoulder view",P1
-character,player,sweat,default,characters/player/sweat.svg,400,180,"0.475,0.556",back,1,,Player sweat overlay,P1
-character,player,wrap,default,characters/player/wrap.svg,852,166,"0.500,-0.120",back,2,,Player towel wrap,P1
-character,player,drape,default,characters/player/drape.svg,244,316,"1.377,0.411",back,3,,Towel over shoulder,P1
-character,player,head,default,characters/player/head.svg,256,324,"0.500,0.858",back,4,skin,Head + hair/hat; face features sit on top,P1
-character,player,shine,default,characters/player/shine.svg,90,56,"0.933,4.464",head,5,,Skin highlight,P1
-character,player,hair,buzz,characters/player/hair_buzz.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1
-character,player,hair,short,characters/player/hair_short.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1
-character,player,hair,long,characters/player/hair_long.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1
-character,player,hair,bun,characters/player/hair_bun.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1
-character,player,hair,curly,characters/player/hair_curly.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1
-character,player,hair,ponytail,characters/player/hair_ponytail.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1
-character,player,armL,default,characters/player/armL.svg,230,334,"0.217,0.934",root,7,skin,Player arm,P1
-character,player,towelHand,default,characters/player/towelHand.svg,152,140,"-0.461,2.629",armL,8,,Towel held in hand (wipe),P1
-character,player,armR,default,characters/player/armR.svg,216,410,"0.787,0.951",root,7,skin,Player arm,P1
-character,player,ladle,default,characters/player/ladle.svg,220,220,"0.427,2.755",armR,6,,Ladle (player main move),P1
-character,playerFull,upperArmL,default,characters/playerFull/upperArmL.svg,80,160,"0.600,0.163",torso,-1,skin,"Upper arm, rotates at shoulder",P2
-character,playerFull,forearmL,default,characters/playerFull/forearmL.svg,54,146,"0.519,0.164",upperArmL,-1,skin,"Forearm + hand, rotates at elbow",P2
-character,playerFull,legs,default,characters/playerFull/legs.svg,360,340,"0.278,0.265",root,0,skin,Seated legs + towel/shorts (bottom layer),P2
-character,playerFull,flipflops,default,characters/playerFull/flipflops.svg,196,54,"-0.357,-3.704",legs,1,,Flip flops,P2
-character,playerFull,torso,m,characters/playerFull/torso_m.svg,240,260,"0.500,0.938",root,2,skin,Chest/belly + towel top; sets the body silhouette,P2
-character,playerFull,torso,f,characters/playerFull/torso_f.svg,240,260,"0.500,0.938",root,2,skin,Chest/belly + towel top; sets the body silhouette,P2
-character,playerFull,sweat,default,characters/playerFull/sweat.svg,160,150,"0.463,1.213",torso,3,,Player sweat overlay,P2
-character,playerFull,towel,waist,characters/playerFull/towel_waist.svg,290,116,"0.345,0.517",torso,4,,Towel style swap,P2
-character,playerFull,towel,wrap,characters/playerFull/towel_wrap.svg,294,238,"0.354,0.731",torso,4,,Towel style swap,P2
-character,playerFull,head,default,characters/playerFull/head.svg,218,232,"0.413,0.897",torso,6,skin,Head + hair/hat; face features sit on top,P2
-character,playerFull,face,open,characters/playerFull/face_open.svg,60,70,"-1.100,2.143",head,7,,Full-body player face state,P2
-character,playerFull,face,squint,characters/playerFull/face_squint.svg,60,70,"-1.100,2.143",head,7,,Full-body player face state,P2
-character,playerFull,face,closed,characters/playerFull/face_closed.svg,60,70,"-1.100,2.143",head,7,,Full-body player face state,P2
-character,playerFull,face,wince,characters/playerFull/face_wince.svg,60,70,"-1.100,2.143",head,7,,Full-body player face state,P2
-character,playerFull,face,ko,characters/playerFull/face_ko.svg,60,70,"-1.100,2.143",head,7,,Full-body player face state,P2
-character,playerFull,hair,buzz,characters/playerFull/hair_buzz.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2
-character,playerFull,hair,short,characters/playerFull/hair_short.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2
-character,playerFull,hair,long,characters/playerFull/hair_long.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2
-character,playerFull,hair,bun,characters/playerFull/hair_bun.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2
-character,playerFull,hair,curly,characters/playerFull/hair_curly.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2
-character,playerFull,hair,ponytail,characters/playerFull/hair_ponytail.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2
-character,playerFull,upperArmR,default,characters/playerFull/upperArmR.svg,82,160,"0.390,0.188",torso,9,skin,"Upper arm, rotates at shoulder",P2
-character,playerFull,forearmR,default,characters/playerFull/forearmR.svg,78,134,"0.308,0.179",upperArmR,10,skin,"Forearm + hand, rotates at elbow",P2
-character,playerFull,ladle,default,characters/playerFull/ladle.svg,230,186,"-0.052,0.484",forearmR,9,,Ladle (player main move),P2
-character,playerFull,towelHand,default,characters/playerFull/towelHand.svg,124,112,"0.323,-0.179",forearmR,11,,Towel held in hand (wipe),P2
-character,playerFull,frond,default,characters/playerFull/frond.svg,250,290,"0.296,0.655",forearmR,9,,Palm frond item,P2
-character,devin,legs,default,characters/devin/legs.svg,282,248,"0.500,0.065",root,0,,Seated legs + towel/shorts (bottom layer),P2
-character,devin,torso,default,characters/devin/torso.svg,340,482,"0.500,0.830",root,2,,Chest/belly + towel top; sets the body silhouette,P2
-character,devin,sweatBody,light,characters/devin/sweatBody_light.svg,336,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2
-character,devin,sweatBody,heavy,characters/devin/sweatBody_heavy.svg,336,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2
-character,devin,upperArmL,default,characters/devin/upperArmL.svg,134,212,"0.645,0.184",torso,4,,"Upper arm, rotates at shoulder",P2
-character,devin,forearmL,default,characters/devin/forearmL.svg,144,199,"0.283,0.185",upperArmL,5,,"Forearm + hand, rotates at elbow",P2
-character,devin,upperArmR,default,characters/devin/upperArmR.svg,134,212,"0.355,0.184",torso,4,,"Upper arm, rotates at shoulder",P2
-character,devin,forearmR,default,characters/devin/forearmR.svg,144,199,"0.717,0.185",upperArmR,5,,"Forearm + hand, rotates at elbow",P2
-character,devin,head,default,characters/devin/head.svg,312,352,"0.500,0.813",torso,7,,Head + hair/hat; face features sit on top,P2
-character,devin,flush,default,characters/devin/flush.svg,232,244,"0.500,0.902",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P2
-character,devin,eyes,open,characters/devin/eyes_open.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,devin,eyes,side,characters/devin/eyes_side.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,devin,eyes,down,characters/devin/eyes_down.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,devin,eyes,closed,characters/devin/eyes_closed.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,devin,eyes,calm,characters/devin/eyes_calm.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,devin,eyes,squint,characters/devin/eyes_squint.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,devin,eyes,wide,characters/devin/eyes_wide.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,devin,brows,neutral,characters/devin/brows_neutral.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,devin,brows,angry,characters/devin/brows_angry.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,devin,brows,worried,characters/devin/brows_worried.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,devin,brows,raised,characters/devin/brows_raised.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,devin,mouth,smirk,characters/devin/mouth_smirk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,devin,mouth,talk,characters/devin/mouth_talk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,devin,mouth,grunt,characters/devin/mouth_grunt.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,devin,mouth,o,characters/devin/mouth_o.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,devin,mouth,hum,characters/devin/mouth_hum.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,devin,mouth,flat,characters/devin/mouth_flat.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,devin,mouth,grin,characters/devin/mouth_grin.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,devin,mouth,blow,characters/devin/mouth_blow.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,devin,sweatHead,light,characters/devin/sweatHead_light.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P2
-character,devin,sweatHead,heavy,characters/devin/sweatHead_heavy.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P2
-character,devin,overFace,default,characters/devin/overFace.svg,210,60,"0.495,2.000",head,11,,Glasses/mustache layer above face,P2
-character,devin,phone,default,characters/devin/phone.svg,77,98,"0.036,-0.635",forearmL,6,,Phone prop (aux / app moves),P2
-character,devin,mister,default,characters/devin/mister.svg,69,136,"1.090,-0.134",forearmR,6,,Electrolyte spray bottle,P2
-character,ivan,legs,default,characters/ivan/legs.svg,349,248,"0.501,0.065",root,0,,Seated legs + towel/shorts (bottom layer),P2
-character,ivan,torso,default,characters/ivan/torso.svg,420,482,"0.500,0.830",root,2,,Chest/belly + towel top; sets the body silhouette,P2
-character,ivan,sweatBody,light,characters/ivan/sweatBody_light.svg,416,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2
-character,ivan,sweatBody,heavy,characters/ivan/sweatBody_heavy.svg,416,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2
-character,ivan,upperArmL,default,characters/ivan/upperArmL.svg,147,233,"0.647,0.180",torso,4,,"Upper arm, rotates at shoulder",P2
-character,ivan,forearmL,default,characters/ivan/forearmL.svg,157,218,"0.285,0.184",upperArmL,5,,"Forearm + hand, rotates at elbow",P2
-character,ivan,upperArmR,default,characters/ivan/upperArmR.svg,147,233,"0.353,0.180",torso,4,,"Upper arm, rotates at shoulder",P2
-character,ivan,forearmR,default,characters/ivan/forearmR.svg,157,218,"0.715,0.184",upperArmR,5,,"Forearm + hand, rotates at elbow",P2
-character,ivan,head,default,characters/ivan/head.svg,312,352,"0.500,0.813",torso,7,,Head + hair/hat; face features sit on top,P2
-character,ivan,flush,default,characters/ivan/flush.svg,232,244,"0.500,0.902",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P2
-character,ivan,eyes,open,characters/ivan/eyes_open.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,ivan,eyes,side,characters/ivan/eyes_side.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,ivan,eyes,down,characters/ivan/eyes_down.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,ivan,eyes,closed,characters/ivan/eyes_closed.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,ivan,eyes,calm,characters/ivan/eyes_calm.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,ivan,eyes,squint,characters/ivan/eyes_squint.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,ivan,eyes,wide,characters/ivan/eyes_wide.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,ivan,brows,neutral,characters/ivan/brows_neutral.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,ivan,brows,angry,characters/ivan/brows_angry.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,ivan,brows,worried,characters/ivan/brows_worried.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,ivan,brows,raised,characters/ivan/brows_raised.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,ivan,mouth,smirk,characters/ivan/mouth_smirk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,ivan,mouth,talk,characters/ivan/mouth_talk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,ivan,mouth,grunt,characters/ivan/mouth_grunt.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,ivan,mouth,o,characters/ivan/mouth_o.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,ivan,mouth,hum,characters/ivan/mouth_hum.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,ivan,mouth,flat,characters/ivan/mouth_flat.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,ivan,mouth,grin,characters/ivan/mouth_grin.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,ivan,mouth,blow,characters/ivan/mouth_blow.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,ivan,sweatHead,light,characters/ivan/sweatHead_light.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P2
-character,ivan,sweatHead,heavy,characters/ivan/sweatHead_heavy.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P2
-character,ivan,venik,default,characters/ivan/venik.svg,159,275,"0.756,-0.367",forearmR,6,,Birch whisk prop,P2
-character,kumoyama,legs,default,characters/kumoyama/legs.svg,438,248,"0.500,0.065",root,0,,Seated legs + towel/shorts (bottom layer),P2
-character,kumoyama,torso,default,characters/kumoyama/torso.svg,529,482,"0.501,0.830",root,2,,Chest/belly + towel top; sets the body silhouette,P2
-character,kumoyama,sweatBody,light,characters/kumoyama/sweatBody_light.svg,524,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2
-character,kumoyama,sweatBody,heavy,characters/kumoyama/sweatBody_heavy.svg,524,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2
-character,kumoyama,upperArmL,default,characters/kumoyama/upperArmL.svg,172,275,"0.651,0.178",torso,4,,"Upper arm, rotates at shoulder",P2
-character,kumoyama,forearmL,default,characters/kumoyama/forearmL.svg,185,257,"0.281,0.179",upperArmL,5,,"Forearm + hand, rotates at elbow",P2
-character,kumoyama,upperArmR,default,characters/kumoyama/upperArmR.svg,172,275,"0.349,0.178",torso,4,,"Upper arm, rotates at shoulder",P2
-character,kumoyama,forearmR,default,characters/kumoyama/forearmR.svg,185,257,"0.719,0.179",upperArmR,5,,"Forearm + hand, rotates at elbow",P2
-character,kumoyama,head,default,characters/kumoyama/head.svg,349,352,"0.501,0.813",torso,7,,Head + hair/hat; face features sit on top,P2
-character,kumoyama,flush,default,characters/kumoyama/flush.svg,232,244,"0.500,0.902",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P2
-character,kumoyama,eyes,open,characters/kumoyama/eyes_open.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,kumoyama,eyes,side,characters/kumoyama/eyes_side.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,kumoyama,eyes,down,characters/kumoyama/eyes_down.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,kumoyama,eyes,closed,characters/kumoyama/eyes_closed.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,kumoyama,eyes,calm,characters/kumoyama/eyes_calm.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,kumoyama,eyes,squint,characters/kumoyama/eyes_squint.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,kumoyama,eyes,wide,characters/kumoyama/eyes_wide.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,kumoyama,brows,neutral,characters/kumoyama/brows_neutral.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,kumoyama,brows,angry,characters/kumoyama/brows_angry.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,kumoyama,brows,worried,characters/kumoyama/brows_worried.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,kumoyama,brows,raised,characters/kumoyama/brows_raised.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,kumoyama,mouth,smirk,characters/kumoyama/mouth_smirk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,kumoyama,mouth,talk,characters/kumoyama/mouth_talk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,kumoyama,mouth,grunt,characters/kumoyama/mouth_grunt.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,kumoyama,mouth,o,characters/kumoyama/mouth_o.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,kumoyama,mouth,hum,characters/kumoyama/mouth_hum.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,kumoyama,mouth,flat,characters/kumoyama/mouth_flat.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,kumoyama,mouth,grin,characters/kumoyama/mouth_grin.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,kumoyama,mouth,blow,characters/kumoyama/mouth_blow.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,kumoyama,sweatHead,light,characters/kumoyama/sweatHead_light.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P2
-character,kumoyama,sweatHead,heavy,characters/kumoyama/sweatHead_heavy.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P2
-character,pekka,legs,default,characters/pekka/legs.svg,336,248,"0.500,0.065",root,0,,Seated legs + towel/shorts (bottom layer),P1
-character,pekka,torso,default,characters/pekka/torso.svg,406,482,"0.500,0.830",root,2,,Chest/belly + towel top; sets the body silhouette,P1
-character,pekka,sweatBody,light,characters/pekka/sweatBody_light.svg,401,432,"0.501,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1
-character,pekka,sweatBody,heavy,characters/pekka/sweatBody_heavy.svg,401,432,"0.501,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1
-character,pekka,upperArmL,default,characters/pekka/upperArmL.svg,147,233,"0.647,0.180",torso,4,,"Upper arm, rotates at shoulder",P1
-character,pekka,forearmL,default,characters/pekka/forearmL.svg,157,218,"0.285,0.184",upperArmL,5,,"Forearm + hand, rotates at elbow",P1
-character,pekka,upperArmR,default,characters/pekka/upperArmR.svg,147,233,"0.353,0.180",torso,4,,"Upper arm, rotates at shoulder",P1
-character,pekka,forearmR,default,characters/pekka/forearmR.svg,157,218,"0.715,0.184",upperArmR,5,,"Forearm + hand, rotates at elbow",P1
-character,pekka,head,default,characters/pekka/head.svg,312,352,"0.500,0.813",torso,7,,Head + hair/hat; face features sit on top,P1
-character,pekka,flush,default,characters/pekka/flush.svg,232,244,"0.500,0.902",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P1
-character,pekka,eyes,open,characters/pekka/eyes_open.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,pekka,eyes,side,characters/pekka/eyes_side.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,pekka,eyes,down,characters/pekka/eyes_down.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,pekka,eyes,closed,characters/pekka/eyes_closed.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,pekka,eyes,calm,characters/pekka/eyes_calm.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,pekka,eyes,squint,characters/pekka/eyes_squint.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,pekka,eyes,wide,characters/pekka/eyes_wide.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,pekka,brows,neutral,characters/pekka/brows_neutral.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,pekka,brows,angry,characters/pekka/brows_angry.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,pekka,brows,worried,characters/pekka/brows_worried.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,pekka,brows,raised,characters/pekka/brows_raised.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,pekka,mouth,smirk,characters/pekka/mouth_smirk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,pekka,mouth,talk,characters/pekka/mouth_talk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,pekka,mouth,grunt,characters/pekka/mouth_grunt.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,pekka,mouth,o,characters/pekka/mouth_o.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,pekka,mouth,hum,characters/pekka/mouth_hum.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,pekka,mouth,flat,characters/pekka/mouth_flat.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,pekka,mouth,grin,characters/pekka/mouth_grin.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,pekka,mouth,blow,characters/pekka/mouth_blow.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,pekka,sweatHead,light,characters/pekka/sweatHead_light.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P1
-character,pekka,sweatHead,heavy,characters/pekka/sweatHead_heavy.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P1
-character,pekka,overFace,default,characters/pekka/overFace.svg,148,54,"0.500,1.407",head,11,,Glasses/mustache layer above face,P1
-character,pekka,venik,default,characters/pekka/venik.svg,159,275,"0.757,-0.367",forearmR,6,,Birch whisk prop,P1
-character,pekka,bucket,default,characters/pekka/bucket.svg,159,191,"0.757,-0.528",forearmR,6,,Löyly bucket prop,P1
-character,pekka,log,default,characters/pekka/log.svg,180,96,"0.724,-0.831",forearmR,6,,Firewood prop (stoke),P1
-character,sage,legs,default,characters/sage/legs.svg,297,248,"0.502,0.065",root,0,,Seated legs + towel/shorts (bottom layer),P2
-character,sage,torso,default,characters/sage/torso.svg,358,482,"0.500,0.830",root,2,,Chest/belly + towel top; sets the body silhouette,P2
-character,sage,sweatBody,light,characters/sage/sweatBody_light.svg,354,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2
-character,sage,sweatBody,heavy,characters/sage/sweatBody_heavy.svg,354,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2
-character,sage,upperArmL,default,characters/sage/upperArmL.svg,140,222,"0.644,0.180",torso,4,,"Upper arm, rotates at shoulder",P2
-character,sage,forearmL,default,characters/sage/forearmL.svg,150,208,"0.281,0.183",upperArmL,5,,"Forearm + hand, rotates at elbow",P2
-character,sage,upperArmR,default,characters/sage/upperArmR.svg,140,222,"0.356,0.180",torso,4,,"Upper arm, rotates at shoulder",P2
-character,sage,forearmR,default,characters/sage/forearmR.svg,150,208,"0.719,0.183",upperArmR,5,,"Forearm + hand, rotates at elbow",P2
-character,sage,head,default,characters/sage/head.svg,312,352,"0.500,0.813",torso,7,,Head + hair/hat; face features sit on top,P2
-character,sage,flush,default,characters/sage/flush.svg,232,244,"0.500,0.902",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P2
-character,sage,eyes,open,characters/sage/eyes_open.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,sage,eyes,side,characters/sage/eyes_side.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,sage,eyes,down,characters/sage/eyes_down.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,sage,eyes,closed,characters/sage/eyes_closed.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,sage,eyes,calm,characters/sage/eyes_calm.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,sage,eyes,squint,characters/sage/eyes_squint.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,sage,eyes,wide,characters/sage/eyes_wide.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,sage,brows,neutral,characters/sage/brows_neutral.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,sage,brows,angry,characters/sage/brows_angry.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,sage,brows,worried,characters/sage/brows_worried.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,sage,brows,raised,characters/sage/brows_raised.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,sage,mouth,smirk,characters/sage/mouth_smirk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,sage,mouth,talk,characters/sage/mouth_talk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,sage,mouth,grunt,characters/sage/mouth_grunt.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,sage,mouth,o,characters/sage/mouth_o.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,sage,mouth,hum,characters/sage/mouth_hum.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,sage,mouth,flat,characters/sage/mouth_flat.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,sage,mouth,grin,characters/sage/mouth_grin.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,sage,mouth,blow,characters/sage/mouth_blow.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,sage,sweatHead,light,characters/sage/sweatHead_light.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P2
-character,sage,sweatHead,heavy,characters/sage/sweatHead_heavy.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P2
-character,sage,dreamcatcher,default,characters/sage/dreamcatcher.svg,132,212,"0.214,-0.453",forearmL,6,,Dreamcatcher (fanning tell),P2
-character,sage,incense,default,characters/sage/incense.svg,92,192,"0.922,0.177",forearmR,6,,Incense bundle (haze attack),P2
-character,estelle,legs,default,characters/estelle/legs.svg,252,248,"0.500,0.065",root,0,,Seated legs + towel/shorts (bottom layer),P2
-character,estelle,torso,default,characters/estelle/torso.svg,304,482,"0.500,0.830",root,2,,Chest/belly + towel top; sets the body silhouette,P2
-character,estelle,sweatBody,light,characters/estelle/sweatBody_light.svg,300,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2
-character,estelle,sweatBody,heavy,characters/estelle/sweatBody_heavy.svg,300,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2
-character,estelle,upperArmL,default,characters/estelle/upperArmL.svg,117,185,"0.648,0.184",torso,4,,"Upper arm, rotates at shoulder",P2
-character,estelle,forearmL,default,characters/estelle/forearmL.svg,126,173,"0.289,0.191",upperArmL,5,,"Forearm + hand, rotates at elbow",P2
-character,estelle,upperArmR,default,characters/estelle/upperArmR.svg,117,185,"0.352,0.184",torso,4,,"Upper arm, rotates at shoulder",P2
-character,estelle,forearmR,default,characters/estelle/forearmR.svg,126,173,"0.711,0.191",upperArmR,5,,"Forearm + hand, rotates at elbow",P2
-character,estelle,head,default,characters/estelle/head.svg,324,352,"0.500,0.813",torso,7,,Head + hair/hat; face features sit on top,P2
-character,estelle,flush,default,characters/estelle/flush.svg,232,244,"0.500,0.902",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P2
-character,estelle,eyes,open,characters/estelle/eyes_open.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,estelle,eyes,side,characters/estelle/eyes_side.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,estelle,eyes,down,characters/estelle/eyes_down.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,estelle,eyes,closed,characters/estelle/eyes_closed.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,estelle,eyes,calm,characters/estelle/eyes_calm.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,estelle,eyes,squint,characters/estelle/eyes_squint.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,estelle,eyes,wide,characters/estelle/eyes_wide.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P2
-character,estelle,brows,neutral,characters/estelle/brows_neutral.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,estelle,brows,angry,characters/estelle/brows_angry.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,estelle,brows,worried,characters/estelle/brows_worried.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,estelle,brows,raised,characters/estelle/brows_raised.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P2
-character,estelle,mouth,smirk,characters/estelle/mouth_smirk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,estelle,mouth,talk,characters/estelle/mouth_talk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,estelle,mouth,grunt,characters/estelle/mouth_grunt.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,estelle,mouth,o,characters/estelle/mouth_o.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,estelle,mouth,hum,characters/estelle/mouth_hum.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,estelle,mouth,flat,characters/estelle/mouth_flat.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,estelle,mouth,grin,characters/estelle/mouth_grin.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,estelle,mouth,blow,characters/estelle/mouth_blow.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P2
-character,estelle,sweatHead,light,characters/estelle/sweatHead_light.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P2
-character,estelle,sweatHead,heavy,characters/estelle/sweatHead_heavy.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P2
-character,estelle,overFace,default,characters/estelle/overFace.svg,210,110,"0.495,1.182",head,11,,Glasses/mustache layer above face,P2
-character,estelle,cup,default,characters/estelle/cup.svg,62,70,"1.009,-0.870",forearmR,6,,Paper cup prop,P2
-character,rob,legs,default,characters/rob/legs.svg,486,236,"0.420,0.059",root,0,,Seated legs + towel/shorts (bottom layer),P1
-character,rob,torso,default,characters/rob/torso.svg,392,448,"0.500,0.879",root,2,,Chest/belly + towel top; sets the body silhouette,P1
-character,rob,sweatBody,light,characters/rob/sweatBody_light.svg,372,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1
-character,rob,sweatBody,heavy,characters/rob/sweatBody_heavy.svg,372,432,"0.500,0.847",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1
-character,rob,upperArmL,default,characters/rob/upperArmL.svg,140,222,"0.643,0.180",torso,4,,"Upper arm, rotates at shoulder",P1
-character,rob,forearmL,default,characters/rob/forearmL.svg,150,208,"0.280,0.183",upperArmL,5,,"Forearm + hand, rotates at elbow",P1
-character,rob,upperArmR,default,characters/rob/upperArmR.svg,140,222,"0.357,0.180",torso,4,,"Upper arm, rotates at shoulder",P1
-character,rob,forearmR,default,characters/rob/forearmR.svg,150,208,"0.720,0.183",upperArmR,5,,"Forearm + hand, rotates at elbow",P1
-character,rob,head,default,characters/rob/head.svg,330,352,"0.500,0.813",torso,7,,Head + hair/hat; face features sit on top,P1
-character,rob,flush,default,characters/rob/flush.svg,232,244,"0.500,0.902",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P1
-character,rob,eyes,open,characters/rob/eyes_open.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,rob,eyes,side,characters/rob/eyes_side.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,rob,eyes,down,characters/rob/eyes_down.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,rob,eyes,closed,characters/rob/eyes_closed.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,rob,eyes,calm,characters/rob/eyes_calm.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,rob,eyes,squint,characters/rob/eyes_squint.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,rob,eyes,wide,characters/rob/eyes_wide.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1
-character,rob,brows,neutral,characters/rob/brows_neutral.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,rob,brows,angry,characters/rob/brows_angry.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,rob,brows,worried,characters/rob/brows_worried.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,rob,brows,raised,characters/rob/brows_raised.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1
-character,rob,mouth,smirk,characters/rob/mouth_smirk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,rob,mouth,talk,characters/rob/mouth_talk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,rob,mouth,grunt,characters/rob/mouth_grunt.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,rob,mouth,o,characters/rob/mouth_o.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,rob,mouth,hum,characters/rob/mouth_hum.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,rob,mouth,flat,characters/rob/mouth_flat.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,rob,mouth,grin,characters/rob/mouth_grin.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,rob,mouth,blow,characters/rob/mouth_blow.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1
-character,rob,sweatHead,light,characters/rob/sweatHead_light.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P1
-character,rob,sweatHead,heavy,characters/rob/sweatHead_heavy.svg,232,244,"0.500,0.902",head,12,,Sweat on forehead overlay (a tell),P1
-character,rob,jug,default,characters/rob/jug.svg,104,162,"0.865,-0.469",forearmR,6,,Gallon water jug (self-cool move),P1
-venue,gym,bg,default,venues/gym/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1
-venue,gym,lamp,default,venues/gym/lamp.svg,140,90,"0.000,0.000",back,1,,Room prop,P2
-venue,gym,thermo,default,venues/gym/thermo.svg,170,100,"0.000,0.000",back,1,,Room prop,P2
-venue,gym,sign,default,venues/gym/sign.svg,190,130,"0.000,0.000",back,1,,Room prop,P2
-venue,gym,door,default,venues/gym/door.svg,220,510,"0.000,0.000",back,1,,Room prop,P2
-venue,gym,benchUpper,default,venues/gym/benchUpper.svg,932,142,"0.000,0.000",back,2,,Room prop,P1
-venue,gym,shakerBench,default,venues/gym/shakerBench.svg,68,106,"0.000,0.000",back,3,,Room prop,P2
-venue,gym,speaker,default,venues/gym/speaker.svg,108,112,"0.000,0.000",back,3,,Room prop,P2
-venue,gym,speakerLight,default,venues/gym/speakerLight.svg,120,124,"0.000,0.000",back,4,,Room prop,P2
-venue,gym,benchLower,default,venues/gym/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1
-venue,gym,stoveGlow,default,venues/gym/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2
-venue,gym,stove,default,venues/gym/stove.svg,300,360,"0.000,0.000",front,1,,Room prop,P1
-venue,gym,bucket,default,venues/gym/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2
-venue,biohack,bg,default,venues/biohack/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1
-venue,biohack,irPanels,default,venues/biohack/irPanels.svg,480,320,"0.000,0.000",back,1,,Room prop,P2
-venue,biohack,irGlow,default,venues/biohack/irGlow.svg,520,420,"0.000,0.000",back,2,,Room prop,P2
-venue,biohack,neon,default,venues/biohack/neon.svg,180,76,"0.000,0.000",back,1,,Room prop,P2
-venue,biohack,tablet,default,venues/biohack/tablet.svg,130,100,"0.000,0.000",back,1,,Room prop,P2
-venue,biohack,pod,default,venues/biohack/pod.svg,280,420,"0.000,0.000",back,1,,Room prop,P2
-venue,biohack,benchUpper,default,venues/biohack/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1
-venue,biohack,benchLower,default,venues/biohack/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1
-venue,biohack,stoveGlow,default,venues/biohack/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2
-venue,biohack,stove,default,venues/biohack/stove.svg,300,360,"0.000,0.000",front,1,,Room prop,P1
-venue,biohack,bucket,default,venues/biohack/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2
-venue,banya,bg,default,venues/banya/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1
-venue,banya,hats,default,venues/banya/hats.svg,300,120,"0.000,0.000",back,1,,Room prop,P2
-venue,banya,window,default,venues/banya/window.svg,180,140,"0.000,0.000",back,1,,Room prop,P2
-venue,banya,veniks,default,venues/banya/veniks.svg,260,190,"0.000,0.000",back,1,,Room prop,P2
-venue,banya,thermo,default,venues/banya/thermo.svg,170,100,"0.000,0.000",back,1,,Room prop,P2
-venue,banya,benchUpper,default,venues/banya/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1
-venue,banya,benchLower,default,venues/banya/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1
-venue,banya,stoveGlow,default,venues/banya/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2
-venue,banya,stove,default,venues/banya/stove.svg,300,360,"0.000,0.000",front,1,,Room prop,P1
-venue,banya,bucket,default,venues/banya/bucket.svg,120,180,"0.000,0.000",front,2,,Room prop,P2
-venue,sento,bg,default,venues/sento/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1
-venue,sento,mural,default,venues/sento/mural.svg,460,320,"0.000,0.000",back,1,,Room prop,P2
-venue,sento,coldBath,default,venues/sento/coldBath.svg,460,100,"0.000,0.000",back,1,,Room prop,P2
-venue,sento,lantern,default,venues/sento/lantern.svg,100,170,"0.000,0.000",back,1,,Room prop,P2
-venue,sento,thermo,default,venues/sento/thermo.svg,170,100,"0.000,0.000",back,1,,Room prop,P2
-venue,sento,buckets,default,venues/sento/buckets.svg,140,114,"0.000,0.000",back,2,,Room prop,P2
-venue,sento,benchUpper,default,venues/sento/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1
-venue,sento,benchLower,default,venues/sento/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1
-venue,sento,stoveGlow,default,venues/sento/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2
-venue,sento,stove,default,venues/sento/stove.svg,300,360,"0.000,0.000",front,1,,Room prop,P1
-venue,sento,bucket,default,venues/sento/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2
-venue,smoke,bg,default,venues/smoke/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1
-venue,smoke,window,default,venues/smoke/window.svg,320,220,"0.000,0.000",back,1,,Room prop,P2
-venue,smoke,hat,default,venues/smoke/hat.svg,160,90,"0.000,0.000",back,1,,Room prop,P2
-venue,smoke,lantern,default,venues/smoke/lantern.svg,80,180,"0.000,0.000",back,1,,Room prop,P2
-venue,smoke,haze,default,venues/smoke/haze.svg,920,460,"0.000,0.000",back,2,,Room prop,P2
-venue,smoke,benchUpper,default,venues/smoke/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1
-venue,smoke,benchLower,default,venues/smoke/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1
-venue,smoke,stoveGlow,default,venues/smoke/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2
-venue,smoke,stove,default,venues/smoke/stove.svg,320,360,"0.000,0.000",front,1,,Room prop,P1
-venue,smoke,bucket,default,venues/smoke/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2
-venue,barrel,bg,default,venues/barrel/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1
-venue,barrel,window,default,venues/barrel/window.svg,268,268,"0.000,0.000",back,1,,Room prop,P2
-venue,barrel,flags,default,venues/barrel/flags.svg,880,140,"0.000,0.000",back,2,,Room prop,P2
-venue,barrel,drum,default,venues/barrel/drum.svg,112,126,"0.000,0.000",back,2,,Room prop,P2
-venue,barrel,thermo,default,venues/barrel/thermo.svg,170,100,"0.000,0.000",back,1,,Room prop,P2
-venue,barrel,benchUpper,default,venues/barrel/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1
-venue,barrel,benchLower,default,venues/barrel/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1
-venue,barrel,stoveGlow,default,venues/barrel/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2
-venue,barrel,stove,default,venues/barrel/stove.svg,280,360,"0.000,0.000",front,1,,Room prop,P1
-venue,barrel,bucket,default,venues/barrel/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2
-venue,schvitz,bg,default,venues/schvitz/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1
-venue,schvitz,sign,default,venues/schvitz/sign.svg,232,122,"0.000,0.000",back,1,,Room prop,P2
-venue,schvitz,radiator,default,venues/schvitz/radiator.svg,162,132,"0.000,0.000",back,1,,Room prop,P2
-venue,schvitz,thermo,default,venues/schvitz/thermo.svg,170,100,"0.000,0.000",back,1,,Room prop,P2
-venue,schvitz,chair,default,venues/schvitz/chair.svg,260,334,"0.000,0.000",back,2,,Room prop,P2
-venue,schvitz,benchUpper,default,venues/schvitz/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1
-venue,schvitz,benchLower,default,venues/schvitz/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1
-venue,schvitz,stoveGlow,default,venues/schvitz/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2
-venue,schvitz,stove,default,venues/schvitz/stove.svg,300,360,"0.000,0.000",front,1,,Room prop,P1
-venue,schvitz,bucket,default,venues/schvitz/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2
-venue,porch,bg,default,venues/porch/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1
-venue,porch,door,default,venues/porch/door.svg,216,540,"0.000,0.000",back,1,,Room prop,P2
-venue,porch,towels,default,venues/porch/towels.svg,120,180,"0.000,0.000",back,1,,Room prop,P2
-venue,porch,chime,default,venues/porch/chime.svg,100,290,"0.000,0.000",back,1,,Room prop,P2
-venue,porch,wire,default,venues/porch/wire.svg,928,70,"0.000,0.000",back,2,,Room prop,P2
-venue,porch,bulbGlow,default,venues/porch/bulbGlow.svg,928,70,"0.000,0.000",back,2,,Room prop,P2
-venue,porch,fan,default,venues/porch/fan.svg,120,176,"0.000,0.000",back,3,,Room prop,P2
-venue,porch,fanBlades,default,venues/porch/fanBlades.svg,460,460,"0.500,0.500",back,4,,Room prop,P2
-venue,porch,rocker,default,venues/porch/rocker.svg,250,330,"0.000,0.000",back,3,,Room prop,P2
-venue,porch,benchUpper,default,venues/porch/benchUpper.svg,932,30,"0.000,0.000",back,3,,Room prop,P1
-venue,porch,benchLower,default,venues/porch/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1
-venue,porch,stoveGlow,default,venues/porch/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2
-venue,porch,stove,default,venues/porch/stove.svg,280,340,"0.000,0.000",front,1,,Room prop,P1
-venue,porch,bucket,default,venues/porch/bucket.svg,90,140,"0.000,0.000",front,2,,Room prop,P2
-venue,porch,towelStack,default,venues/porch/towelStack.svg,170,100,"0.000,0.000",front,2,,Room prop,P2
-fx,shared,puff,default,fx/puff.svg,128,128,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,drop,default,fx/drop.svg,28,40,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,bead,default,fx/bead.svg,120,170,"0.500,0.530",fx,,,Effect / hazard sprite,P2
-fx,shared,fungus,default,fx/fungus.svg,260,110,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,whip,default,fx/whip.svg,420,60,"0.000,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,crack,default,fx/crack.svg,180,180,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,wave,default,fx/wave.svg,900,360,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,note,default,fx/note.svg,60,70,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,leaf,default,fx/leaf.svg,120,80,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,palm,default,fx/palm.svg,140,160,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,spray,default,fx/spray.svg,100,100,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,door,default,fx/door.svg,220,524,"0.000,0.000",fx,,,Effect / hazard sprite,P2
-fx,shared,doorOpen,default,fx/doorOpen.svg,310,564,"0.000,0.000",fx,,,Effect / hazard sprite,P2
-fx,shared,switch,default,fx/switch.svg,56,76,"0.000,0.000",fx,,,Effect / hazard sprite,P2
-fx,shared,switchOn,default,fx/switchOn.svg,24,32,"0.000,0.000",fx,,,Effect / hazard sprite,P2
-fx,shared,cloud,default,fx/cloud.svg,200,140,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,lizard,default,fx/lizard.svg,180,88,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,mosquito,default,fx/mosquito.svg,120,100,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,bbqSmoke,default,fx/bbqSmoke.svg,260,200,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-fx,shared,robPhoto,default,fx/robPhoto.svg,400,300,"0.500,0.500",fx,,,Effect / hazard sprite,P2
-new,ui,title-key-art,,(new) title/keyart.png,1290,2796,,,,,Title screen illustration: player + cast in steam; logo space top third,P1
-new,ui,app-icon,,(new) public/icons/*,1024,1024,,,,,App icon (current is placeholder),P1
-new,ui,opponent-portraits,x8,(new),512,512,,,,,Locker-room + map card portrait per opponent (today: live rig crop),P2
-new,ui,venue-cards,x8,(new),780,440,,,,,Venue establishing shot for the map card / entrance,P2
-new,ui,item-icons,x14,(new) replaces src/ui/icons.ts SVGs,256,256,,,,,Shop/bag/HUD icons for every item,P2
-new,ui,result-art,win / passout / walkout,(new),600,600,,,,,Result screen illustrations (today: player rig in a pose),P3
-new,audio,music,x8 loops + title,(new),,,,,,,No audio files exist: everything is procedural Web Audio synth. One 60–90s loop per venue,P2
-new,audio,voice-barks,per opponent,(new),,,,,,,"Short non-verbal barks (grunt, laugh, hum, sigh) per opponent",P3
+group,owner,slot,frame,file,w,h,anchor,layer_or_parent,z,tint,purpose,priority,pivot,rest_rad
+character,brody,legs,default,characters/brody/legs.svg,300,236,"0.500,0.042",root,0,,Seated legs + towel/shorts (bottom layer),P1,"300,600",
+character,brody,torso,default,characters/brody/torso.svg,364,462,"0.500,0.853",root,2,,Chest/belly + towel top; sets the body silhouette,P1,"300,600",
+character,brody,sweatBody,light,characters/brody/sweatBody_light.svg,360,420,"0.500,0.857",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1,"300,600",
+character,brody,sweatBody,heavy,characters/brody/sweatBody_heavy.svg,360,420,"0.500,0.857",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1,"300,600",
+character,brody,upperArmL,default,characters/brody/upperArmL.svg,128,210,"0.656,0.162",torso,4,,"Upper arm, rotates at shoulder",P1,"176,302",
+character,brody,forearmL,default,characters/brody/forearmL.svg,138,196,"0.261,0.163",upperArmL,5,,"Forearm + hand, rotates at elbow",P1,"128,446",
+character,brody,phone,default,characters/brody/phone.svg,92,110,"0.087,-0.255",forearmL,6,,Phone prop (aux / app moves),P1,"128,446",
+character,brody,upperArmR,default,characters/brody/upperArmR.svg,128,210,"0.344,0.162",torso,4,,"Upper arm, rotates at shoulder",P1,"424,302",
+character,brody,forearmR,default,characters/brody/forearmR.svg,138,196,"0.739,0.163",upperArmR,5,,"Forearm + hand, rotates at elbow",P1,"472,446",
+character,brody,ratTail,default,characters/brody/ratTail.svg,120,240,"0.567,-0.308",forearmR,3,,Twisted towel (snap attack),P1,"472,446",
+character,brody,head,default,characters/brody/head.svg,232,244,"0.500,0.902",torso,7,,Head + hair/hat; face features sit on top,P1,"300,270",
+character,brody,flush,default,characters/brody/flush.svg,232,244,"0.500,0.902",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P1,"300,270",
+character,brody,eyes,open,characters/brody/eyes_open.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1,"300,176",
+character,brody,eyes,side,characters/brody/eyes_side.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1,"300,176",
+character,brody,eyes,closed,characters/brody/eyes_closed.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1,"300,176",
+character,brody,eyes,squint,characters/brody/eyes_squint.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1,"300,176",
+character,brody,eyes,wide,characters/brody/eyes_wide.svg,156,56,"0.500,0.500",head,9,,Eye state swap (expression),P1,"300,176",
+character,brody,brows,neutral,characters/brody/brows_neutral.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1,"300,146",
+character,brody,brows,angry,characters/brody/brows_angry.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1,"300,146",
+character,brody,brows,worried,characters/brody/brows_worried.svg,152,40,"0.500,0.550",head,10,,Brow state swap (expression),P1,"300,146",
+character,brody,mouth,smirk,characters/brody/mouth_smirk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,236",
+character,brody,mouth,talk,characters/brody/mouth_talk.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,236",
+character,brody,mouth,grunt,characters/brody/mouth_grunt.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,236",
+character,brody,mouth,o,characters/brody/mouth_o.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,236",
+character,brody,mouth,flat,characters/brody/mouth_flat.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,236",
+character,brody,mouth,grin,characters/brody/mouth_grin.svg,108,56,"0.500,0.500",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,236",
+character,brody,sweatHead,light,characters/brody/sweatHead_light.svg,232,244,"0.500,0.902",head,11,,Sweat on forehead overlay (a tell),P1,"300,270",
+character,brody,sweatHead,heavy,characters/brody/sweatHead_heavy.svg,232,244,"0.500,0.902",head,11,,Sweat on forehead overlay (a tell),P1,"300,270",
+character,player,back,default,characters/player/back.svg,852,330,"0.500,0.436",root,0,skin,"Player: bare back, over-the-shoulder view",P1,"360,420",
+character,player,sweat,default,characters/player/sweat.svg,400,180,"0.475,0.556",back,1,,Player sweat overlay,P1,"360,420",
+character,player,wrap,default,characters/player/wrap.svg,852,166,"0.500,-0.120",back,2,,Player towel wrap,P1,"360,420",
+character,player,drape,default,characters/player/drape.svg,244,316,"1.377,0.411",back,3,,Towel over shoulder,P1,"360,420",
+character,player,head,default,characters/player/head.svg,256,324,"0.500,0.858",back,4,skin,Head + hair/hat; face features sit on top,P1,"360,340",
+character,player,shine,default,characters/player/shine.svg,90,56,"0.933,4.464",head,5,,Skin highlight,P1,"360,340",
+character,player,hair,buzz,characters/player/hair_buzz.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1,"360,340",
+character,player,hair,short,characters/player/hair_short.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1,"360,340",
+character,player,hair,long,characters/player/hair_long.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1,"360,340",
+character,player,hair,bun,characters/player/hair_bun.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1,"360,340",
+character,player,hair,curly,characters/player/hair_curly.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1,"360,340",
+character,player,hair,ponytail,characters/player/hair_ponytail.svg,320,476,"0.500,0.681",head,6,hair,Hairstyle swap (tinted at runtime),P1,"360,340",
+character,player,armL,default,characters/player/armL.svg,230,334,"0.217,0.934",root,7,skin,Player arm,P1,"80,630",
+character,player,towelHand,default,characters/player/towelHand.svg,152,140,"-0.461,2.629",armL,8,,Towel held in hand (wipe),P1,"80,630",
+character,player,armR,default,characters/player/armR.svg,216,410,"0.787,0.951",root,7,skin,Player arm,P1,"640,630",
+character,player,ladle,default,characters/player/ladle.svg,220,220,"0.427,2.755",armR,6,,Ladle (player main move),P1,"640,630",
+character,playerFull,upperArmL,default,characters/playerFull/upperArmL.svg,80,160,"0.600,0.163",torso,-1,skin,"Upper arm, rotates at shoulder",P2,"176,222",
+character,playerFull,forearmL,default,characters/playerFull/forearmL.svg,54,146,"0.519,0.164",upperArmL,-1,skin,"Forearm + hand, rotates at elbow",P2,"150,324",
+character,playerFull,legs,default,characters/playerFull/legs.svg,360,340,"0.278,0.265",root,0,skin,Seated legs + towel/shorts (bottom layer),P2,"250,430",
+character,playerFull,flipflops,default,characters/playerFull/flipflops.svg,196,54,"-0.357,-3.704",legs,1,,Flip flops,P2,"250,430",
+character,playerFull,torso,m,characters/playerFull/torso_m.svg,240,260,"0.500,0.938",root,2,skin,Chest/belly + towel top; sets the body silhouette,P2,"250,430",
+character,playerFull,torso,f,characters/playerFull/torso_f.svg,240,260,"0.500,0.938",root,2,skin,Chest/belly + towel top; sets the body silhouette,P2,"250,430",
+character,playerFull,sweat,default,characters/playerFull/sweat.svg,160,150,"0.463,1.213",torso,3,,Player sweat overlay,P2,"250,430",
+character,playerFull,towel,waist,characters/playerFull/towel_waist.svg,290,116,"0.345,0.517",torso,4,,Towel style swap,P2,"250,430",
+character,playerFull,towel,wrap,characters/playerFull/towel_wrap.svg,294,238,"0.354,0.731",torso,4,,Towel style swap,P2,"250,430",
+character,playerFull,head,default,characters/playerFull/head.svg,218,232,"0.413,0.897",torso,6,skin,Head + hair/hat; face features sit on top,P2,"250,220",
+character,playerFull,face,open,characters/playerFull/face_open.svg,60,70,"-1.100,2.143",head,7,,Full-body player face state,P2,"250,220",
+character,playerFull,face,squint,characters/playerFull/face_squint.svg,60,70,"-1.100,2.143",head,7,,Full-body player face state,P2,"250,220",
+character,playerFull,face,closed,characters/playerFull/face_closed.svg,60,70,"-1.100,2.143",head,7,,Full-body player face state,P2,"250,220",
+character,playerFull,face,wince,characters/playerFull/face_wince.svg,60,70,"-1.100,2.143",head,7,,Full-body player face state,P2,"250,220",
+character,playerFull,face,ko,characters/playerFull/face_ko.svg,60,70,"-1.100,2.143",head,7,,Full-body player face state,P2,"250,220",
+character,playerFull,hair,buzz,characters/playerFull/hair_buzz.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2,"250,220",
+character,playerFull,hair,short,characters/playerFull/hair_short.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2,"250,220",
+character,playerFull,hair,long,characters/playerFull/hair_long.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2,"250,220",
+character,playerFull,hair,bun,characters/playerFull/hair_bun.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2,"250,220",
+character,playerFull,hair,curly,characters/playerFull/hair_curly.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2,"250,220",
+character,playerFull,hair,ponytail,characters/playerFull/hair_ponytail.svg,240,330,"0.417,0.667",head,8,hair,Hairstyle swap (tinted at runtime),P2,"250,220",
+character,playerFull,upperArmR,default,characters/playerFull/upperArmR.svg,82,160,"0.390,0.188",torso,9,skin,"Upper arm, rotates at shoulder",P2,"322,226",
+character,playerFull,forearmR,default,characters/playerFull/forearmR.svg,78,134,"0.308,0.179",upperArmR,10,skin,"Forearm + hand, rotates at elbow",P2,"346,330",
+character,playerFull,ladle,default,characters/playerFull/ladle.svg,230,186,"-0.052,0.484",forearmR,9,,Ladle (player main move),P2,"346,330",
+character,playerFull,towelHand,default,characters/playerFull/towelHand.svg,124,112,"0.323,-0.179",forearmR,11,,Towel held in hand (wipe),P2,"346,330",
+character,playerFull,frond,default,characters/playerFull/frond.svg,250,290,"0.296,0.655",forearmR,9,,Palm frond item,P2,"346,330",
+character,devin,legs,default,characters/devin/legs.svg,280,235,"0.500,0.034",root,0,,Seated legs + towel/shorts (bottom layer),P2,"300,600",
+character,devin,torso,default,characters/devin/torso.svg,294,438,"0.500,0.836",root,2,,Chest/belly + towel top; sets the body silhouette,P2,"300,600",
+character,devin,sweatBody,light,characters/devin/sweatBody_light.svg,219,233,"0.502,1.240",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2,"300,600",
+character,devin,sweatBody,heavy,characters/devin/sweatBody_heavy.svg,219,233,"0.502,1.240",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2,"300,600",
+character,devin,upperArmL,default,characters/devin/upperArmL.svg,82,217,"0.500,0.189",torso,4,,"Upper arm, rotates at shoulder",P2,"194,338",-0.06
+character,devin,forearmL,default,characters/devin/forearmL.svg,62,177,"0.500,0.158",upperArmL,5,,"Forearm + hand, rotates at elbow",P2,"194,478",-0.2
+character,devin,upperArmR,default,characters/devin/upperArmR.svg,82,217,"0.500,0.189",torso,4,,"Upper arm, rotates at shoulder",P2,"406,338",0.06
+character,devin,forearmR,default,characters/devin/forearmR.svg,62,177,"0.500,0.158",upperArmR,5,,"Forearm + hand, rotates at elbow",P2,"406,478",0.2
+character,devin,head,default,characters/devin/head.svg,295,335,"0.498,0.821",torso,7,,Head + hair/hat; face features sit on top,P2,"300,300",0.04
+character,devin,flush,default,characters/devin/flush.svg,205,174,"0.498,0.845",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P2,"300,300",
+character,devin,eyes,open,characters/devin/eyes_open.svg,154,56,"0.500,0.498",head,9,,Eye state swap (expression),P2,"300,207.9",
+character,devin,eyes,side,characters/devin/eyes_side.svg,154,56,"0.500,0.498",head,9,,Eye state swap (expression),P2,"300,207.9",
+character,devin,eyes,down,characters/devin/eyes_down.svg,154,56,"0.500,0.498",head,9,,Eye state swap (expression),P2,"300,207.9",
+character,devin,eyes,closed,characters/devin/eyes_closed.svg,154,56,"0.500,0.498",head,9,,Eye state swap (expression),P2,"300,207.9",
+character,devin,eyes,calm,characters/devin/eyes_calm.svg,154,56,"0.500,0.498",head,9,,Eye state swap (expression),P2,"300,207.9",
+character,devin,eyes,squint,characters/devin/eyes_squint.svg,154,56,"0.500,0.498",head,9,,Eye state swap (expression),P2,"300,207.9",
+character,devin,eyes,wide,characters/devin/eyes_wide.svg,154,56,"0.500,0.498",head,9,,Eye state swap (expression),P2,"300,207.9",
+character,devin,brows,neutral,characters/devin/brows_neutral.svg,150,45,"0.500,0.567",head,10,,Brow state swap (expression),P2,"300,178.5",
+character,devin,brows,angry,characters/devin/brows_angry.svg,150,45,"0.500,0.567",head,10,,Brow state swap (expression),P2,"300,178.5",
+character,devin,brows,worried,characters/devin/brows_worried.svg,150,45,"0.500,0.567",head,10,,Brow state swap (expression),P2,"300,178.5",
+character,devin,brows,raised,characters/devin/brows_raised.svg,150,45,"0.500,0.567",head,10,,Brow state swap (expression),P2,"300,178.5",
+character,devin,mouth,smirk,characters/devin/mouth_smirk.svg,107,56,"0.495,0.495",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,266.7",
+character,devin,mouth,talk,characters/devin/mouth_talk.svg,107,56,"0.495,0.495",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,266.7",
+character,devin,mouth,grunt,characters/devin/mouth_grunt.svg,107,56,"0.495,0.495",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,266.7",
+character,devin,mouth,o,characters/devin/mouth_o.svg,107,56,"0.495,0.495",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,266.7",
+character,devin,mouth,hum,characters/devin/mouth_hum.svg,107,56,"0.495,0.495",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,266.7",
+character,devin,mouth,flat,characters/devin/mouth_flat.svg,107,56,"0.495,0.495",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,266.7",
+character,devin,mouth,grin,characters/devin/mouth_grin.svg,107,56,"0.495,0.495",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,266.7",
+character,devin,mouth,blow,characters/devin/mouth_blow.svg,107,56,"0.495,0.495",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,266.7",
+character,devin,sweatHead,light,characters/devin/sweatHead_light.svg,229,180,"0.498,0.839",head,12,,Sweat on forehead overlay (a tell),P2,"300,300",
+character,devin,sweatHead,heavy,characters/devin/sweatHead_heavy.svg,229,180,"0.498,0.839",head,12,,Sweat on forehead overlay (a tell),P2,"300,300",
+character,devin,overFace,default,characters/devin/overFace.svg,207,60,"0.493,1.967",head,11,,Glasses/mustache layer above face,P2,"300,300",
+character,devin,phone,default,characters/devin/phone.svg,75,95,"0.507,-0.695",forearmL,6,,Phone prop (aux / app moves),P2,"194,478",
+character,devin,mister,default,characters/devin/mister.svg,68,132,"0.559,-0.174",forearmR,6,,Electrolyte spray bottle,P2,"406,478",
+character,ivan,legs,default,characters/ivan/legs.svg,448,239,"0.500,0.033",root,0,,Seated legs + towel/shorts (bottom layer),P2,"300,600",
+character,ivan,torso,default,characters/ivan/torso.svg,444,466,"0.500,0.845",root,2,,Chest/belly + towel top; sets the body silhouette,P2,"300,600",
+character,ivan,sweatBody,light,characters/ivan/sweatBody_light.svg,361,263,"0.501,1.240",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2,"300,600",
+character,ivan,sweatBody,heavy,characters/ivan/sweatBody_heavy.svg,361,263,"0.501,1.240",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2,"300,600",
+character,ivan,upperArmL,default,characters/ivan/upperArmL.svg,116,256,"0.500,0.227",torso,4,,"Upper arm, rotates at shoulder",P2,"118,322",0.06
+character,ivan,forearmL,default,characters/ivan/forearmL.svg,78,203,"0.500,0.187",upperArmL,5,,"Forearm + hand, rotates at elbow",P2,"118,470",-0.14
+character,ivan,upperArmR,default,characters/ivan/upperArmR.svg,116,256,"0.500,0.227",torso,4,,"Upper arm, rotates at shoulder",P2,"482,322",-0.06
+character,ivan,forearmR,default,characters/ivan/forearmR.svg,78,203,"0.500,0.187",upperArmR,5,,"Forearm + hand, rotates at elbow",P2,"482,470",0.14
+character,ivan,head,default,characters/ivan/head.svg,301,341,"0.498,0.821",torso,7,,Head + hair/hat; face features sit on top,P2,"300,272",
+character,ivan,flush,default,characters/ivan/flush.svg,209,177,"0.498,0.847",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P2,"300,272",
+character,ivan,eyes,open,characters/ivan/eyes_open.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P2,"300,178",
+character,ivan,eyes,side,characters/ivan/eyes_side.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P2,"300,178",
+character,ivan,eyes,down,characters/ivan/eyes_down.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P2,"300,178",
+character,ivan,eyes,closed,characters/ivan/eyes_closed.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P2,"300,178",
+character,ivan,eyes,calm,characters/ivan/eyes_calm.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P2,"300,178",
+character,ivan,eyes,squint,characters/ivan/eyes_squint.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P2,"300,178",
+character,ivan,eyes,wide,characters/ivan/eyes_wide.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P2,"300,178",
+character,ivan,brows,neutral,characters/ivan/brows_neutral.svg,153,45,"0.497,0.578",head,10,,Brow state swap (expression),P2,"300,148",
+character,ivan,brows,angry,characters/ivan/brows_angry.svg,153,45,"0.497,0.578",head,10,,Brow state swap (expression),P2,"300,148",
+character,ivan,brows,worried,characters/ivan/brows_worried.svg,153,45,"0.497,0.578",head,10,,Brow state swap (expression),P2,"300,148",
+character,ivan,brows,raised,characters/ivan/brows_raised.svg,153,45,"0.497,0.578",head,10,,Brow state swap (expression),P2,"300,148",
+character,ivan,mouth,smirk,characters/ivan/mouth_smirk.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,238",
+character,ivan,mouth,talk,characters/ivan/mouth_talk.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,238",
+character,ivan,mouth,grunt,characters/ivan/mouth_grunt.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,238",
+character,ivan,mouth,o,characters/ivan/mouth_o.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,238",
+character,ivan,mouth,hum,characters/ivan/mouth_hum.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,238",
+character,ivan,mouth,flat,characters/ivan/mouth_flat.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,238",
+character,ivan,mouth,grin,characters/ivan/mouth_grin.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,238",
+character,ivan,mouth,blow,characters/ivan/mouth_blow.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,238",
+character,ivan,sweatHead,light,characters/ivan/sweatHead_light.svg,233,183,"0.498,0.842",head,12,,Sweat on forehead overlay (a tell),P2,"300,272",
+character,ivan,sweatHead,heavy,characters/ivan/sweatHead_heavy.svg,233,183,"0.498,0.842",head,12,,Sweat on forehead overlay (a tell),P2,"300,272",
+character,ivan,venik,default,characters/ivan/venik.svg,159,275,"0.503,-0.360",forearmR,6,,Birch whisk prop,P2,"482,470",
+character,kumoyama,legs,default,characters/kumoyama/legs.svg,560,237,"0.500,0.034",root,0,,Seated legs + towel/shorts (bottom layer),P2,"300,600",
+character,kumoyama,torso,default,characters/kumoyama/torso.svg,624,414,"0.500,0.826",root,2,,Chest/belly + towel top; sets the body silhouette,P2,"300,600",
+character,kumoyama,sweatBody,light,characters/kumoyama/sweatBody_light.svg,473,236,"0.499,1.233",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2,"300,600",
+character,kumoyama,sweatBody,heavy,characters/kumoyama/sweatBody_heavy.svg,473,236,"0.499,1.233",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2,"300,600",
+character,kumoyama,upperArmL,default,characters/kumoyama/upperArmL.svg,162,324,"0.500,0.250",torso,4,,"Upper arm, rotates at shoulder",P2,"68,384",-0.02
+character,kumoyama,forearmL,default,characters/kumoyama/forearmL.svg,108,258,"0.500,0.209",upperArmL,5,,"Forearm + hand, rotates at elbow",P2,"68,556",-0.632
+character,kumoyama,upperArmR,default,characters/kumoyama/upperArmR.svg,162,324,"0.500,0.250",torso,4,,"Upper arm, rotates at shoulder",P2,"532,384",0.02
+character,kumoyama,forearmR,default,characters/kumoyama/forearmR.svg,108,258,"0.500,0.209",upperArmR,5,,"Forearm + hand, rotates at elbow",P2,"532,556",0.632
+character,kumoyama,head,default,characters/kumoyama/head.svg,338,341,"0.500,0.821",torso,7,,Head + hair/hat; face features sit on top,P2,"300,324",
+character,kumoyama,flush,default,characters/kumoyama/flush.svg,234,177,"0.500,0.847",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P2,"300,324",
+character,kumoyama,eyes,open,characters/kumoyama/eyes_open.svg,176,57,"0.500,0.491",head,9,,Eye state swap (expression),P2,"300,230",
+character,kumoyama,eyes,side,characters/kumoyama/eyes_side.svg,176,57,"0.500,0.491",head,9,,Eye state swap (expression),P2,"300,230",
+character,kumoyama,eyes,down,characters/kumoyama/eyes_down.svg,176,57,"0.500,0.491",head,9,,Eye state swap (expression),P2,"300,230",
+character,kumoyama,eyes,closed,characters/kumoyama/eyes_closed.svg,176,57,"0.500,0.491",head,9,,Eye state swap (expression),P2,"300,230",
+character,kumoyama,eyes,calm,characters/kumoyama/eyes_calm.svg,176,57,"0.500,0.491",head,9,,Eye state swap (expression),P2,"300,230",
+character,kumoyama,eyes,squint,characters/kumoyama/eyes_squint.svg,176,57,"0.500,0.491",head,9,,Eye state swap (expression),P2,"300,230",
+character,kumoyama,eyes,wide,characters/kumoyama/eyes_wide.svg,176,57,"0.500,0.491",head,9,,Eye state swap (expression),P2,"300,230",
+character,kumoyama,brows,neutral,characters/kumoyama/brows_neutral.svg,172,45,"0.500,0.578",head,10,,Brow state swap (expression),P2,"300,200",
+character,kumoyama,brows,angry,characters/kumoyama/brows_angry.svg,172,45,"0.500,0.578",head,10,,Brow state swap (expression),P2,"300,200",
+character,kumoyama,brows,worried,characters/kumoyama/brows_worried.svg,172,45,"0.500,0.578",head,10,,Brow state swap (expression),P2,"300,200",
+character,kumoyama,brows,raised,characters/kumoyama/brows_raised.svg,172,45,"0.500,0.578",head,10,,Brow state swap (expression),P2,"300,200",
+character,kumoyama,mouth,smirk,characters/kumoyama/mouth_smirk.svg,122,57,"0.500,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,290",
+character,kumoyama,mouth,talk,characters/kumoyama/mouth_talk.svg,122,57,"0.500,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,290",
+character,kumoyama,mouth,grunt,characters/kumoyama/mouth_grunt.svg,122,57,"0.500,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,290",
+character,kumoyama,mouth,o,characters/kumoyama/mouth_o.svg,122,57,"0.500,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,290",
+character,kumoyama,mouth,hum,characters/kumoyama/mouth_hum.svg,122,57,"0.500,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,290",
+character,kumoyama,mouth,flat,characters/kumoyama/mouth_flat.svg,122,57,"0.500,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,290",
+character,kumoyama,mouth,grin,characters/kumoyama/mouth_grin.svg,122,57,"0.500,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,290",
+character,kumoyama,mouth,blow,characters/kumoyama/mouth_blow.svg,122,57,"0.500,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,290",
+character,kumoyama,sweatHead,light,characters/kumoyama/sweatHead_light.svg,261,183,"0.498,0.842",head,12,,Sweat on forehead overlay (a tell),P2,"300,324",
+character,kumoyama,sweatHead,heavy,characters/kumoyama/sweatHead_heavy.svg,261,183,"0.498,0.842",head,12,,Sweat on forehead overlay (a tell),P2,"300,324",
+character,pekka,legs,default,characters/pekka/legs.svg,472,239,"0.500,0.033",root,0,,Seated legs + towel/shorts (bottom layer),P1,"300,600",
+character,pekka,torso,default,characters/pekka/torso.svg,502,404,"0.500,0.822",root,2,,Chest/belly + towel top; sets the body silhouette,P1,"300,600",
+character,pekka,sweatBody,light,characters/pekka/sweatBody_light.svg,351,226,"0.499,1.204",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1,"300,600",
+character,pekka,sweatBody,heavy,characters/pekka/sweatBody_heavy.svg,351,226,"0.499,1.204",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1,"300,600",
+character,pekka,upperArmL,default,characters/pekka/upperArmL.svg,110,228,"0.500,0.241",torso,4,,"Upper arm, rotates at shoulder",P1,"138,370",-0.08
+character,pekka,forearmL,default,characters/pekka/forearmL.svg,76,186,"0.500,0.204",upperArmL,5,,"Forearm + hand, rotates at elbow",P1,"138,494",-0.18
+character,pekka,upperArmR,default,characters/pekka/upperArmR.svg,110,228,"0.500,0.241",torso,4,,"Upper arm, rotates at shoulder",P1,"462,370",0.08
+character,pekka,forearmR,default,characters/pekka/forearmR.svg,76,186,"0.500,0.204",upperArmR,5,,"Forearm + hand, rotates at elbow",P1,"462,494",0.18
+character,pekka,head,default,characters/pekka/head.svg,301,341,"0.498,0.821",torso,7,,Head + hair/hat; face features sit on top,P1,"300,334",
+character,pekka,flush,default,characters/pekka/flush.svg,209,177,"0.498,0.847",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P1,"300,334",
+character,pekka,eyes,open,characters/pekka/eyes_open.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,240",
+character,pekka,eyes,side,characters/pekka/eyes_side.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,240",
+character,pekka,eyes,down,characters/pekka/eyes_down.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,240",
+character,pekka,eyes,closed,characters/pekka/eyes_closed.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,240",
+character,pekka,eyes,calm,characters/pekka/eyes_calm.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,240",
+character,pekka,eyes,squint,characters/pekka/eyes_squint.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,240",
+character,pekka,eyes,wide,characters/pekka/eyes_wide.svg,157,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,240",
+character,pekka,brows,neutral,characters/pekka/brows_neutral.svg,153,45,"0.497,0.578",head,10,,Brow state swap (expression),P1,"300,210",
+character,pekka,brows,angry,characters/pekka/brows_angry.svg,153,45,"0.497,0.578",head,10,,Brow state swap (expression),P1,"300,210",
+character,pekka,brows,worried,characters/pekka/brows_worried.svg,153,45,"0.497,0.578",head,10,,Brow state swap (expression),P1,"300,210",
+character,pekka,brows,raised,characters/pekka/brows_raised.svg,153,45,"0.497,0.578",head,10,,Brow state swap (expression),P1,"300,210",
+character,pekka,mouth,smirk,characters/pekka/mouth_smirk.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,300",
+character,pekka,mouth,talk,characters/pekka/mouth_talk.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,300",
+character,pekka,mouth,grunt,characters/pekka/mouth_grunt.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,300",
+character,pekka,mouth,o,characters/pekka/mouth_o.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,300",
+character,pekka,mouth,hum,characters/pekka/mouth_hum.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,300",
+character,pekka,mouth,flat,characters/pekka/mouth_flat.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,300",
+character,pekka,mouth,grin,characters/pekka/mouth_grin.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,300",
+character,pekka,mouth,blow,characters/pekka/mouth_blow.svg,109,57,"0.495,0.491",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,300",
+character,pekka,sweatHead,light,characters/pekka/sweatHead_light.svg,233,183,"0.498,0.842",head,12,,Sweat on forehead overlay (a tell),P1,"300,334",
+character,pekka,sweatHead,heavy,characters/pekka/sweatHead_heavy.svg,233,183,"0.498,0.842",head,12,,Sweat on forehead overlay (a tell),P1,"300,334",
+character,pekka,overFace,default,characters/pekka/overFace.svg,149,55,"0.497,1.382",head,11,,Glasses/mustache layer above face,P1,"300,334",
+character,pekka,venik,default,characters/pekka/venik.svg,152,262,"0.500,-0.321",forearmR,6,,Birch whisk prop,P1,"462,494",
+character,pekka,bucket,default,characters/pekka/bucket.svg,152,182,"0.500,-0.462",forearmR,6,,Löyly bucket prop,P1,"462,494",
+character,pekka,log,default,characters/pekka/log.svg,172,92,"0.500,-0.696",forearmR,6,,Firewood prop (stoke),P1,"462,494",
+character,sage,legs,default,characters/sage/legs.svg,288,235,"0.500,0.034",root,0,,Seated legs + towel/shorts (bottom layer),P2,"300,600",
+character,sage,torso,default,characters/sage/torso.svg,290,502,"0.500,0.857",root,2,,Chest/belly + towel top; sets the body silhouette,P2,"300,600",-0.06
+character,sage,sweatBody,light,characters/sage/sweatBody_light.svg,217,253,"0.502,1.245",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2,"300,600",
+character,sage,sweatBody,heavy,characters/sage/sweatBody_heavy.svg,217,253,"0.502,1.245",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2,"300,600",
+character,sage,upperArmL,default,characters/sage/upperArmL.svg,76,238,"0.500,0.160",torso,4,,"Upper arm, rotates at shoulder",P2,"188,308",0.2
+character,sage,forearmL,default,characters/sage/forearmL.svg,60,197,"0.500,0.137",upperArmL,5,,"Forearm + hand, rotates at elbow",P2,"188,474",-0.08
+character,sage,upperArmR,default,characters/sage/upperArmR.svg,76,238,"0.500,0.160",torso,4,,"Upper arm, rotates at shoulder",P2,"412,308",-0.12
+character,sage,forearmR,default,characters/sage/forearmR.svg,60,197,"0.500,0.137",upperArmR,5,,"Forearm + hand, rotates at elbow",P2,"412,474",0.2
+character,sage,head,default,characters/sage/head.svg,286,324,"0.500,0.821",torso,7,,Head + hair/hat; face features sit on top,P2,"300,236",0.11
+character,sage,flush,default,characters/sage/flush.svg,199,169,"0.497,0.846",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P2,"300,236",
+character,sage,eyes,open,characters/sage/eyes_open.svg,150,55,"0.500,0.485",head,9,,Eye state swap (expression),P2,"300,146.7",
+character,sage,eyes,side,characters/sage/eyes_side.svg,150,55,"0.500,0.485",head,9,,Eye state swap (expression),P2,"300,146.7",
+character,sage,eyes,down,characters/sage/eyes_down.svg,150,55,"0.500,0.485",head,9,,Eye state swap (expression),P2,"300,146.7",
+character,sage,eyes,closed,characters/sage/eyes_closed.svg,150,55,"0.500,0.485",head,9,,Eye state swap (expression),P2,"300,146.7",
+character,sage,eyes,calm,characters/sage/eyes_calm.svg,150,55,"0.500,0.485",head,9,,Eye state swap (expression),P2,"300,146.7",
+character,sage,eyes,squint,characters/sage/eyes_squint.svg,150,55,"0.500,0.485",head,9,,Eye state swap (expression),P2,"300,146.7",
+character,sage,eyes,wide,characters/sage/eyes_wide.svg,150,55,"0.500,0.485",head,9,,Eye state swap (expression),P2,"300,146.7",
+character,sage,brows,neutral,characters/sage/brows_neutral.svg,146,43,"0.500,0.586",head,10,,Brow state swap (expression),P2,"300,118.2",
+character,sage,brows,angry,characters/sage/brows_angry.svg,146,43,"0.500,0.586",head,10,,Brow state swap (expression),P2,"300,118.2",
+character,sage,brows,worried,characters/sage/brows_worried.svg,146,43,"0.500,0.586",head,10,,Brow state swap (expression),P2,"300,118.2",
+character,sage,brows,raised,characters/sage/brows_raised.svg,146,43,"0.500,0.586",head,10,,Brow state swap (expression),P2,"300,118.2",
+character,sage,mouth,smirk,characters/sage/mouth_smirk.svg,104,55,"0.500,0.485",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,203.7",
+character,sage,mouth,talk,characters/sage/mouth_talk.svg,104,55,"0.500,0.485",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,203.7",
+character,sage,mouth,grunt,characters/sage/mouth_grunt.svg,104,55,"0.500,0.485",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,203.7",
+character,sage,mouth,o,characters/sage/mouth_o.svg,104,55,"0.500,0.485",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,203.7",
+character,sage,mouth,hum,characters/sage/mouth_hum.svg,104,55,"0.500,0.485",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,203.7",
+character,sage,mouth,flat,characters/sage/mouth_flat.svg,104,55,"0.500,0.485",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,203.7",
+character,sage,mouth,grin,characters/sage/mouth_grin.svg,104,55,"0.500,0.485",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,203.7",
+character,sage,mouth,blow,characters/sage/mouth_blow.svg,104,55,"0.500,0.485",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,203.7",
+character,sage,sweatHead,light,characters/sage/sweatHead_light.svg,222,174,"0.500,0.845",head,12,,Sweat on forehead overlay (a tell),P2,"300,236",
+character,sage,sweatHead,heavy,characters/sage/sweatHead_heavy.svg,222,174,"0.500,0.845",head,12,,Sweat on forehead overlay (a tell),P2,"300,236",
+character,sage,dreamcatcher,default,characters/sage/dreamcatcher.svg,126,202,"0.500,-0.569",forearmL,6,,Dreamcatcher (fanning tell),P2,"188,474",
+character,sage,incense,default,characters/sage/incense.svg,88,183,"0.500,0.049",forearmR,6,,Incense bundle (haze attack),P2,"412,474",
+character,estelle,chair,default,characters/estelle/chair.svg,280,428,"0.500,0.472",root,-1,,"Her white plastic chair: a static layer behind her body; its legs reach the bench, hers do not",P2,"300,600",
+character,estelle,legs,default,characters/estelle/legs.svg,224,150,"0.500,0.053",root,0,,Seated legs + towel/shorts (bottom layer),P2,"300,600",
+character,estelle,torso,default,characters/estelle/torso.svg,262,286,"0.500,0.748",root,2,,Chest/belly + towel top; sets the body silhouette,P2,"300,600",
+character,estelle,sweatBody,light,characters/estelle/sweatBody_light.svg,178,120,"0.500,1.117",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2,"300,600",
+character,estelle,sweatBody,heavy,characters/estelle/sweatBody_heavy.svg,178,120,"0.500,1.117",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P2,"300,600",
+character,estelle,upperArmL,default,characters/estelle/upperArmL.svg,62,127,"0.500,0.244",torso,4,,"Upper arm, rotates at shoulder",P2,"224,494",-0.132
+character,estelle,forearmL,default,characters/estelle/forearmL.svg,46,107,"0.500,0.206",upperArmL,5,,"Forearm + hand, rotates at elbow",P2,"224,562",-0.637
+character,estelle,upperArmR,default,characters/estelle/upperArmR.svg,62,127,"0.500,0.244",torso,4,,"Upper arm, rotates at shoulder",P2,"376,494",0.132
+character,estelle,forearmR,default,characters/estelle/forearmR.svg,46,107,"0.500,0.206",upperArmR,5,,"Forearm + hand, rotates at elbow",P2,"376,562",0.637
+character,estelle,head,default,characters/estelle/head.svg,226,246,"0.500,0.821",torso,7,,Head + hair/hat; face features sit on top,P2,"300,452",
+character,estelle,flush,default,characters/estelle/flush.svg,157,128,"0.497,0.844",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P2,"300,452",
+character,estelle,eyes,open,characters/estelle/eyes_open.svg,118,42,"0.500,0.483",head,9,,Eye state swap (expression),P2,"300,384.3",
+character,estelle,eyes,side,characters/estelle/eyes_side.svg,118,42,"0.500,0.483",head,9,,Eye state swap (expression),P2,"300,384.3",
+character,estelle,eyes,down,characters/estelle/eyes_down.svg,118,42,"0.500,0.483",head,9,,Eye state swap (expression),P2,"300,384.3",
+character,estelle,eyes,closed,characters/estelle/eyes_closed.svg,118,42,"0.500,0.483",head,9,,Eye state swap (expression),P2,"300,384.3",
+character,estelle,eyes,calm,characters/estelle/eyes_calm.svg,118,42,"0.500,0.483",head,9,,Eye state swap (expression),P2,"300,384.3",
+character,estelle,eyes,squint,characters/estelle/eyes_squint.svg,118,42,"0.500,0.483",head,9,,Eye state swap (expression),P2,"300,384.3",
+character,estelle,eyes,wide,characters/estelle/eyes_wide.svg,118,42,"0.500,0.483",head,9,,Eye state swap (expression),P2,"300,384.3",
+character,estelle,brows,neutral,characters/estelle/brows_neutral.svg,115,33,"0.496,0.567",head,10,,Brow state swap (expression),P2,"300,362.7",
+character,estelle,brows,angry,characters/estelle/brows_angry.svg,115,33,"0.496,0.567",head,10,,Brow state swap (expression),P2,"300,362.7",
+character,estelle,brows,worried,characters/estelle/brows_worried.svg,115,33,"0.496,0.567",head,10,,Brow state swap (expression),P2,"300,362.7",
+character,estelle,brows,raised,characters/estelle/brows_raised.svg,115,33,"0.496,0.567",head,10,,Brow state swap (expression),P2,"300,362.7",
+character,estelle,mouth,smirk,characters/estelle/mouth_smirk.svg,82,42,"0.500,0.488",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,427.5",
+character,estelle,mouth,talk,characters/estelle/mouth_talk.svg,82,42,"0.500,0.488",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,427.5",
+character,estelle,mouth,grunt,characters/estelle/mouth_grunt.svg,82,42,"0.500,0.488",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,427.5",
+character,estelle,mouth,o,characters/estelle/mouth_o.svg,82,42,"0.500,0.488",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,427.5",
+character,estelle,mouth,hum,characters/estelle/mouth_hum.svg,82,42,"0.500,0.488",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,427.5",
+character,estelle,mouth,flat,characters/estelle/mouth_flat.svg,82,42,"0.500,0.488",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,427.5",
+character,estelle,mouth,grin,characters/estelle/mouth_grin.svg,82,42,"0.500,0.488",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,427.5",
+character,estelle,mouth,blow,characters/estelle/mouth_blow.svg,82,42,"0.500,0.488",head,10,,Mouth shape swap (talk/lip-flap + expression),P2,"300,427.5",
+character,estelle,sweatHead,light,characters/estelle/sweatHead_light.svg,175,133,"0.497,0.835",head,12,,Sweat on forehead overlay (a tell),P2,"300,452",
+character,estelle,sweatHead,heavy,characters/estelle/sweatHead_heavy.svg,175,133,"0.497,0.835",head,12,,Sweat on forehead overlay (a tell),P2,"300,452",
+character,estelle,overFace,default,characters/estelle/overFace.svg,159,81,"0.491,1.160",head,11,,Glasses/mustache layer above face,P2,"300,452",
+character,estelle,cup,default,characters/estelle/cup.svg,50,56,"0.500,-0.554",forearmR,6,,Paper cup prop,P2,"376,562",
+character,rob,legs,default,characters/rob/legs.svg,498,236,"0.418,0.059",root,0,,Seated legs + towel/shorts (bottom layer),P1,"300,600",
+character,rob,torso,default,characters/rob/torso.svg,408,220,"0.500,0.755",root,2,,Chest/belly + towel top; sets the body silhouette,P1,"300,600",
+character,rob,sweatBody,light,characters/rob/sweatBody_light.svg,324,175,"0.500,0.903",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1,"300,600",
+character,rob,sweatBody,heavy,characters/rob/sweatBody_heavy.svg,324,175,"0.500,0.903",torso,3,,"Sweat beads overlay on torso, alpha driven by heat (a tell)",P1,"300,600",
+character,rob,upperArmL,default,characters/rob/upperArmL.svg,88,231,"0.500,0.190",torso,4,,"Upper arm, rotates at shoulder",P1,"178,503",
+character,rob,forearmL,default,characters/rob/forearmL.svg,68,190,"0.500,0.158",upperArmL,5,,"Forearm + hand, rotates at elbow",P1,"178,651",
+character,rob,upperArmR,default,characters/rob/upperArmR.svg,88,231,"0.500,0.190",torso,4,,"Upper arm, rotates at shoulder",P1,"422,503",
+character,rob,forearmR,default,characters/rob/forearmR.svg,68,190,"0.500,0.158",upperArmR,5,,"Forearm + hand, rotates at elbow",P1,"422,651",
+character,rob,head,default,characters/rob/head.svg,319,341,"0.498,0.821",torso,7,,Head + hair/hat; face features sit on top,P1,"300,455",
+character,rob,flush,default,characters/rob/flush.svg,222,177,"0.500,0.847",head,8,,"Red-cheek overlay, alpha driven by heat (a tell)",P1,"300,455",
+character,rob,eyes,open,characters/rob/eyes_open.svg,167,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,361",
+character,rob,eyes,side,characters/rob/eyes_side.svg,167,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,361",
+character,rob,eyes,down,characters/rob/eyes_down.svg,167,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,361",
+character,rob,eyes,closed,characters/rob/eyes_closed.svg,167,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,361",
+character,rob,eyes,calm,characters/rob/eyes_calm.svg,167,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,361",
+character,rob,eyes,squint,characters/rob/eyes_squint.svg,167,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,361",
+character,rob,eyes,wide,characters/rob/eyes_wide.svg,167,57,"0.497,0.491",head,9,,Eye state swap (expression),P1,"300,361",
+character,rob,brows,neutral,characters/rob/brows_neutral.svg,163,45,"0.497,0.578",head,10,,Brow state swap (expression),P1,"300,331",
+character,rob,brows,angry,characters/rob/brows_angry.svg,163,45,"0.497,0.578",head,10,,Brow state swap (expression),P1,"300,331",
+character,rob,brows,worried,characters/rob/brows_worried.svg,163,45,"0.497,0.578",head,10,,Brow state swap (expression),P1,"300,331",
+character,rob,brows,raised,characters/rob/brows_raised.svg,163,45,"0.497,0.578",head,10,,Brow state swap (expression),P1,"300,331",
+character,rob,mouth,smirk,characters/rob/mouth_smirk.svg,129,125,"0.496,0.240",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,421",
+character,rob,mouth,talk,characters/rob/mouth_talk.svg,129,125,"0.496,0.240",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,421",
+character,rob,mouth,grunt,characters/rob/mouth_grunt.svg,129,125,"0.496,0.240",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,421",
+character,rob,mouth,o,characters/rob/mouth_o.svg,129,125,"0.496,0.240",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,421",
+character,rob,mouth,hum,characters/rob/mouth_hum.svg,129,125,"0.496,0.240",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,421",
+character,rob,mouth,flat,characters/rob/mouth_flat.svg,129,125,"0.496,0.240",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,421",
+character,rob,mouth,grin,characters/rob/mouth_grin.svg,129,125,"0.496,0.240",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,421",
+character,rob,mouth,blow,characters/rob/mouth_blow.svg,129,125,"0.496,0.240",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,421",
+character,rob,mouth,tongue,characters/rob/mouth_tongue.svg,129,125,"0.496,0.240",head,10,,Mouth shape swap (talk/lip-flap + expression),P1,"300,421",
+character,rob,sweatHead,light,characters/rob/sweatHead_light.svg,247,183,"0.498,0.842",head,12,,Sweat on forehead overlay (a tell),P1,"300,455",
+character,rob,sweatHead,heavy,characters/rob/sweatHead_heavy.svg,247,183,"0.498,0.842",head,12,,Sweat on forehead overlay (a tell),P1,"300,455",
+character,rob,jug,default,characters/rob/jug.svg,104,162,"0.500,-0.494",forearmR,6,,Gallon water jug (self-cool move),P1,"422,651",
+venue,gym,bg,default,venues/gym/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1,,
+venue,gym,lamp,default,venues/gym/lamp.svg,140,90,"0.000,0.000",back,1,,Room prop,P2,,
+venue,gym,thermo,default,venues/gym/thermo.svg,170,100,"0.000,0.000",back,1,,Room prop,P2,,
+venue,gym,sign,default,venues/gym/sign.svg,190,130,"0.000,0.000",back,1,,Room prop,P2,,
+venue,gym,door,default,venues/gym/door.svg,220,510,"0.000,0.000",back,1,,Room prop,P2,,
+venue,gym,benchUpper,default,venues/gym/benchUpper.svg,932,142,"0.000,0.000",back,2,,Room prop,P1,,
+venue,gym,shakerBench,default,venues/gym/shakerBench.svg,68,106,"0.000,0.000",back,3,,Room prop,P2,,
+venue,gym,speaker,default,venues/gym/speaker.svg,108,112,"0.000,0.000",back,3,,Room prop,P2,,
+venue,gym,speakerLight,default,venues/gym/speakerLight.svg,120,124,"0.000,0.000",back,4,,Room prop,P2,,
+venue,gym,benchLower,default,venues/gym/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1,,
+venue,gym,stoveGlow,default,venues/gym/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2,,
+venue,gym,stove,default,venues/gym/stove.svg,300,360,"0.000,0.000",front,1,,Room prop,P1,,
+venue,gym,bucket,default,venues/gym/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2,,
+venue,biohack,bg,default,venues/biohack/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1,,
+venue,biohack,irPanels,default,venues/biohack/irPanels.svg,480,320,"0.000,0.000",back,1,,Room prop,P2,,
+venue,biohack,irGlow,default,venues/biohack/irGlow.svg,520,420,"0.000,0.000",back,2,,Room prop,P2,,
+venue,biohack,neon,default,venues/biohack/neon.svg,180,76,"0.000,0.000",back,1,,Room prop,P2,,
+venue,biohack,tablet,default,venues/biohack/tablet.svg,130,100,"0.000,0.000",back,1,,Room prop,P2,,
+venue,biohack,pod,default,venues/biohack/pod.svg,280,420,"0.000,0.000",back,1,,Room prop,P2,,
+venue,biohack,benchUpper,default,venues/biohack/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1,,
+venue,biohack,benchLower,default,venues/biohack/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1,,
+venue,biohack,stoveGlow,default,venues/biohack/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2,,
+venue,biohack,stove,default,venues/biohack/stove.svg,300,360,"0.000,0.000",front,1,,Room prop,P1,,
+venue,biohack,bucket,default,venues/biohack/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2,,
+venue,banya,bg,default,venues/banya/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1,,
+venue,banya,hats,default,venues/banya/hats.svg,300,120,"0.000,0.000",back,1,,Room prop,P2,,
+venue,banya,window,default,venues/banya/window.svg,180,140,"0.000,0.000",back,1,,Room prop,P2,,
+venue,banya,veniks,default,venues/banya/veniks.svg,260,190,"0.000,0.000",back,1,,Room prop,P2,,
+venue,banya,thermo,default,venues/banya/thermo.svg,170,100,"0.000,0.000",back,1,,Room prop,P2,,
+venue,banya,benchUpper,default,venues/banya/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1,,
+venue,banya,benchLower,default,venues/banya/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1,,
+venue,banya,stoveGlow,default,venues/banya/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2,,
+venue,banya,stove,default,venues/banya/stove.svg,300,360,"0.000,0.000",front,1,,Room prop,P1,,
+venue,banya,bucket,default,venues/banya/bucket.svg,120,180,"0.000,0.000",front,2,,Room prop,P2,,
+venue,sento,bg,default,venues/sento/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1,,
+venue,sento,mural,default,venues/sento/mural.svg,460,320,"0.000,0.000",back,1,,Room prop,P2,,
+venue,sento,coldBath,default,venues/sento/coldBath.svg,460,100,"0.000,0.000",back,1,,Room prop,P2,,
+venue,sento,lantern,default,venues/sento/lantern.svg,100,170,"0.000,0.000",back,1,,Room prop,P2,,
+venue,sento,thermo,default,venues/sento/thermo.svg,170,100,"0.000,0.000",back,1,,Room prop,P2,,
+venue,sento,buckets,default,venues/sento/buckets.svg,140,114,"0.000,0.000",back,2,,Room prop,P2,,
+venue,sento,benchUpper,default,venues/sento/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1,,
+venue,sento,benchLower,default,venues/sento/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1,,
+venue,sento,stoveGlow,default,venues/sento/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2,,
+venue,sento,stove,default,venues/sento/stove.svg,300,360,"0.000,0.000",front,1,,Room prop,P1,,
+venue,sento,bucket,default,venues/sento/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2,,
+venue,smoke,bg,default,venues/smoke/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1,,
+venue,smoke,window,default,venues/smoke/window.svg,320,220,"0.000,0.000",back,1,,Room prop,P2,,
+venue,smoke,hat,default,venues/smoke/hat.svg,160,90,"0.000,0.000",back,1,,Room prop,P2,,
+venue,smoke,lantern,default,venues/smoke/lantern.svg,80,180,"0.000,0.000",back,1,,Room prop,P2,,
+venue,smoke,haze,default,venues/smoke/haze.svg,920,460,"0.000,0.000",back,2,,Room prop,P2,,
+venue,smoke,benchUpper,default,venues/smoke/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1,,
+venue,smoke,benchLower,default,venues/smoke/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1,,
+venue,smoke,stoveGlow,default,venues/smoke/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2,,
+venue,smoke,stove,default,venues/smoke/stove.svg,320,360,"0.000,0.000",front,1,,Room prop,P1,,
+venue,smoke,bucket,default,venues/smoke/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2,,
+venue,barrel,bg,default,venues/barrel/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1,,
+venue,barrel,window,default,venues/barrel/window.svg,268,268,"0.000,0.000",back,1,,Room prop,P2,,
+venue,barrel,flags,default,venues/barrel/flags.svg,880,140,"0.000,0.000",back,2,,Room prop,P2,,
+venue,barrel,drum,default,venues/barrel/drum.svg,112,126,"0.000,0.000",back,2,,Room prop,P2,,
+venue,barrel,thermo,default,venues/barrel/thermo.svg,170,100,"0.000,0.000",back,1,,Room prop,P2,,
+venue,barrel,benchUpper,default,venues/barrel/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1,,
+venue,barrel,benchLower,default,venues/barrel/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1,,
+venue,barrel,stoveGlow,default,venues/barrel/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2,,
+venue,barrel,stove,default,venues/barrel/stove.svg,280,360,"0.000,0.000",front,1,,Room prop,P1,,
+venue,barrel,bucket,default,venues/barrel/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2,,
+venue,schvitz,bg,default,venues/schvitz/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1,,
+venue,schvitz,sign,default,venues/schvitz/sign.svg,232,122,"0.000,0.000",back,1,,Room prop,P2,,
+venue,schvitz,radiator,default,venues/schvitz/radiator.svg,162,132,"0.000,0.000",back,1,,Room prop,P2,,
+venue,schvitz,thermo,default,venues/schvitz/thermo.svg,170,100,"0.000,0.000",back,1,,Room prop,P2,,
+venue,schvitz,benchUpper,default,venues/schvitz/benchUpper.svg,932,142,"0.000,0.000",back,3,,Room prop,P1,,
+venue,schvitz,benchLower,default,venues/schvitz/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1,,
+venue,schvitz,stoveGlow,default,venues/schvitz/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2,,
+venue,schvitz,stove,default,venues/schvitz/stove.svg,300,360,"0.000,0.000",front,1,,Room prop,P1,,
+venue,schvitz,bucket,default,venues/schvitz/bucket.svg,100,116,"0.000,0.000",front,2,,Room prop,P2,,
+venue,porch,bg,default,venues/porch/bg.svg,920,1720,"0.000,0.000",back,0,,Full room backdrop (cropped to fit phone width; keep key content in the centre),P1,,
+venue,porch,door,default,venues/porch/door.svg,216,540,"0.000,0.000",back,1,,Room prop,P2,,
+venue,porch,towels,default,venues/porch/towels.svg,120,180,"0.000,0.000",back,1,,Room prop,P2,,
+venue,porch,chime,default,venues/porch/chime.svg,100,290,"0.000,0.000",back,1,,Room prop,P2,,
+venue,porch,wire,default,venues/porch/wire.svg,928,70,"0.000,0.000",back,2,,Room prop,P2,,
+venue,porch,bulbGlow,default,venues/porch/bulbGlow.svg,928,70,"0.000,0.000",back,2,,Room prop,P2,,
+venue,porch,fan,default,venues/porch/fan.svg,120,176,"0.000,0.000",back,3,,Room prop,P2,,
+venue,porch,fanBlades,default,venues/porch/fanBlades.svg,460,460,"0.500,0.500",back,4,,Room prop,P2,,
+venue,porch,rocker,default,venues/porch/rocker.svg,250,330,"0.000,0.000",back,3,,Room prop,P2,,
+venue,porch,benchUpper,default,venues/porch/benchUpper.svg,932,30,"0.000,0.000",back,3,,Room prop,P1,,
+venue,porch,benchLower,default,venues/porch/benchLower.svg,932,182,"0.000,0.000",mid,2,,Room prop,P1,,
+venue,porch,stoveGlow,default,venues/porch/stoveGlow.svg,260,100,"0.000,0.000",front,0,,Room prop,P2,,
+venue,porch,stove,default,venues/porch/stove.svg,280,340,"0.000,0.000",front,1,,Room prop,P1,,
+venue,porch,bucket,default,venues/porch/bucket.svg,90,140,"0.000,0.000",front,2,,Room prop,P2,,
+venue,porch,towelStack,default,venues/porch/towelStack.svg,170,100,"0.000,0.000",front,2,,Room prop,P2,,
+fx,fx,puff,default,fx/puff.svg,128,128,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,drop,default,fx/drop.svg,28,40,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,bead,default,fx/bead.svg,120,170,"0.500,0.530",,,,Effect / hazard sprite,P2,,
+fx,fx,fungus,default,fx/fungus.svg,260,110,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,whip,default,fx/whip.svg,420,60,"0.000,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,crack,default,fx/crack.svg,180,180,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,wave,default,fx/wave.svg,900,360,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,note,default,fx/note.svg,60,70,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,leaf,default,fx/leaf.svg,120,80,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,palm,default,fx/palm.svg,140,160,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,spray,default,fx/spray.svg,100,100,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,door,default,fx/door.svg,220,524,"0.000,0.000",,,,Effect / hazard sprite,P2,,
+fx,fx,doorOpen,default,fx/doorOpen.svg,310,564,"0.000,0.000",,,,Effect / hazard sprite,P2,,
+fx,fx,switch,default,fx/switch.svg,56,76,"0.000,0.000",,,,Effect / hazard sprite,P2,,
+fx,fx,switchOn,default,fx/switchOn.svg,24,32,"0.000,0.000",,,,Effect / hazard sprite,P2,,
+fx,fx,cloud,default,fx/cloud.svg,200,140,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,lizard,default,fx/lizard.svg,180,88,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,mosquito,default,fx/mosquito.svg,120,100,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,bbqSmoke,default,fx/bbqSmoke.svg,260,200,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+fx,fx,robPhoto,default,fx/robPhoto.svg,400,300,"0.500,0.500",,,,Effect / hazard sprite,P2,,
+new,ui,title-key-art,,(new) title/keyart.png,1290,2796,,,,,Title screen illustration: player + cast in steam; logo space top third,P1,,
+new,ui,app-icon,,(new) public/icons/*,1024,1024,,,,,App icon (current is placeholder),P1,,
+new,ui,opponent-portraits,x8,(new),512,512,,,,,Locker-room + map card portrait per opponent (today: live rig crop),P2,,
+new,ui,venue-cards,x8,(new),780,440,,,,,Venue establishing shot for the map card / entrance,P2,,
+new,ui,item-icons,x14,(new) replaces src/ui/icons.ts SVGs,256,256,,,,,Shop/bag/HUD icons for every item,P2,,
+new,ui,result-art,win / passout / walkout,(new),600,600,,,,,Result screen illustrations (today: player rig in a pose),P3,,
+new,audio,music,x8 loops + title,(new),,,,,,,No audio files exist: everything is procedural Web Audio synth. One 60–90s loop per venue,P2,,
+new,audio,voice-barks,per opponent,(new),,,,,,,"Short non-verbal barks (grunt, laugh, hum, sigh) per opponent",P3,,
