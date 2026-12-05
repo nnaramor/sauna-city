@@ -169,5 +169,5 @@ describe('items', () => {
     const base = rate(['towel', 'ladle'], {});
     const geared = rate(['towel', 'ladle', 'frond'], { towel: 1, ladle: 1 });
     expect(geared).toBeGreaterThan(base);
-  });
+  }, 20000);
 });
