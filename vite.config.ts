@@ -23,7 +23,7 @@ export default defineConfig({
       includeAssets: ['icons/*.png'],
       manifest: {
         name: 'Sauna City',
-        short_name: 'Sauna',
+        short_name: 'Sauna City',
         description: 'Outlast your opponent in a sauna showdown.',
         start_url: base,
         scope: base,
