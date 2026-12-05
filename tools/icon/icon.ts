@@ -1,6 +1,7 @@
 /**
  * App icon candidates, drawn from the game's own rig art (so the icon matches the game).
  *   /sauna-city/tools/icon/index.html?v=a,b,c   one 512×512 .ico per variant, id="ico-<v>"
+ *   &pad=0.2  shrinks the art (not the background) into the centre: Android's maskable safe zone
  * window.__ready flips once every image has loaded.
  */
 import { portrait } from '../../src/ui/portrait';
@@ -57,8 +58,15 @@ function box(inner: string) {
 
 const want = (new URLSearchParams(location.search).get('v') ?? Object.keys(VARIANTS).join(',')).split(',');
 const out = document.getElementById('out')!;
+const pad = Number(new URLSearchParams(location.search).get('pad') ?? 0);
 for (const v of want) {
   const el = await VARIANTS[v]();
+  if (pad) {
+    const art = document.createElement('div');
+    art.style.cssText = `position:absolute;inset:0;transform:scale(${1 - pad})`;
+    art.append(...[...el.children].slice(1));
+    el.append(art);
+  }
   el.id = 'ico-' + v;
   out.append(el);
 }
